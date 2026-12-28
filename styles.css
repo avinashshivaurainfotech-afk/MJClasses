@@ -1925,6 +1925,70 @@ footer {
   }
 }
 
+/* Increase readable type sizes across the public site */
+body { font-size: 17px; line-height: 1.7; }
+.topline { font-size: 11px; }
+.header nav > a:not(.btn) { font-size: 14px; }
+.brand b { font-size: 14px; }
+.brand > span:last-child small { font-size: 11px; }
+.btn { font-size: 14px; min-height: 48px; }
+.eyebrow { font-size: 11px; }
+.hero h1 { font-size: clamp(48px, 4.8vw, 72px); }
+.lead { font-size: 18px; }
+.hero-note { font-size: 16px; }
+.hero-note small { font-size: 11px; }
+.hero-contact a, .aside-whatsapp { font-size: 14px; }
+.section-title h2, .split h2, .cta h2 { font-size: clamp(36px, 3.5vw, 50px); }
+.pagehead h1 { font-size: clamp(46px, 5.2vw, 68px); }
+.pagehead p { font-size: 18px; }
+.course-card { padding: 28px; }
+.course-card small { font-size: 12px; }
+.course-card h3 { font-size: 22px; }
+.course-card p, .split p, .steps p, .proof-card p { font-size: 15px; }
+.course-card button, .under { font-size: 14px; }
+.principles h3, .value-grid h3, .steps h3, .proof-card h3 { font-size: 20px; }
+.principles p, .value-grid p { font-size: 14px; }
+.pagehead .eyebrow { font-size: 11px; }
+.filters button, .filters select { font-size: 14px; }
+.fine { font-size: 14px; }
+.empty p { font-size: 14px; }
+.empty > small { font-size: 10px; }
+.contact-cards small, .whatsapp small { font-size: 10px; }
+.contact-cards h3 { font-size: 20px; }
+.contact-cards p { font-size: 14px; }
+.contact-cards a { font-size: 14px; }
+.map > a { font-size: 13px; }
+.form-layout label, .login-card form > label { font-size: 14px; }
+.form-layout input, .form-layout select, .form-layout textarea { font-size: 15px; }
+.form-title small { font-size: 11px; }
+.form-title b { font-size: 24px; }
+.form-layout aside p, .notice, .faq p, .steps p { font-size: 14px; }
+.faq summary { font-size: 16px; }
+.foot > div > b { font-size: 11px; }
+.foot a, .foot span, .foot p, .foot-bottom { font-size: 13px; }
+.whatsapp-float { font-size: 15px; }
+.message { font-size: 13px; }
+@media (max-width: 800px) {
+  .header nav > a:not(.btn) { font-size: 13px; }
+  .hero h1 { font-size: clamp(46px, 9.5vw, 62px); }
+  .lead { font-size: 17px; }
+  .pagehead h1 { font-size: clamp(43px, 9vw, 58px); }
+}
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .topline { font-size: 9px; }
+  .hero h1 { font-size: 45px; }
+  .lead { font-size: 16px; }
+  .hero-contact a { font-size: 12px; }
+  .section-title h2, .split h2, .cta h2 { font-size: 35px; }
+  .pagehead h1 { font-size: 42px; }
+  .pagehead p { font-size: 16px; }
+  .course-card h3 { font-size: 21px; }
+  .course-card p, .split p, .contact-cards p { font-size: 14px; }
+  .btn { font-size: 13px; }
+  .foot a, .foot span, .foot p, .foot-bottom { font-size: 12px; }
+}
+
 /* Visual refresh */
 :root {
   --ivory: #f8f5ee;
