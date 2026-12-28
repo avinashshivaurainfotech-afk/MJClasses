@@ -30,8 +30,9 @@
         </p>
         <div class="actions">
           <a class="btn navy" href="#courses">Explore courses ↗</a
-          ><a class="under" href="#admission">Enquire about admission →</a>
+          ><a class="under" href="#admission">Book a free demo class →</a>
         </div>
+        <div class="hero-contact"><a href="tel:+917058212507">Call +91 70582 12507</a><a href="https://wa.me/917058212507?text=Hello%20MJ%20Classes%2C%20I%27d%20like%20to%20ask%20about%20a%20free%20demo%20class." target="_blank" rel="noreferrer">WhatsApp us</a></div>
         <div class="hero-note">
           ✳ <span>Learning that grows with you<br /><small>LEARN · THINK · PROGRESS</small></span>
         </div>
@@ -131,7 +132,7 @@
         </div>
         <a class="under" href="#faculty">Faculty details ↗</a>
       </div>
-      <div class="placeholder">
+      <div class="placeholder" id="home-faculty">
         ✳
         <span
           ><b>Faculty profiles will appear here.</b
@@ -243,7 +244,7 @@
         available.
       </p>
     </div>
-    <div class="wrap empty">
+    <div class="wrap empty" id="faculty-list">
       <span>✳</span>
       <h2>Faculty profiles coming soon</h2>
       <p>
@@ -268,7 +269,7 @@
           <option>All boards</option>
         </select>
       </div>
-      <div class="empty">
+      <div class="empty" id="results-list">
         <span>✦</span>
         <h2>Verified results will appear here</h2>
         <p>There are no verified student results to display yet.</p>
@@ -281,7 +282,7 @@
       <h1>Stories from our<br /><em>learning community.</em></h1>
       <p>Approved student and parent feedback will be shared here with permission.</p>
     </div>
-    <div class="wrap empty">
+    <div class="wrap empty" id="testimonial-list">
       <span>“</span>
       <h2>Testimonials coming soon</h2>
       <p>We’ll add genuine feedback when it has been provided and approved for publication.</p>
@@ -297,7 +298,7 @@
     <div class="wrap">
       <div class="filters" id="gallery-filters"></div>
       <div id="gallery-grid" class="gallery"></div>
-      <div class="empty">
+      <div class="empty" id="gallery-empty">
         <span>▧</span>
         <h2>Gallery photographs coming soon</h2>
         <p>Upload genuine photographs through the demo dashboard.</p>
@@ -342,6 +343,7 @@
         >
       </div>
       <div class="map">
+        <iframe title="Map to MJ Classes in Rasayani" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Office%20No.%2011%2C%20Siddeshwari%20Corner%2C%20Diva%20Antilia%2C%20Rasayani%2C%20Maharashtra%20410220&output=embed"></iframe>
         <div class="pin">✦</div>
         <b>MJ CLASSES</b><small>Rasayani, Maharashtra</small
         ><a
@@ -357,7 +359,7 @@
     <div class="pagehead wrap">
       <div class="eyebrow">ADMISSION ENQUIRY</div>
       <h1>Tell us what you’re<br /><em>looking for.</em></h1>
-      <p>Share a few details and the institute can follow up with course information.</p>
+      <p>Request a free demo class or ask about a batch. Your message opens in WhatsApp so you can send it directly to MJ Classes.</p>
     </div>
     <div class="wrap form-layout">
       <aside>
@@ -365,12 +367,11 @@
         <h2>Start a conversation.</h2>
         <p>Choose the course you’re interested in and leave a message if you have a question.</p>
         <a href="tel:+917058212507">+91 70582 12507 ↗</a>
-        <div class="notice">
-          Frontend demo only. This enquiry is saved in this browser and is not sent to MJ Classes.
-        </div>
+        <a class="aside-whatsapp" href="https://wa.me/917058212507" target="_blank" rel="noreferrer">Message us on WhatsApp</a>
+        <div class="notice">Fees and current batch timings are shared directly so we can confirm the right class for each student.</div>
       </aside>
       <form id="enquiry-form">
-        <div class="form-title"><small>01 / YOUR DETAILS</small><b>Admission enquiry</b></div>
+        <div class="form-title"><small>FREE DEMO / ADMISSION</small><b>Tell us what you need</b></div>
         <div class="form-row">
           <label>Student name *<input name="student" required placeholder="Student’s name" /></label
           ><label>Parent name *<input name="parent" required placeholder="Parent’s name" /></label>
@@ -416,16 +417,22 @@
             </select></label
           >
         </div>
+        <label>Best time to contact you<select name="preferred_time"><option value="">Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
         <label
           >Message<textarea
             name="message"
             rows="4"
             placeholder="Anything you’d like us to know?"
           ></textarea></label
-        ><button class="btn navy">Submit enquiry ↗</button>
+        ><button class="btn navy">Continue to WhatsApp</button>
         <div class="message" aria-live="polite"></div>
       </form>
     </div>
+    <section class="wrap admission-info">
+      <div class="section-title"><div><div class="eyebrow">WHAT HAPPENS NEXT</div><h2>Joining MJ Classes,<br /><em>step by step.</em></h2></div></div>
+      <div class="steps"><article><b>01</b><h3>Send an enquiry</h3><p>Tell us the student’s class and course of interest.</p></article><article><b>02</b><h3>Talk with the institute</h3><p>We’ll confirm current fees, batch timings and availability.</p></article><article><b>03</b><h3>Visit or request a demo</h3><p>Arrange a conversation or visit the Rasayani centre before deciding.</p></article></div>
+      <div class="faq"><h2>Questions parents ask</h2><details><summary>Which classes and courses are available?</summary><p>MJ Classes lists school SSC and CBSE support, English reading, and 11th and 12th Science and Commerce. Contact the institute to confirm current batches.</p></details><details><summary>What are the fees and batch timings?</summary><p>They can vary by course and current batch. WhatsApp or call MJ Classes for the latest details before applying.</p></details><details><summary>Can my child attend a demo class?</summary><p>Use the enquiry form to request a free demo. The institute can confirm a suitable time and availability.</p></details><details><summary>Where is MJ Classes?</summary><p>Office No. 11, Siddeshwari Corner, Diva Antilia, Wing-B, Rasayani, Maharashtra 410220. Open the map on the Contact page for directions.</p></details></div>
+    </section>
   </section>
 </main>
 <footer>
@@ -452,17 +459,18 @@
   </div>
   <div class="wrap foot-bottom">
     <span>© <span id="year"></span> MJ Classes · Rasayani</span
-    ><span>Built around learning, care and progress.</span><a href="#admin-login">Admin demo ↗</a>
+    ><span>Built around learning, care and progress.</span><a href="/admin/login">Admin login ↗</a>
   </div>
 </footer>
+<a class="whatsapp-float" href="https://wa.me/917058212507?text=Hello%20MJ%20Classes%2C%20I%27d%20like%20to%20know%20about%20your%20courses." target="_blank" rel="noreferrer" aria-label="Chat with MJ Classes on WhatsApp"><span>W</span><b>Chat with us</b></a>
 <section class="page login-page" id="admin-login">
   <div class="login">
-    <a href="#home">← Back to website</a>
+    <a href="/">← Back to website</a>
     <div class="login-card">
       <span class="monogram">MJ<small>CLASSES</small></span>
-      <div class="eyebrow">ADMINISTRATION · DEMO</div>
+      <div class="eyebrow">ADMINISTRATION</div>
       <h1>Welcome<br /><em>back.</em></h1>
-      <p>Sign in to the local demo dashboard.</p>
+      <p>Sign in to manage the MJ Classes website.</p>
       <form id="login-form">
         <label>Email<input name="email" type="email" value="demo@mjclasses.in" required /></label
         ><label
@@ -495,7 +503,7 @@
 </section>
 <section class="page admin" id="admin">
   <aside class="sidebar">
-    <a class="admin-brand" href="#admin">MJ <small>ADMIN</small></a>
+    <a class="admin-brand" href="/admin">MJ <small>ADMIN</small></a>
     <nav id="admin-nav"></nav>
     <button id="logout" class="logout">↩ Log out</button>
   </aside>

@@ -56,13 +56,14 @@ const fields = {
     'experience',
     'subjects',
     'introduction',
+    'image',
     'status',
   ],
   students: ['name', 'parent', 'mobile', 'class', 'board', 'course', 'status'],
   results: ['name', 'class', 'board', 'marks', 'percentage', 'year', 'description', 'status'],
   testimonials: ['name', 'type', 'feedback', 'rating', 'status'],
   gallery: ['title', 'category', 'image', 'status'],
-  enquiries: ['student', 'parent', 'mobile', 'class', 'board', 'course', 'message', 'status'],
+  enquiries: ['student', 'parent', 'mobile', 'class', 'board', 'course', 'preferred_time', 'message', 'status'],
   announcements: ['title', 'category', 'date', 'description', 'status'],
   content: ['name', 'heading', 'description', 'status'],
 };
@@ -103,6 +104,21 @@ function toast(s) {
   timer = setTimeout(() => t.classList.remove('show'), 2200);
 }
 function route() {
+  const adminRoute = location.pathname.startsWith('/admin');
+  document.body.classList.toggle('admin-route', adminRoute);
+  if (adminRoute) {
+    const authenticated = sessionStorage.getItem('mjclasses-admin-auth') === '1';
+    if (location.pathname === '/admin' && !authenticated) {
+      history.replaceState(null, '', '/admin/login');
+      location.pathname = '/admin/login';
+      return;
+    }
+    document.querySelectorAll('.page').forEach((p) =>
+      p.classList.toggle('active', p.id === (authenticated && location.pathname === '/admin' ? 'admin' : 'admin-login')),
+    );
+    if (authenticated && location.pathname === '/admin') render();
+    return;
+  }
   let id = (location.hash || '#home').slice(1);
   document.querySelectorAll('.page').forEach((p) => p.classList.toggle('active', p.id === id));
   document.querySelector('#nav').classList.remove('open');
@@ -110,6 +126,7 @@ function route() {
   scrollTo(0, 0);
 }
 onhashchange = route;
+window.addEventListener('popstate', route);
 document.querySelector('.menu').onclick = () =>
   document.querySelector('#nav').classList.toggle('open');
 function card(c) {
@@ -126,8 +143,11 @@ function courses(filter = 'all') {
     (b) =>
       (b.onclick = () => {
         let c = db.courses.find((x) => x.name === b.dataset.course);
+        const courseMessage = encodeURIComponent(
+          `Hello MJ Classes, please share current fees and batch timings for ${c.name}.`,
+        );
         open(
-          `<h2>${esc(c.name)}</h2><p>${esc(c.description)}</p><p>Medium: ${esc(c.medium || 'Please enquire')}<br>Subjects: ${esc(c.subjects || 'Please enquire')}</p><a class="btn navy" href="#admission" onclick="close()">Enquire ↗</a>`,
+          `<h2>${esc(c.name)}</h2><p>${esc(c.description)}</p><p>Medium: ${esc(c.medium || 'Please enquire')}<br>Subjects: ${esc(c.subjects || 'Please enquire')}</p><a class="btn navy" href="https://wa.me/917058212507?text=${courseMessage}" target="_blank" rel="noreferrer">Ask about fees and batch timings</a><p><a class="under" href="#admission" onclick="close()">Request a free demo</a></p>`,
         );
       }),
   );
@@ -143,6 +163,7 @@ document.querySelectorAll('#course-filters button').forEach(
     }),
 );
 courses();
+renderPublicProof();
 document.querySelector('#year').textContent = new Date().getFullYear();
 function selectCourses() {
   let s = document.querySelector('[name=course]');
@@ -151,6 +172,41 @@ function selectCourses() {
     db.courses.map((c) => `<option>${esc(c.name)}</option>`).join('');
 }
 selectCourses();
+function renderPublicProof() {
+  const published = (key) => db[key].filter((item) => item.status === 'Published');
+  const faculty = published('faculty');
+  const result = published('results');
+  const testimonials = published('testimonials');
+  const gallery = published('gallery').filter((item) => item.image);
+  const facultyCard = (item) => `<article class="proof-card">${item.image ? `<img src="${esc(item.image)}" alt="${esc(item.name)}" loading="lazy">` : `<div class="proof-initial">${esc((item.name || 'MJ').trim().slice(0, 1).toUpperCase())}</div>`}<div><small>${esc(item.designation || item.subjects || 'MJ Classes faculty')}</small><h3>${esc(item.name)}</h3><p>${esc(item.qualification || '')}${item.experience ? ` · ${esc(item.experience)} experience` : ''}</p><p>${esc(item.introduction || '')}</p></div></article>`;
+  const homeFaculty = document.querySelector('#home-faculty');
+  if (faculty.length && homeFaculty) {
+    homeFaculty.className = 'proof-grid';
+    homeFaculty.innerHTML = faculty.slice(0, 3).map(facultyCard).join('');
+  }
+  const facultyList = document.querySelector('#faculty-list');
+  if (faculty.length && facultyList) {
+    facultyList.className = 'wrap proof-grid';
+    facultyList.innerHTML = faculty.map(facultyCard).join('');
+  }
+  const resultsList = document.querySelector('#results-list');
+  if (results.length && resultsList) {
+    resultsList.className = 'proof-grid';
+    resultsList.innerHTML = result.map((item) => `<article class="proof-card"><small>${esc(item.year || 'Student achievement')} · ${esc(item.class || '')} ${esc(item.board || '')}</small><h3>${esc(item.name)}</h3><b class="proof-score">${esc(item.percentage || item.marks || '')}</b><p>${esc(item.description || 'Achievement shared by MJ Classes.')}</p></article>`).join('');
+  }
+  const testimonialList = document.querySelector('#testimonial-list');
+  if (testimonials.length && testimonialList) {
+    testimonialList.className = 'wrap proof-grid';
+    testimonialList.innerHTML = testimonials.map((item) => `<article class="proof-card quote-card"><div class="proof-stars">${'★'.repeat(Math.min(5, Math.max(0, Number(item.rating) || 0)))}</div><blockquote>“${esc(item.feedback)}”</blockquote><h3>${esc(item.name)}</h3><small>${esc(item.type || 'MJ Classes community')}</small></article>`).join('');
+  }
+  const galleryGrid = document.querySelector('#gallery-grid');
+  const galleryEmpty = document.querySelector('#gallery-empty');
+  if (gallery.length && galleryGrid && galleryEmpty) {
+    galleryGrid.innerHTML = gallery.map((item) => `<figure class="gallery-tile"><img src="${esc(item.image)}" alt="${esc(item.title || 'MJ Classes photo')}" loading="lazy"><figcaption>${esc(item.title || 'MJ Classes')}</figcaption></figure>`).join('');
+    galleryGrid.style.display = 'grid';
+    galleryEmpty.hidden = true;
+  }
+}
 document.querySelector('#enquiry-form').onsubmit = (e) => {
   e.preventDefault();
   let f = e.currentTarget,
@@ -161,18 +217,34 @@ document.querySelector('#enquiry-form').onsubmit = (e) => {
     m.className = 'message error';
     return;
   }
-  db.enquiries.unshift({
-    ...Object.fromEntries(new FormData(f)),
-    status: 'New',
-    date: new Date().toLocaleDateString('en-IN'),
-    created: new Date().toISOString(),
-  });
-  save();
-  m.textContent = 'Saved in this browser only. The enquiry was not sent to MJ Classes.';
+  const values = Object.fromEntries(new FormData(f));
+  const body = [
+    'Hello MJ Classes, I would like to request a free demo class / admission details.',
+    `Student: ${values.student}`,
+    `Parent: ${values.parent}`,
+    `Mobile: ${values.mobile}`,
+    `Class: ${values.class}`,
+    `Board: ${values.board || 'Not specified'}`,
+    `Course: ${values.course}`,
+    `Best time to contact: ${values.preferred_time || 'Any time'}`,
+    values.message ? `Message: ${values.message}` : '',
+  ].filter(Boolean).join('\n');
+  const url = `https://wa.me/917058212507?text=${encodeURIComponent(body)}`;
+  const opened = window.open(url, '_blank');
+  if (opened) opened.opener = null;
+  m.textContent = opened
+    ? 'WhatsApp opened with your enquiry. Press Send there to contact MJ Classes.'
+    : 'Your enquiry is ready. Open WhatsApp to send it to MJ Classes.';
   m.className = 'message';
-  f.reset();
-  selectCourses();
-  toast('Demo enquiry saved');
+  if (!opened) {
+    const link = document.createElement('a');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noreferrer';
+    link.textContent = 'Open WhatsApp';
+    link.className = 'message-link';
+    m.append(' ', link);
+  }
 };
 document.querySelector('#show-password').onclick = (e) => {
   let p = document.querySelector('#password');
@@ -186,14 +258,18 @@ document.querySelector('#login-form').onsubmit = (e) => {
   let f = e.currentTarget,
     m = f.querySelector('.message');
   if (f.email.value === 'demo@mjclasses.in' && f.password.value === 'MJClasses123') {
-    location.hash = 'admin';
+    sessionStorage.setItem('mjclasses-admin-auth', '1');
+    location.href = '/admin';
     toast('Demo login successful');
   } else {
     m.textContent = 'Use the demo credentials shown below.';
     m.className = 'message error';
   }
 };
-document.querySelector('#logout').onclick = () => (location.hash = 'admin-login');
+document.querySelector('#logout').onclick = () => {
+  sessionStorage.removeItem('mjclasses-admin-auth');
+  location.href = '/admin/login';
+};
 function render() {
   document.querySelector('#admin-title').textContent = names[active];
   document.querySelector('#admin-nav').innerHTML = Object.keys(names)
@@ -420,5 +496,4 @@ function settings() {
     toast('Settings saved locally');
   };
 }
-document.querySelector('#logout').onclick = () => (location.hash = 'admin-login');
 route();
