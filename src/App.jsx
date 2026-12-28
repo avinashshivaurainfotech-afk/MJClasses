@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import legacyScript from '../script.js?raw';
-import { siteMarkup } from './siteMarkup.js';
+import siteMarkup from './content/site.html?raw';
 
-export default function App() {
+function LegacyInteractions() {
   useEffect(() => {
     if (window.__mjClassesLegacyLoaded) return;
     window.__mjClassesLegacyLoaded = true;
@@ -12,5 +12,18 @@ export default function App() {
     document.body.appendChild(script);
   }, []);
 
+  return null;
+}
+
+function SiteMarkup() {
   return <div dangerouslySetInnerHTML={{ __html: siteMarkup }} />;
+}
+
+export default function App() {
+  return (
+    <>
+      <SiteMarkup />
+      <LegacyInteractions />
+    </>
+  );
 }
