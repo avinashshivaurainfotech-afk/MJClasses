@@ -1,26 +1,29 @@
 # MJ Classes website
 
-A responsive, frontend-only website for MJ Classes in Rasayani. It uses separate HTML, CSS and JavaScript files and requires no build step.
+Responsive MJ Classes website built with React, Vite, JavaScript, HTML and CSS.
 
 ## Run locally
 
-1. Open this folder in VS Code.
-2. Open `index.html` and click **Go Live** in the status bar (Live Server extension).
-3. Open the local URL shown by Live Server. Navigation pages are available from the main header; the demo dashboard is linked from the footer.
+1. Install [Node.js](https://nodejs.org/) if it is not installed.
+2. Open this project folder in VS Code.
+3. In the terminal, run:
 
-You can also preview `index.html` directly in a browser, though Live Server is recommended.
+   ```bash
+   npm install
+   npm run dev
+   ```
+
+4. Open the localhost address printed by Vite, usually `http://localhost:5173`.
+
+For a production build, run `npm run build`, then preview it with `npm run preview`.
 
 ## Demo admin
 
 - Email: `demo@mjclasses.in`
 - Password: `MJClasses123`
 
-The admin login is only a browser demo. It is not production authentication. Course, faculty, student, result, testimonial, gallery, enquiry, announcement, content and settings changes are saved in this browser's `localStorage`; they are not shared with other devices and are not secure storage for sensitive student information. Admission enquiries are not delivered to the institute. The initial student records are fictional demo rows. No student results or testimonials are fabricated or presented as verified.
+The admin interface is a browser-only demonstration. Content is stored in this browser's local storage; it is not sent to MJ Classes and is not secure storage for sensitive student information. Initial student rows are fictional examples.
 
 ## Logo
 
-Put the supplied original image at `assets/mj-classes-logo.png`. The page preserves its aspect ratio and shows a typographic fallback until the image is present. The project folder did not contain a logo file when this site was created.
-
-## Content notes
-
-The contact number, address, WhatsApp link, map link and listed Monday–Saturday hours use the details in the supplied brief. Course descriptions are general; fees, schedules, faculty identities, qualifications, results and testimonials are not invented.
+Place the original logo image at `assets/mj-classes-logo.png`.
