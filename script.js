@@ -47,39 +47,6 @@ const seed = {
     },
   ],
 };
-const fields = {
-  courses: ['name', 'category', 'description', 'medium', 'subjects', 'status'],
-  faculty: [
-    'name',
-    'designation',
-    'qualification',
-    'experience',
-    'subjects',
-    'introduction',
-    'image',
-    'status',
-  ],
-  students: ['name', 'parent', 'mobile', 'class', 'board', 'course', 'status'],
-  results: ['name', 'class', 'board', 'marks', 'percentage', 'year', 'description', 'status'],
-  testimonials: ['name', 'type', 'feedback', 'rating', 'status'],
-  gallery: ['title', 'category', 'image', 'status'],
-  enquiries: ['student', 'parent', 'mobile', 'class', 'board', 'course', 'preferred_time', 'message', 'status'],
-  announcements: ['title', 'category', 'date', 'description', 'status'],
-  content: ['name', 'heading', 'description', 'status'],
-};
-const names = {
-  Dashboard: 'Dashboard',
-  courses: 'Courses',
-  faculty: 'Faculty',
-  students: 'Students',
-  results: 'Results',
-  testimonials: 'Testimonials',
-  gallery: 'Gallery',
-  enquiries: 'Admission Enquiries',
-  announcements: 'Announcements',
-  content: 'Website Content',
-  settings: 'Settings',
-};
 let db;
 try {
   db = { ...seed, ...(JSON.parse(localStorage.getItem('mjclasses-data')) || {}) };
@@ -89,50 +56,23 @@ try {
 for (const key of Object.keys(seed)) {
   if (!Array.isArray(db[key])) db[key] = seed[key];
 }
-let active = 'Dashboard',
-  timer;
 const esc = (s) =>
   String(s ?? '').replace(
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   );
-function save() {
-  localStorage.setItem('mjclasses-data', JSON.stringify(db));
-}
-function toast(s) {
-  const t = document.querySelector('#toast');
-  t.textContent = s;
-  t.classList.add('show');
-  clearTimeout(timer);
-  timer = setTimeout(() => t.classList.remove('show'), 2200);
-}
 function route() {
-  const adminRoute = location.pathname.startsWith('/admin');
-  document.body.classList.toggle('admin-route', adminRoute);
-  if (adminRoute) {
-    const authenticated = sessionStorage.getItem('mjclasses-admin-auth') === '1';
-    const dashboardPath = location.pathname.replace(/\/+$/, '') === '/admin';
-    if (dashboardPath && !authenticated) {
-      history.replaceState(null, '', '/admin/login');
-      location.pathname = '/admin/login';
-      return;
-    }
-    document.querySelectorAll('.page').forEach((p) =>
-      p.classList.toggle('active', p.id === (authenticated && dashboardPath ? 'admin' : 'admin-login')),
-    );
-    if (authenticated && dashboardPath) render();
+  if (location.pathname.startsWith('/admin')) {
+    location.replace('/');
     return;
   }
   let id = (location.hash || '#home').slice(1);
   if (id === 'admin' || id === 'admin-login') {
-    location.replace(
-      sessionStorage.getItem('mjclasses-admin-auth') === '1' ? '/admin' : '/admin/login',
-    );
+    location.hash = 'home';
     return;
   }
   document.querySelectorAll('.page').forEach((p) => p.classList.toggle('active', p.id === id));
   document.querySelector('#nav').classList.remove('open');
-  if (id === 'admin') render();
   scrollTo(0, 0);
 }
 onhashchange = route;
@@ -256,210 +196,6 @@ document.querySelector('#enquiry-form').onsubmit = (e) => {
     m.append(' ', link);
   }
 };
-document.querySelector('#show-password').onclick = (e) => {
-  let p = document.querySelector('#password');
-  p.type = p.type === 'password' ? 'text' : 'password';
-  e.target.textContent = p.type === 'password' ? 'Show' : 'Hide';
-};
-document.querySelector('#forgot').onclick = () =>
-  toast('Password recovery is unavailable in this demo.');
-document.querySelector('#login-form').onsubmit = (e) => {
-  e.preventDefault();
-  let f = e.currentTarget,
-    m = f.querySelector('.message');
-  if (f.email.value === 'demo@mjclasses.in' && f.password.value === 'MJClasses123') {
-    sessionStorage.setItem('mjclasses-admin-auth', '1');
-    location.href = '/admin';
-    toast('Demo login successful');
-  } else {
-    m.textContent = 'Use the demo credentials shown below.';
-    m.className = 'message error';
-  }
-};
-document.querySelector('#logout').onclick = () => {
-  sessionStorage.removeItem('mjclasses-admin-auth');
-  location.href = '/admin/login';
-};
-function render() {
-  document.querySelector('#admin-title').textContent = names[active];
-  document.querySelector('#admin-nav').innerHTML = Object.keys(names)
-    .filter((k) => k !== 'Dashboard')
-    .concat('Dashboard')
-    .map(
-      (k) =>
-        `<button data-mod="${k}" class="${active === k ? 'selected' : ''}"><span>✳</span><em>${names[k]}</em></button>`,
-    )
-    .join('');
-  document.querySelectorAll('[data-mod]').forEach(
-    (b) =>
-      (b.onclick = () => {
-        active = b.dataset.mod;
-        render();
-      }),
-  );
-  if (active === 'Dashboard') dashboard();
-  else if (active === 'settings') settings();
-  else table(active);
-}
-function dashboard() {
-  let n = (k) => db[k].length,
-    months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-    vals = Array(12).fill(0);
-  db.enquiries.forEach((x) => vals[new Date(x.created || Date.now()).getMonth()]++);
-  let max = Math.max(1, ...vals);
-  document.querySelector('#admin-panel').innerHTML =
-    `<div class="admin-heading"><div><h2>Good to see you.</h2><p>MJ Classes demo workspace at a glance.</p></div></div><div class="stats">${[
-      ['Courses', n('courses')],
-      ['Faculty', n('faculty')],
-      ['Students', n('students')],
-      ['Admission enquiries', n('enquiries')],
-      ['Published results', db.results.filter((x) => x.status === 'Published').length],
-    ]
-      .map(
-        (x) =>
-          `<article class="stat"><small>${x[0]}</small><b>${x[1]}</b><em>Local demo data</em></article>`,
-      )
-      .join(
-        '',
-      )}</div><div class="dash-grid"><article class="panel"><h3>Monthly admission enquiries</h3><div class="bars">${months.map((m, i) => `<div class="bar"><i style="height:${Math.max(5, (vals[i] / max) * 120)}px"></i><span>${m}</span></div>`).join('')}</div></article><article class="panel"><h3>Course distribution</h3><p>Sample programme categories</p><div class="dist"><div><span>School education</span><i><b style="width:43%"></b></i><strong>3</strong></div><div><span>Junior college</span><i><b style="width:57%"></b></i><strong>4</strong></div></div><h3>Admission status</h3>${['New', 'Contacted', 'Follow-up', 'Admitted', 'Closed'].map((s) => `<p>${s}: ${db.enquiries.filter((x) => x.status === s).length}</p>`).join('')}</article><article class="panel"><h3>Recent activity</h3><p>${
-      db.enquiries
-        .slice(0, 4)
-        .map((x) => esc(x.student) + ' · admission enquiry')
-        .join('<br>') || 'No local activity yet.'
-    }</p></article><article class="panel"><h3>Demo records</h3><p>Initial student records are fictional examples. Replace or remove them before sharing.</p></article></div>`;
-}
-function row(k, r, i) {
-  let status = r.status || 'Published';
-  return `<tr data-status="${esc(status)}" data-cat="${esc(r.category || '')}">${fields[k]
-    .slice(0, 6)
-    .map((f) => `<td>${esc(r[f] || '—')}</td>`)
-    .join(
-      '',
-    )}<td><span class="pill">${esc(status)}</span></td><td class="row-actions"><button data-view="${i}">View</button><button data-edit="${i}">Edit</button>${['courses', 'faculty', 'results', 'testimonials', 'gallery', 'content'].includes(k) ? `<button data-pub="${i}">${status === 'Published' ? 'Hide' : 'Publish'}</button>` : ''}<button class="del" data-del="${i}">Delete</button></td></tr>`;
-}
-function table(k) {
-  let q = (document.querySelector('#admin-search').value || '').toLowerCase(),
-    rs = db[k]
-      .map((r, i) => ({ r, i }))
-      .filter((x) => JSON.stringify(x.r).toLowerCase().includes(q));
-  document.querySelector('#admin-panel').innerHTML =
-    `<div class="admin-heading"><div><h2>${names[k]}</h2><p>${k === 'students' ? 'Fictional demo student records. ' : ''}Manage local demo content.</p></div><button id="add" class="btn navy">＋ Add record</button></div><div class="toolbar"><input id="module-search" placeholder="Search ${names[k]}" value="${esc(q)}">${k === 'enquiries' ? '<select id="status-filter"><option>All statuses</option><option>New</option><option>Contacted</option><option>Follow-up</option><option>Admitted</option><option>Closed</option></select>' : ''}${k === 'courses' ? '<select id="category-filter"><option>All categories</option><option>School Education</option><option>Junior College</option></select>' : ''}</div><div class="table-wrap"><table class="data"><thead><tr>${fields[
-      k
-    ]
-      .slice(0, 6)
-      .map((f) => `<th>${f.toUpperCase()}</th>`)
-      .join(
-        '',
-      )}<th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="rows">${rs.map((x) => row(k, x.r, x.i)).join('') || '<tr><td class="empty-row">No records found.</td></tr>'}</tbody></table></div><p class="module-note">Saved in this browser only. Avoid sensitive student information.</p>`;
-  document.querySelector('#add').onclick = () => edit(k);
-  document.querySelector('#module-search').oninput = (e) => {
-    document.querySelector('#admin-search').value = e.target.value;
-    table(k);
-    document.querySelector('#module-search').focus();
-  };
-  document
-    .querySelector('#status-filter')
-    ?.addEventListener('change', (e) =>
-      document
-        .querySelectorAll('#rows tr')
-        .forEach(
-          (t) =>
-            (t.hidden =
-              e.target.value !== 'All statuses' && !t.dataset.status.includes(e.target.value)),
-        ),
-    );
-  document
-    .querySelector('#category-filter')
-    ?.addEventListener('change', (e) =>
-      document
-        .querySelectorAll('#rows tr')
-        .forEach(
-          (t) =>
-            (t.hidden =
-              e.target.value !== 'All categories' && !t.dataset.cat.includes(e.target.value)),
-        ),
-    );
-  document
-    .querySelectorAll('[data-edit]')
-    .forEach((b) => (b.onclick = () => edit(k, +b.dataset.edit)));
-  document
-    .querySelectorAll('[data-del]')
-    .forEach((b) => (b.onclick = () => del(k, +b.dataset.del)));
-  document.querySelectorAll('[data-pub]').forEach(
-    (b) =>
-      (b.onclick = () => {
-        let r = db[k][+b.dataset.pub];
-        r.status = r.status === 'Published' ? 'Unpublished' : 'Published';
-        save();
-        render();
-      }),
-  );
-  document
-    .querySelectorAll('[data-view]')
-    .forEach((b) => (b.onclick = () => view(k, +b.dataset.view)));
-}
-function edit(k, i = null) {
-  let old = i === null ? {} : db[k][i],
-    html = fields[k]
-      .map((f) => {
-        if (f === 'status')
-          return `<label>${f}<select name="status">${['Published', 'Unpublished', 'New', 'Contacted', 'Follow-up', 'Admitted', 'Closed', 'Approved', 'Rejected'].map((s) => `<option ${old.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></label>`;
-        if (f === 'category')
-          return `<label>${f}<select name="category">${(k === 'gallery' ? ['Classroom', 'Faculty', 'Students', 'Events', 'Activities', 'Infrastructure'] : ['School Education', 'Junior College']).map((s) => `<option>${s}</option>`).join('')}</select></label>`;
-        if (f === 'image')
-          return `<label>image<input name="image" type="file" accept="image/*"></label>`;
-        if (['description', 'feedback', 'message', 'introduction', 'subjects'].includes(f))
-          return `<label>${f}<textarea name="${f}">${esc(old[f] || '')}</textarea></label>`;
-        return `<label>${f}<input name="${f}" value="${esc(old[f] || '')}"></label>`;
-      })
-      .join('');
-  open(
-    `<div class="eyebrow">${i === null ? 'CREATE' : 'UPDATE'} · ${names[k]}</div><h2>${i === null ? 'Add' : 'Edit'} record</h2><form id="record">${html}<button class="btn navy">Save ↗</button></form>`,
-  );
-  document.querySelector('#record').onsubmit = async (e) => {
-    e.preventDefault();
-    let d = { ...old };
-    for (let [f, v] of new FormData(e.currentTarget)) {
-      if (f === 'image' && v.size) d.image = await dataURL(v);
-      else d[f] = v;
-    }
-    if (i === null) db[k].unshift(d);
-    else db[k][i] = d;
-    save();
-    close();
-    render();
-    toast('Saved locally');
-  };
-}
-function dataURL(f) {
-  return new Promise((ok) => {
-    let r = new FileReader();
-    r.onload = () => ok(r.result);
-    r.readAsDataURL(f);
-  });
-}
-function del(k, i) {
-  open(
-    '<h2>Delete this record?</h2><p>This removes it from local demo data in this browser.</p><button id="yes" class="btn navy">Delete</button>',
-  );
-  document.querySelector('#yes').onclick = () => {
-    db[k].splice(i, 1);
-    save();
-    close();
-    render();
-    toast('Record deleted');
-  };
-}
-function view(k, i) {
-  let r = db[k][i];
-  open(
-    `<div class="eyebrow">${names[k]} · DETAILS</div><h2>${esc(r.name || r.student || r.title || 'Record')}</h2>${r.image ? `<img src="${esc(r.image)}" style="max-width:100%;max-height:160px">` : ''}${Object.entries(
-      r,
-    )
-      .map(([a, b]) => `<p><b>${esc(a)}:</b> ${esc(b)}</p>`)
-      .join('')}`,
-  );
-}
 function open(s) {
   document.querySelector('#modal-body').innerHTML = s;
   document.querySelector('#backdrop').hidden = false;
@@ -474,36 +210,4 @@ document.querySelector('#backdrop').onclick = (e) => {
 onkeydown = (e) => {
   if (e.key === 'Escape') close();
 };
-document.querySelector('#admin-search').oninput = () => {
-  if (active !== 'Dashboard' && active !== 'settings') table(active);
-};
-document.querySelector('#side-toggle').onclick = () =>
-  document.querySelector('#admin').classList.toggle('collapsed');
-document.querySelector('#profile').onclick = () => {
-  active = 'settings';
-  render();
-};
-document.querySelector('#admin-panel').onclick = (e) => {
-  let b = e.target.closest('[data-mod]');
-  if (b) {
-    active = b.dataset.mod;
-    render();
-  }
-};
-function settings() {
-  let s = {};
-  try {
-    s = JSON.parse(localStorage.getItem('mjclasses-settings') || '{}');
-  } catch {}
-  document.querySelector('#admin-panel').innerHTML =
-    `<div class="admin-heading"><div><h2>Settings</h2><p>Institute information and demo preferences.</p></div></div><div class="settings"><article><h3>Institute information</h3><label>Institute name<input name="institute" value="${esc(s.institute || 'MJ CLASSES')}"></label><label>Contact<input name="phone" value="${esc(s.phone || '+91 70582 12507')}"></label><label>Address<textarea name="address">${esc(s.address || 'Office No. 11, Siddeshwari Corner, Diva Antilia, Wing-B, Rasayani, Maharashtra 410220, India.')}</textarea></label><label>Opening hours<input name="hours" value="${esc(s.hours || 'Monday–Saturday: 8:30 AM–8:00 PM')}"></label><button class="btn navy" id="save-settings">Save settings</button></article><article><h3>Admin profile</h3><label>Name<input name="adminName" value="${esc(s.adminName || 'Administrator')}"></label><label>Email<input name="adminEmail" value="${esc(s.adminEmail || 'demo@mjclasses.in')}"></label><h3>Theme</h3><p>Warm ivory · cream · navy and gold</p><div class="notice">Logo: assets/mj-classes-logo.png. Place the original logo there.</div></article></div>`;
-  document.querySelector('#save-settings').onclick = () => {
-    let x = {};
-    document
-      .querySelectorAll('.settings input,.settings textarea')
-      .forEach((i) => (x[i.name] = i.value));
-    localStorage.setItem('mjclasses-settings', JSON.stringify(x));
-    toast('Settings saved locally');
-  };
-}
 route();
