@@ -82,9 +82,12 @@ const names = {
 };
 let db;
 try {
-  db = JSON.parse(localStorage.getItem('mjclasses-data')) || seed;
+  db = { ...seed, ...(JSON.parse(localStorage.getItem('mjclasses-data')) || {}) };
 } catch {
   db = seed;
+}
+for (const key of Object.keys(seed)) {
+  if (!Array.isArray(db[key])) db[key] = seed[key];
 }
 let active = 'Dashboard',
   timer;
@@ -108,18 +111,25 @@ function route() {
   document.body.classList.toggle('admin-route', adminRoute);
   if (adminRoute) {
     const authenticated = sessionStorage.getItem('mjclasses-admin-auth') === '1';
-    if (location.pathname === '/admin' && !authenticated) {
+    const dashboardPath = location.pathname.replace(/\/+$/, '') === '/admin';
+    if (dashboardPath && !authenticated) {
       history.replaceState(null, '', '/admin/login');
       location.pathname = '/admin/login';
       return;
     }
     document.querySelectorAll('.page').forEach((p) =>
-      p.classList.toggle('active', p.id === (authenticated && location.pathname === '/admin' ? 'admin' : 'admin-login')),
+      p.classList.toggle('active', p.id === (authenticated && dashboardPath ? 'admin' : 'admin-login')),
     );
-    if (authenticated && location.pathname === '/admin') render();
+    if (authenticated && dashboardPath) render();
     return;
   }
   let id = (location.hash || '#home').slice(1);
+  if (id === 'admin' || id === 'admin-login') {
+    location.replace(
+      sessionStorage.getItem('mjclasses-admin-auth') === '1' ? '/admin' : '/admin/login',
+    );
+    return;
+  }
   document.querySelectorAll('.page').forEach((p) => p.classList.toggle('active', p.id === id));
   document.querySelector('#nav').classList.remove('open');
   if (id === 'admin') render();
