@@ -12,6 +12,7 @@ import legacyScript from '../script.js?raw';
 import heroStudentVisual from '../assets/mj-hero-student.webp';
 import goalJeeImage from '../assets/goal-jee.webp';
 import goalNeetImage from '../assets/goal-neet.webp';
+import goalCommerceImage from '../assets/goal-commerce-young-adult.webp';
 import goalClassesOneToFourImage from '../assets/goal-classes-1-4.webp';
 import goalClassesFiveToTenImage from '../assets/goal-classes-5-10.webp';
 import siteMarkup from './content/site.html?raw';
@@ -34,6 +35,7 @@ function SiteMarkup() {
     .replace('__hero_student_asset__', heroStudentVisual)
     .replace('__goal_jee__', goalJeeImage)
     .replace('__goal_neet__', goalNeetImage)
+    .replace('__goal_commerce__', goalCommerceImage)
     .replace('__goal_classes_1_4__', goalClassesOneToFourImage)
     .replace('__goal_classes_5_10__', goalClassesFiveToTenImage);
   return <div dangerouslySetInnerHTML={{ __html: markup }} />;
