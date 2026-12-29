@@ -1,5 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { gsap } from 'gsap';
 import {
   MotionConfig,
   motion,
@@ -18,6 +19,86 @@ import mjClassesSealImage from '../assets/mj-classes-seal.webp';
 import goalClassesOneToFourImage from '../assets/goal-classes-1-4.webp';
 import goalClassesFiveToTenImage from '../assets/goal-classes-5-10.webp';
 import siteMarkup from './content/site.html?raw';
+import './logo-intro.css';
+
+const INTRO_SESSION_KEY = 'mj-classes-logo-intro-played';
+
+function IntroOverlay({ onComplete }) {
+  const overlayRef = useRef(null);
+  const logoRef = useRef(null);
+  const titleRef = useRef(null);
+  const taglineRef = useRef(null);
+
+  useEffect(() => {
+    const overlay = overlayRef.current;
+    if (!overlay) return undefined;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const letters = titleRef.current?.querySelectorAll('[data-intro-letter]') || [];
+    const timeline = gsap.timeline({ onComplete });
+
+    if (reducedMotion) {
+      gsap.set([logoRef.current, titleRef.current, taglineRef.current], { autoAlpha: 1 });
+      timeline.to(overlay, { autoAlpha: 0, duration: 0.35, delay: 0.55, ease: 'power1.out' });
+      return () => timeline.kill();
+    }
+
+    gsap.set(logoRef.current, { autoAlpha: 0, scale: 0.72, rotate: -5 });
+    gsap.set(letters, { autoAlpha: 0, y: 20, rotateX: -45, transformOrigin: '50% 100%' });
+    gsap.set(taglineRef.current, { autoAlpha: 0, y: 10 });
+    gsap.set(overlay, { autoAlpha: 1 });
+
+    timeline
+      .to(logoRef.current, {
+        autoAlpha: 1,
+        scale: 1.04,
+        rotate: 0,
+        duration: 1.05,
+        ease: 'power3.out',
+      })
+      .to(logoRef.current, { scale: 1, duration: 0.45, ease: 'power2.out' }, '-=0.25')
+      .to(letters, {
+        autoAlpha: 1,
+        y: 0,
+        rotateX: 0,
+        duration: 0.72,
+        stagger: 0.045,
+        ease: 'back.out(1.35)',
+      }, '-=0.05')
+      .to(taglineRef.current, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power2.out' }, '-=0.2')
+      .to({}, { duration: 0.55 })
+      .to(overlay, { autoAlpha: 0, duration: 0.75, ease: 'power2.inOut' });
+
+    return () => timeline.kill();
+  }, [onComplete]);
+
+  return (
+    <div className="logo-intro" ref={overlayRef} role="status" aria-label="MJ Classes">
+      <div className="logo-intro__lockup">
+        <img
+          className="logo-intro__logo"
+          ref={logoRef}
+          src={mjClassesSealImage}
+          alt=""
+          aria-hidden="true"
+        />
+        <h1 className="logo-intro__title" ref={titleRef} aria-label="MJ CLASSES">
+          {'MJ CLASSES'.split('').map((letter, index) => (
+            <span
+              className="logo-intro__letter"
+              data-intro-letter
+              aria-hidden="true"
+              key={`${letter}-${index}`}
+            >
+              {letter === ' ' ? '\u00a0' : letter}
+            </span>
+          ))}
+        </h1>
+        <p className="logo-intro__tagline" ref={taglineRef}>LEARN <span>•</span> THINK <span>•</span> PROGRESS</p>
+      </div>
+    </div>
+  );
+}
 
 function LegacyInteractions() {
   useEffect(() => {
@@ -165,9 +246,28 @@ function AnimatedWebsite() {
 }
 
 export default function App() {
+  const [showIntro, setShowIntro] = useState(() => {
+    try {
+      return !window.sessionStorage.getItem(INTRO_SESSION_KEY);
+    } catch {
+      return true;
+    }
+  });
+  const completeIntro = useCallback(() => setShowIntro(false), []);
+
+  useEffect(() => {
+    if (!showIntro) return;
+    try {
+      window.sessionStorage.setItem(INTRO_SESSION_KEY, 'true');
+    } catch {
+      // The intro still completes if browser storage is unavailable.
+    }
+  }, [showIntro]);
+
   return (
     <MotionConfig reducedMotion="user">
       <AnimatedWebsite />
+      {showIntro && <IntroOverlay onComplete={completeIntro} />}
     </MotionConfig>
   );
 }
