@@ -163,7 +163,8 @@ function MotionEnhancements({ scope, animate }) {
       { threshold: 0.14 },
     );
 
-    const revealSelector = '.pagehead, .section-title';
+    const revealSelector =
+      '.pagehead, .goal-section, .stats-strip, .section-title, .goal-card, .stats-grid article, .course-card, .principles article, .proof-card, .steps article, .faq details, .dark .split, .band .split';
     const observeReveals = () => {
       root.querySelectorAll(revealSelector).forEach((element) => {
         if (revealed.has(element)) return;
