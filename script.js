@@ -200,7 +200,7 @@ function matchesCourseFilter(course, filter) {
 let courseRenderTimer;
 function courses(filter = 'all') {
   let list = db.courses.filter((c) => c.status !== 'Unpublished');
-  document.querySelector('#home-courses').innerHTML = list.slice(0, 4).map(card).join('');
+  document.querySelector('#home-courses').innerHTML = list.slice(0, 1).map(card).join('');
   const filtered = list.filter((c) => matchesCourseFilter(c, filter));
   const grid = document.querySelector('#all-courses');
   const updateGrid = () => {
