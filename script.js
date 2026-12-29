@@ -2,7 +2,7 @@ const seed = {
   courses: [
     ['Classes 1–10 SSC', 'School Education'],
     ['Classes 1–10 CBSE', 'School Education'],
-    ['Commerce', 'Junior College'],
+    ['Commerce', 'Commerce'],
     ['11th Science', 'Junior College'],
     ['11th Commerce', 'Junior College'],
     ['12th Science', 'Junior College'],
@@ -13,7 +13,7 @@ const seed = {
     description: [
       'School subject support for SSC learners in Classes 1-10.',
       'School subject support for CBSE learners in Classes 1-10.',
-      'Commerce support for 11th and 12th.',
+      'Commerce support for 12th.',
       'Junior college Science support. Ask about subjects and current batches.',
       'Junior college Commerce support. Ask about subjects and current batches.',
       'Junior college Science support. Ask about subjects and current batches.',
@@ -69,8 +69,8 @@ db.courses = db.courses.map((course) =>
     ? {
         ...course,
         name: 'Commerce',
-        category: 'Junior College',
-        description: 'Commerce support for 11th and 12th.',
+        category: 'Commerce',
+        description: 'Commerce support for 12th.',
         icon: '₹',
       }
     : course,
@@ -80,6 +80,11 @@ const esc = (s) =>
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   );
+db.courses = db.courses.map((course) =>
+  String(course.name || '').trim().toLowerCase() === 'commerce'
+    ? { ...course, category: 'Commerce', description: 'Commerce support for 12th.' }
+    : course,
+);
 function route() {
   if (location.pathname.startsWith('/admin')) {
     location.replace('/');
