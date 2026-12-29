@@ -3,7 +3,7 @@ const seed = {
     ['Classes 1–10 SSC', 'School Education'],
     ['Classes 1–10 CBSE', 'School Education'],
     ['Commerce', 'Commerce'],
-    ['11th Science', 'Junior College'],
+    ['Science', 'Science'],
     ['11th Commerce', 'Junior College'],
     ['12th Science', 'Junior College'],
     ['12th Commerce', 'Junior College'],
@@ -14,7 +14,7 @@ const seed = {
       'School subject support for SSC learners in Classes 1-10.',
       'School subject support for CBSE learners in Classes 1-10.',
       'Commerce support for 12th.',
-      'Junior college Science support. Ask about subjects and current batches.',
+      'Science subject support. Ask about subjects and current batches.',
       'Junior college Commerce support. Ask about subjects and current batches.',
       'Junior college Science support. Ask about subjects and current batches.',
       'Junior college Commerce support. Ask about subjects and current batches.',
@@ -83,6 +83,16 @@ const esc = (s) =>
 db.courses = db.courses.map((course) =>
   String(course.name || '').trim().toLowerCase() === 'commerce'
     ? { ...course, category: 'Commerce', description: 'Commerce support for 12th.' }
+    : course,
+);
+db.courses = db.courses.map((course) =>
+  String(course.name || '').trim().toLowerCase() === '11th science'
+    ? {
+        ...course,
+        name: 'Science',
+        category: 'Science',
+        description: 'Science subject support. Ask about subjects and current batches.',
+      }
     : course,
 );
 function route() {
