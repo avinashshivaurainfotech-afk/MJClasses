@@ -142,23 +142,6 @@ function MotionEnhancements({ scope, animate }) {
           />,
           activeFilterButton,
         )}
-      <motion.nav
-        className="mobile-action-bar"
-        aria-label="Quick contact actions"
-        initial={{ opacity: 0, y: 56 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.42, ease: 'easeOut', delay: 0.55 }}
-      >
-        <a href="tel:+917387859144"><span aria-hidden="true">☎</span>Call</a>
-        <a
-          href="https://wa.me/917387859144?text=Hello%20MJ%20Classes%2C%20I%20would%20like%20to%20know%20more%20about%20your%20courses."
-          target="_blank"
-          rel="noreferrer"
-        >
-          <span aria-hidden="true">✆</span>WhatsApp
-        </a>
-        <a className="mobile-demo-action" href="#admission"><span aria-hidden="true">↗</span>Book Demo</a>
-      </motion.nav>
     </>
   );
 }
