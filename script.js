@@ -2,7 +2,7 @@ const seed = {
   courses: [
     ['Classes 1–10 SSC', 'School Education'],
     ['Classes 1–10 CBSE', 'School Education'],
-    ['Commerce (Ages 16–17)', 'Junior College'],
+    ['Commerce', 'Junior College'],
     ['11th Science', 'Junior College'],
     ['11th Commerce', 'Junior College'],
     ['12th Science', 'Junior College'],
@@ -13,7 +13,7 @@ const seed = {
     description: [
       'School subject support for SSC learners in Classes 1-10.',
       'School subject support for CBSE learners in Classes 1-10.',
-      'Commerce support for 11th and 12th, usually ages 16–17.',
+      'Commerce support for 11th and 12th.',
       'Junior college Science support. Ask about subjects and current batches.',
       'Junior college Commerce support. Ask about subjects and current batches.',
       'Junior college Science support. Ask about subjects and current batches.',
@@ -68,9 +68,9 @@ db.courses = db.courses.map((course) =>
   String(course.name || '').trim().toLowerCase() === 'english reading'
     ? {
         ...course,
-        name: 'Commerce (Ages 16–17)',
+        name: 'Commerce',
         category: 'Junior College',
-        description: 'Commerce support for 11th and 12th, usually ages 16–17.',
+        description: 'Commerce support for 11th and 12th.',
         icon: '₹',
       }
     : course,
