@@ -144,13 +144,12 @@ document.querySelector('.menu').onclick = (event) => {
 };
 const themeButton = document.querySelector('#theme-toggle');
 const savedTheme = localStorage.getItem('mjclasses-theme');
-const preferredTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
   themeButton.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
   themeButton.textContent = theme === 'dark' ? '☀' : '◐';
 }
-setTheme(savedTheme || preferredTheme);
+setTheme(savedTheme || 'light');
 themeButton.onclick = () => {
   const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   localStorage.setItem('mjclasses-theme', theme);
