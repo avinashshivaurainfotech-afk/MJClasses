@@ -22,7 +22,8 @@
     ☰
   </button>
   <nav id="nav" aria-label="Main navigation">
-    <a href="#home">Home</a><a href="#about">About us</a><a href="#courses">Courses</a
+     <a href="#home">Home</a><a href="#about">About us</a><a href="#courses">Courses</a
+     ><a href="#student-hub">Student Hub</a
     ><a href="#faculty">Faculty</a><a href="#results">Results</a
     ><a href="#testimonials">Testimonials</a><a href="#gallery">Gallery</a
     ><a href="#contact">Contact</a><a class="btn gold" href="#admission">Enroll now ↗</a>
@@ -33,12 +34,16 @@
     <div class="hero wrap">
       <div>
         <div class="eyebrow">WELCOME TO MJ CLASSES · Kharadi</div>
-        <h1>MJ <em>CLASSES</em></h1>
-        <h2 class="hero-subtitle">Learn Smart. Dream Big. Achieve More.</h2>
+        <h1>Learn Today,<br /><em>Lead Tomorrow.</em></h1>
+        <h2 class="hero-subtitle">School and junior college learning in Kharadi.</h2>
         <p class="lead">
-          Learning support for Classes 1–12 and 11th–12th Science and Commerce, with clear teaching
-          and personal attention in Kharadi.
+          School support for Classes 1–10 SSC and CBSE, plus 11th–12th Science and Commerce learning
+          in Kharadi.
         </p>
+        <div class="hero-actions">
+          <a class="btn gold" href="#courses">Explore courses <span aria-hidden="true">↗</span></a>
+          <a class="btn hero-enroll" href="#admission">Enroll now</a>
+        </div>
         <div class="hero-note">
           ✳ <span>Learning that grows with you<br /><small>LEARN · THINK · PROGRESS</small></span>
         </div>
@@ -343,6 +348,91 @@
       </p>
     </div>
   </section>
+  <section class="page student-hub-page" id="student-hub">
+    <div class="pagehead wrap">
+      <div class="eyebrow">STUDENT HUB</div>
+      <h1>Your learning,<br /><em>all in one place.</em></h1>
+      <p>Explore sample study notes and practice questions. Live attendance, progress and schedules need an institute account.</p>
+    </div>
+    <div class="wrap">
+      <div class="hub-hero">
+        <div class="hub-hero-copy">
+          <span class="hub-demo-badge">FRONTEND DEMO</span>
+          <h2>A clear next step<br /><em>starts here.</em></h2>
+          <p>This student area is a preview. It does not connect to an account or save personal records.</p>
+          <a class="btn gold" href="#study-materials">Browse study materials</a>
+        </div>
+        <figure class="hub-classroom-figure">
+          <img src="__student_classroom__" alt="Illustrative classroom scene with students learning together" loading="lazy" />
+          <figcaption>Illustrative classroom image</figcaption>
+        </figure>
+      </div>
+      <nav class="hub-jump-nav" aria-label="Student hub sections">
+        <a href="#student-dashboard">Dashboard</a>
+        <a href="#study-materials">Study materials</a>
+        <a href="#practice-tests">Practice tests</a>
+        <a href="#class-timetable">Timetable</a>
+        <a href="#student-announcements">Announcements</a>
+      </nav>
+      <section class="hub-section" id="student-dashboard" aria-labelledby="dashboard-title">
+        <div class="hub-section-heading">
+          <div><div class="eyebrow">DASHBOARD PREVIEW</div><h2 id="dashboard-title">Your study overview</h2></div>
+          <span class="hub-status">No student account connected</span>
+        </div>
+        <div class="hub-stat-grid">
+          <article class="hub-stat-card"><span class="hub-stat-icon">01</span><small>ATTENDANCE</small><strong>Not connected</strong><p>Personal attendance is available through the institute.</p></article>
+          <article class="hub-stat-card"><span class="hub-stat-icon">02</span><small>STUDY PROGRESS</small><strong>Not connected</strong><p>Your progress appears after an account is connected.</p></article>
+          <article class="hub-stat-card"><span class="hub-stat-icon">03</span><small>UPCOMING TESTS</small><strong>No dates published</strong><p>Ask MJ Classes for the current test calendar.</p></article>
+          <article class="hub-stat-card"><span class="hub-stat-icon">04</span><small>ANNOUNCEMENTS</small><strong>No notices published</strong><p>Official updates will appear here when available.</p></article>
+        </div>
+      </section>
+      <section class="hub-section" id="study-materials" aria-labelledby="materials-title">
+        <div class="hub-section-heading">
+          <div><div class="eyebrow">STUDY MATERIALS</div><h2 id="materials-title">Notes by class and subject</h2></div>
+          <span class="hub-status">Sample revision PDFs</span>
+        </div>
+        <p class="hub-section-intro">These independent demo notes are for practice and are not official MJ Classes handouts. Confirm your current syllabus with the institute.</p>
+        <div class="hub-filter-row">
+          <label>Class group<select id="materials-class-filter"><option value="all">All class groups</option><option value="1-10">Classes 1-10</option><option value="11-12">Classes 11-12</option></select></label>
+          <label>Subject<select id="materials-subject-filter"><option value="all">All subjects</option><option value="mathematics">Mathematics</option><option value="science">Science</option><option value="commerce">Commerce</option></select></label>
+        </div>
+        <div class="hub-resource-grid" id="materials-grid">
+          <article class="hub-resource-card" data-material-class="1-10" data-material-subject="mathematics"><span class="hub-resource-type">SAMPLE PDF · MATHEMATICS</span><h3>Fractions: quick notes</h3><p>Key terms, equivalent fractions and short practice questions.</p><a class="hub-download" href="materials/classes-1-10-mathematics-fractions.pdf" download>Download PDF <span aria-hidden="true">↓</span></a></article>
+          <article class="hub-resource-card" data-material-class="1-10" data-material-subject="science"><span class="hub-resource-type">SAMPLE PDF · SCIENCE</span><h3>Force and motion</h3><p>Review force, speed, units and a worked example.</p><a class="hub-download" href="materials/classes-1-10-science-force-motion.pdf" download>Download PDF <span aria-hidden="true">↓</span></a></article>
+          <article class="hub-resource-card" data-material-class="11-12" data-material-subject="science"><span class="hub-resource-type">SAMPLE PDF · SCIENCE</span><h3>Newton's second law</h3><p>Read the equation, check units and try a short problem.</p><a class="hub-download" href="materials/classes-11-12-science-newtons-law.pdf" download>Download PDF <span aria-hidden="true">↓</span></a></article>
+          <article class="hub-resource-card" data-material-class="11-12" data-material-subject="commerce"><span class="hub-resource-type">SAMPLE PDF · COMMERCE</span><h3>The accounting equation</h3><p>Review assets, liabilities, capital and a worked example.</p><a class="hub-download" href="materials/classes-11-12-commerce-accounting-equation.pdf" download>Download PDF <span aria-hidden="true">↓</span></a></article>
+        </div>
+        <p class="hub-no-materials" id="materials-empty" hidden>No sample PDFs match those filters.</p>
+      </section>
+      <section class="hub-section" id="practice-tests" aria-labelledby="tests-title">
+        <div class="hub-section-heading">
+          <div><div class="eyebrow">ONLINE PRACTICE</div><h2 id="tests-title">Check your understanding</h2></div>
+          <span class="hub-status">Demo scores are not saved</span>
+        </div>
+        <div class="hub-test-grid" id="practice-test-list">
+          <article class="hub-test-card"><span class="hub-test-mark">SCI</span><small>SCIENCE · SAMPLE</small><h3>Science foundations</h3><p>5 multiple-choice questions · 5 minutes</p><button class="hub-action-button" type="button" data-test-start="science">Start practice test</button></article>
+          <article class="hub-test-card"><span class="hub-test-mark hub-test-mark-orange">COM</span><small>COMMERCE · SAMPLE</small><h3>Commerce foundations</h3><p>5 multiple-choice questions · 5 minutes</p><button class="hub-action-button" type="button" data-test-start="commerce">Start practice test</button></article>
+        </div>
+        <div class="hub-test-player" id="practice-test-player" hidden>
+          <div class="hub-test-player-head"><div><small id="practice-test-label">SAMPLE PRACTICE</small><h3 id="practice-test-title"></h3></div><span class="hub-timer" id="practice-test-timer" role="timer">05:00</span></div>
+          <form id="practice-test-form"><div id="practice-test-questions"></div><div class="hub-test-actions"><button class="btn gold" type="submit">Submit answers</button><button class="hub-text-button" type="button" id="practice-test-again" hidden>Try again</button><button class="hub-text-button" type="button" id="practice-test-cancel">Back to tests</button></div><p class="hub-test-result" id="practice-test-result" role="status" hidden></p></form>
+        </div>
+      </section>
+      <section class="hub-section" id="class-timetable" aria-labelledby="timetable-title">
+        <div class="hub-section-heading"><div><div class="eyebrow">CLASS TIMETABLE</div><h2 id="timetable-title">Plan your learning time</h2></div></div>
+        <div class="hub-schedule-grid">
+          <article><small>SCHOOL EDUCATION</small><h3>Classes 1-10 · SSC and CBSE</h3><p>Ask the institute to confirm your current batch time.</p></article>
+          <article><small>SCIENCE</small><h3>Classes 11-12 · Science</h3><p>Ask the institute to confirm your current batch time.</p></article>
+          <article><small>COMMERCE</small><h3>Classes 11-12 · Commerce</h3><p>Ask the institute to confirm your current batch time.</p></article>
+        </div>
+        <div class="hub-empty-panel"><span class="hub-panel-icon">TEST</span><div><h3>Upcoming test dates have not been published here</h3><p>Contact MJ Classes for the latest timetable and test calendar.</p></div><a class="hub-inline-link" href="https://wa.me/917387859144?text=Hello%20MJ%20Classes%2C%20please%20share%20the%20current%20class%20timetable%20and%20upcoming%20test%20dates." target="_blank" rel="noreferrer">Ask for the timetable ↗</a></div>
+      </section>
+      <section class="hub-section" id="student-announcements" aria-labelledby="announcements-title">
+        <div class="hub-section-heading"><div><div class="eyebrow">ANNOUNCEMENTS</div><h2 id="announcements-title">Updates from MJ Classes</h2></div></div>
+        <div class="hub-empty-panel"><span class="hub-panel-icon hub-panel-icon-orange">NOTE</span><div><h3>No official announcements are posted here yet</h3><p>This preview is not connected to an institute notice feed. Contact MJ Classes if you need a current update.</p></div><a class="hub-inline-link" href="https://wa.me/917387859144?text=Hello%20MJ%20Classes%2C%20please%20share%20any%20current%20announcements." target="_blank" rel="noreferrer">Contact the institute ↗</a></div>
+      </section>
+    </div>
+  </section>
   <section class="page" id="faculty">
     <div class="pagehead wrap">
       <div class="eyebrow">OUR FACULTY</div>
@@ -368,14 +458,10 @@
       <p>Student achievements will be listed here only after the institute verifies the details.</p>
     </div>
     <div class="wrap">
-      <div class="filters">
-        <select aria-label="Academic year">
-          <option>All academic years</option></select
-        ><select aria-label="Class">
-          <option>All classes</option></select
-        ><select aria-label="Board">
-          <option>All boards</option>
-        </select>
+      <div class="filters" id="results-filters" hidden>
+        <select id="results-year-filter" aria-label="Filter by academic year"><option value="all">All academic years</option></select>
+        <select id="results-class-filter" aria-label="Filter by class"><option value="all">All classes</option></select>
+        <select id="results-board-filter" aria-label="Filter by board"><option value="all">All boards</option></select>
       </div>
       <div class="empty" id="results-list">
         <span>✦</span>
@@ -629,7 +715,7 @@
     </div>
     <div>
       <b>EXPLORE</b><a href="#about">About us</a><a href="#courses">Courses</a
-      ><a href="#faculty">Faculty</a><a href="#results">Results</a>
+      ><a href="#student-hub">Student Hub</a><a href="#faculty">Faculty</a><a href="#results">Results</a>
     </div>
     <div>
       <b>CONNECT</b><a href="tel:+917387859144">+91 73878 59144</a

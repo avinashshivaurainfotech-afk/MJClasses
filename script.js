@@ -125,15 +125,19 @@ function route() {
     location.hash = 'home';
     return;
   }
-  document.querySelectorAll('.page').forEach((p) => p.classList.toggle('active', p.id === id));
+  const target = document.getElementById(id);
+  const page = target?.matches('.page') ? target : target?.closest('.page');
+  const pageId = page?.id || 'home';
+  document.querySelectorAll('.page').forEach((p) => p.classList.toggle('active', p.id === pageId));
   document.querySelectorAll('#nav a[href^="#"]').forEach((link) => {
-    if (link.getAttribute('href') === `#${id}`) link.setAttribute('aria-current', 'page');
+    if (link.getAttribute('href') === `#${pageId}`) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
   const nav = document.querySelector('#nav');
   nav.classList.remove('open');
   document.querySelector('.menu').setAttribute('aria-expanded', 'false');
-  scrollTo(0, 0);
+  if (!target || target === page) scrollTo(0, 0);
+  else requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
 }
 onhashchange = route;
 window.addEventListener('popstate', route);
@@ -249,10 +253,124 @@ function selectCourses() {
     db.courses.map((c) => `<option>${esc(c.name)}</option>`).join('');
 }
 selectCourses();
+const materialClassFilter = document.querySelector('#materials-class-filter');
+const materialSubjectFilter = document.querySelector('#materials-subject-filter');
+function filterStudyMaterials() {
+  const classValue = materialClassFilter.value;
+  const subjectValue = materialSubjectFilter.value;
+  let visible = 0;
+  document.querySelectorAll('.hub-resource-card').forEach((item) => {
+    const matchesClass = classValue === 'all' || item.dataset.materialClass === classValue;
+    const matchesSubject = subjectValue === 'all' || item.dataset.materialSubject === subjectValue;
+    item.hidden = !(matchesClass && matchesSubject);
+    if (!item.hidden) visible += 1;
+  });
+  document.querySelector('#materials-empty').hidden = visible > 0;
+}
+materialClassFilter.onchange = filterStudyMaterials;
+materialSubjectFilter.onchange = filterStudyMaterials;
+
+const practiceTests = {
+  science: {
+    title: 'Science foundations',
+    questions: [
+      { prompt: 'What is the SI unit of force?', options: ['Joule', 'Newton', 'Watt', 'Pascal'], answer: 1 },
+      { prompt: 'Which gas do plants absorb during photosynthesis?', options: ['Oxygen', 'Nitrogen', 'Carbon dioxide', 'Hydrogen'], answer: 2 },
+      { prompt: 'What is the chemical formula for water?', options: ['CO2', 'H2O', 'O2', 'NaCl'], answer: 1 },
+      { prompt: 'Which energy source is renewable?', options: ['Coal', 'Petrol', 'Solar energy', 'Natural gas'], answer: 2 },
+      { prompt: 'Speed is calculated as:', options: ['Time / distance', 'Distance / time', 'Distance x time', 'Mass / time'], answer: 1 },
+    ],
+  },
+  commerce: {
+    title: 'Commerce foundations',
+    questions: [
+      { prompt: 'Which equation is the basis of accounting?', options: ['Assets = Liabilities + Capital', 'Assets = Capital - Liabilities', 'Profit = Assets + Capital', 'Sales = Assets + Expenses'], answer: 0 },
+      { prompt: 'What is an asset?', options: ['A resource owned or controlled by a business', 'An amount owed to a supplier', 'A personal expense', 'A business loss'], answer: 0 },
+      { prompt: 'What does revenue usually describe?', options: ['Money invested by the owner', 'Income earned from business activities', 'A loan repayment', 'A liability'], answer: 1 },
+      { prompt: 'How is profit commonly calculated?', options: ['Expenses - income', 'Assets + liabilities', 'Income - expenses', 'Capital - assets'], answer: 2 },
+      { prompt: 'A cash book records:', options: ['Only credit sales', 'Cash and bank transactions', 'Only stock counts', 'Employee attendance'], answer: 1 },
+    ],
+  },
+};
+const practiceTestList = document.querySelector('#practice-test-list');
+const practicePlayer = document.querySelector('#practice-test-player');
+const practiceForm = document.querySelector('#practice-test-form');
+const practiceQuestions = document.querySelector('#practice-test-questions');
+const practiceTitle = document.querySelector('#practice-test-title');
+const practiceTimer = document.querySelector('#practice-test-timer');
+const practiceResult = document.querySelector('#practice-test-result');
+const practiceSubmit = practiceForm.querySelector('[type="submit"]');
+const practiceAgain = document.querySelector('#practice-test-again');
+let activePractice = null;
+let secondsLeft = 300;
+let practiceTimerId = null;
+function stopPracticeTimer() {
+  clearInterval(practiceTimerId);
+  practiceTimerId = null;
+}
+function updatePracticeTimer() {
+  const minutes = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+  const seconds = String(secondsLeft % 60).padStart(2, '0');
+  practiceTimer.textContent = `${minutes}:${seconds}`;
+}
+function finishPracticeTest(timedOut = false) {
+  stopPracticeTimer();
+  const answers = new FormData(practiceForm);
+  const score = activePractice.questions.reduce(
+    (total, question, index) => {
+      const selected = answers.get(`question-${index}`);
+      return total + (selected !== null && Number(selected) === question.answer ? 1 : 0);
+    },
+    0,
+  );
+  practiceQuestions.querySelectorAll('input').forEach((input) => { input.disabled = true; });
+  practiceSubmit.hidden = true;
+  practiceAgain.hidden = false;
+  practiceResult.hidden = false;
+  practiceResult.textContent = `${timedOut ? 'Time is up. ' : ''}You scored ${score} out of ${activePractice.questions.length}. This demo score is not saved.`;
+}
+function startPracticeTest(key) {
+  activePractice = practiceTests[key];
+  if (!activePractice) return;
+  secondsLeft = 300;
+  updatePracticeTimer();
+  practiceTitle.textContent = activePractice.title;
+  practiceResult.hidden = true;
+  practiceAgain.hidden = true;
+  practiceSubmit.hidden = false;
+  practiceQuestions.innerHTML = activePractice.questions.map((question, index) =>
+    `<fieldset class="hub-question"><legend>${index + 1}. ${esc(question.prompt)}</legend>${question.options.map((option, optionIndex) => `<label class="hub-option"><input type="radio" name="question-${index}" value="${optionIndex}" required><span>${esc(option)}</span></label>`).join('')}</fieldset>`,
+  ).join('');
+  practicePlayer.hidden = false;
+  practiceListVisibility(true);
+  practicePlayer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  stopPracticeTimer();
+  practiceTimerId = setInterval(() => {
+    secondsLeft -= 1;
+    updatePracticeTimer();
+    if (secondsLeft <= 0) finishPracticeTest(true);
+  }, 1000);
+}
+function practiceListVisibility(testStarted) {
+  practiceTestList.hidden = testStarted;
+}
+practiceTestList.querySelectorAll('[data-test-start]').forEach((button) => {
+  button.addEventListener('click', () => startPracticeTest(button.dataset.testStart));
+});
+practiceForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (practiceForm.reportValidity()) finishPracticeTest();
+});
+document.querySelector('#practice-test-cancel').addEventListener('click', () => {
+  stopPracticeTimer();
+  practicePlayer.hidden = true;
+  practiceListVisibility(false);
+});
+practiceAgain.addEventListener('click', () => startPracticeTest(Object.keys(practiceTests).find((key) => practiceTests[key] === activePractice)));
 function renderPublicProof() {
   const published = (key) => db[key].filter((item) => item.status === 'Published');
   const faculty = published('faculty');
-  const result = published('results');
+  const results = published('results');
   const testimonials = published('testimonials');
   const gallery = published('gallery').filter((item) => item.image);
   const facultyCard = (item) => `<article class="proof-card">${item.image ? `<img src="${esc(item.image)}" alt="${esc(item.name)}" loading="lazy">` : `<div class="proof-initial">${esc((item.name || 'MJ').trim().slice(0, 1).toUpperCase())}</div>`}<div><small>${esc(item.designation || item.subjects || 'MJ Classes faculty')}</small><h3>${esc(item.name)}</h3><p>${esc(item.qualification || '')}${item.experience ? ` · ${esc(item.experience)} experience` : ''}</p><p>${esc(item.introduction || '')}</p></div></article>`;
@@ -268,8 +386,32 @@ function renderPublicProof() {
   }
   const resultsList = document.querySelector('#results-list');
   if (results.length && resultsList) {
-    resultsList.className = 'proof-grid';
-    resultsList.innerHTML = result.map((item) => `<article class="proof-card"><small>${esc(item.year || 'Student achievement')} · ${esc(item.class || '')} ${esc(item.board || '')}</small><h3>${esc(item.name)}</h3><b class="proof-score">${esc(item.percentage || item.marks || '')}</b><p>${esc(item.description || 'Achievement shared by MJ Classes.')}</p></article>`).join('');
+    const resultsFilters = document.querySelector('#results-filters');
+    const yearFilter = document.querySelector('#results-year-filter');
+    const classFilter = document.querySelector('#results-class-filter');
+    const boardFilter = document.querySelector('#results-board-filter');
+    const addFilterOptions = (select, values, label) => {
+      select.innerHTML = `<option value="all">All ${label}</option>` + [...new Set(values.filter(Boolean))].sort().map((value) => `<option value="${esc(value)}">${esc(value)}</option>`).join('');
+    };
+    addFilterOptions(yearFilter, results.map((item) => item.year), 'academic years');
+    addFilterOptions(classFilter, results.map((item) => item.class), 'classes');
+    addFilterOptions(boardFilter, results.map((item) => item.board), 'boards');
+    resultsFilters.hidden = false;
+    const renderResults = () => {
+      const filtered = results.filter((item) =>
+        (yearFilter.value === 'all' || String(item.year || '') === yearFilter.value)
+        && (classFilter.value === 'all' || String(item.class || '') === classFilter.value)
+        && (boardFilter.value === 'all' || String(item.board || '') === boardFilter.value),
+      );
+      resultsList.className = 'proof-grid';
+      resultsList.innerHTML = filtered.length
+        ? filtered.map((item) => `<article class="proof-card"><small>${esc(item.year || 'Student achievement')} · ${esc(item.class || '')} ${esc(item.board || '')}</small><h3>${esc(item.name)}</h3><b class="proof-score">${esc(item.percentage || item.marks || '')}</b><p>${esc(item.description || 'Achievement shared by MJ Classes.')}</p></article>`).join('')
+        : '<p class="hub-no-materials">No verified results match those filters.</p>';
+    };
+    yearFilter.onchange = renderResults;
+    classFilter.onchange = renderResults;
+    boardFilter.onchange = renderResults;
+    renderResults();
   }
   const testimonialList = document.querySelector('#testimonial-list');
   if (testimonials.length && testimonialList) {

@@ -1,0 +1,54 @@
+%PDF-1.4
+% MJ Classes demo study sheet
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 1455 >>
+stream
+0.09 0.20 0.36 rg
+0.91 0.36 0.15 rg BT /F2 9 Tf 52 805 Td (MJ CLASSES | SAMPLE REVISION SHEET) Tj ET
+0.09 0.20 0.36 rg BT /F2 25 Tf 52 758 Td (Newton's second law) Tj ET
+0.08 0.46 0.67 rg BT /F2 10 Tf 52 730 Td (CLASSES 11-12 | SCIENCE) Tj ET
+0.91 0.36 0.15 RG 52 711 m 543 711 l S
+0.08 0.46 0.67 rg BT /F2 13 Tf 52 680 Td (Law) Tj ET
+0.16 0.20 0.27 rg BT /F1 11 Tf 52 660 Td (The net force on an object equals its mass multiplied by its acceleration.) Tj ET
+0.08 0.46 0.67 rg BT /F2 13 Tf 52 630 Td (Equation) Tj ET
+0.16 0.20 0.27 rg BT /F1 11 Tf 52 610 Td (F = m x a. Force is measured in newtons \(N\), mass in kilograms \(kg\), and) Tj ET
+0.16 0.20 0.27 rg BT /F1 11 Tf 52 594 Td (acceleration in m/s^2.) Tj ET
+0.08 0.46 0.67 rg BT /F2 13 Tf 52 564 Td (Worked example) Tj ET
+0.16 0.20 0.27 rg BT /F1 11 Tf 52 544 Td (For a 2 kg object accelerating at 3 m/s^2, F = 2 x 3 = 6 N.) Tj ET
+0.08 0.46 0.67 rg BT /F2 13 Tf 52 514 Td (Remember) Tj ET
+0.16 0.20 0.27 rg BT /F1 11 Tf 52 494 Td (Use the net force and keep units consistent before substituting values.) Tj ET
+0.08 0.46 0.67 rg BT /F2 13 Tf 52 464 Td (Practice) Tj ET
+0.16 0.20 0.27 rg BT /F1 11 Tf 52 444 Td (Find the force on a 5 kg object accelerating at 2 m/s^2. Answer: 10 N.) Tj ET
+0.38 0.42 0.48 rg BT /F1 9 Tf 52 67 Td (Independent demo material; not an official MJ Classes handout.) Tj ET
+0.38 0.42 0.48 rg BT /F1 9 Tf 52 52 Td (Confirm current syllabus details with the institute.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000039 00000 n 
+0000000088 00000 n 
+0000000145 00000 n 
+0000000281 00000 n 
+0000001787 00000 n 
+0000001857 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1932
+%%EOF
