@@ -13,7 +13,7 @@ const seed = {
     description: [
       'School subject support for SSC learners in Classes 1-10.',
       'School subject support for CBSE learners in Classes 1-10.',
-      'Commerce support for 12th.',
+      'Build practical business knowledge and confidence for your next step.',
       'Science subject support. Ask about subjects and current batches.',
       'Junior college Commerce support. Ask about subjects and current batches.',
       'Junior college Science support. Ask about subjects and current batches.',
@@ -70,7 +70,7 @@ db.courses = db.courses.map((course) =>
         ...course,
         name: 'Commerce',
         category: 'Commerce',
-        description: 'Commerce support for 12th.',
+        description: 'Build practical business knowledge and confidence for your next step.',
         icon: '₹',
       }
     : course,
@@ -82,7 +82,11 @@ const esc = (s) =>
   );
 db.courses = db.courses.map((course) =>
   String(course.name || '').trim().toLowerCase() === 'commerce'
-    ? { ...course, category: 'Commerce', description: 'Commerce support for 12th.' }
+    ? {
+        ...course,
+        category: 'Commerce',
+        description: 'Build practical business knowledge and confidence for your next step.',
+      }
     : course,
 );
 db.courses = db.courses.map((course) =>
