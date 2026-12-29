@@ -4,9 +4,6 @@ const seed = {
     ['Classes 1–10 CBSE', 'School Education'],
     ['Commerce', 'Commerce'],
     ['Science', 'Science'],
-    ['11th Commerce', 'Junior College'],
-    ['12th Science', 'Junior College'],
-    ['12th Commerce', 'Junior College'],
   ].map((x, i) => ({
     name: x[0],
     category: x[1],
@@ -15,11 +12,8 @@ const seed = {
       'School subject support for CBSE learners in Classes 1-10.',
       'Build practical business knowledge and confidence for your next step.',
       'Science subject support. Ask about subjects and current batches.',
-      'Junior college Commerce support. Ask about subjects and current batches.',
-      'Junior college Science support. Ask about subjects and current batches.',
-      'Junior college Commerce support. Ask about subjects and current batches.',
     ][i],
-    icon: ['01', '02', '₹', '∑', '₹', '⚗', '₹'][i],
+    icon: ['01', '02', '₹', '∑'][i],
   })),
   faculty: [],
   students: [
@@ -117,6 +111,9 @@ db.courses = db.courses.map((course) => {
   }
   return course;
 });
+db.courses = db.courses.filter(
+  (course) => !['11th commerce', '12th science', '12th commerce'].includes(String(course.name || '').trim().toLowerCase()),
+);
 function route() {
   if (location.pathname.startsWith('/admin')) {
     location.replace('/');
@@ -200,7 +197,7 @@ function matchesCourseFilter(course, filter) {
 let courseRenderTimer;
 function courses(filter = 'all') {
   let list = db.courses.filter((c) => c.status !== 'Unpublished');
-  document.querySelector('#home-courses').innerHTML = list.slice(0, 1).map(card).join('');
+  document.querySelector('#home-courses').innerHTML = list.slice(0, 4).map(card).join('');
   const filtered = list.filter((c) => matchesCourseFilter(c, filter));
   const grid = document.querySelector('#all-courses');
   const updateGrid = () => {
