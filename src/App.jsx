@@ -52,7 +52,7 @@ function MotionEnhancements({ scope, animate }) {
     if (!root) return undefined;
 
     const heroItems = Array.from(
-      root.querySelectorAll('.hero .eyebrow, .hero h1, .hero-subtitle, .hero .lead, .hero .actions a'),
+      root.querySelectorAll('.hero .eyebrow, .hero h1, .hero-subtitle, .hero .lead, .hero-note'),
     );
     animate(
       heroItems,
