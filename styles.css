@@ -2222,6 +2222,8 @@ body {
 }
 .whatsapp-float:hover { transform: translateY(-3px); box-shadow: 0 14px 34px #0d603b55; }
 .whatsapp-float span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #ffffff20; font-size: 16px; }
+.whatsapp-float span svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.whatsapp-float span svg path + path { fill: currentColor; stroke: none; }
 body.admin-route .whatsapp-float { display: none; }
 .map { overflow: hidden; border-radius: 16px; }
 .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
