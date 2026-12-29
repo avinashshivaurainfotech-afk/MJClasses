@@ -2,8 +2,8 @@ const seed = {
   courses: [
     ['Classes 1–10 SSC', 'School Education'],
     ['Classes 1–10 CBSE', 'School Education'],
-    ['Commerce', 'Commerce'],
-    ['Science', 'Science'],
+    ['11th–12th Commerce', 'Commerce'],
+    ['11th–12th Science', 'Science'],
   ].map((x, i) => ({
     name: x[0],
     category: x[1],
@@ -11,7 +11,7 @@ const seed = {
       'School subject support for SSC learners in Classes 1-10.',
       'School subject support for CBSE learners in Classes 1-10.',
       'Build practical business knowledge and confidence for your next step.',
-      'Science subject support. Ask about subjects and current batches.',
+      'Science learning support for 11th and 12th.',
     ][i],
     icon: ['01', '02', '₹', '∑'][i],
   })),
@@ -75,21 +75,22 @@ const esc = (s) =>
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   );
 db.courses = db.courses.map((course) =>
-  String(course.name || '').trim().toLowerCase() === 'commerce'
+  ['commerce', '11th commerce', '12th commerce'].includes(String(course.name || '').trim().toLowerCase())
     ? {
         ...course,
+        name: '11th–12th Commerce',
         category: 'Commerce',
         description: 'Build practical business knowledge and confidence for your next step.',
       }
     : course,
 );
 db.courses = db.courses.map((course) =>
-  String(course.name || '').trim().toLowerCase() === '11th science'
+  ['science', '11th science', '12th science'].includes(String(course.name || '').trim().toLowerCase())
     ? {
         ...course,
-        name: 'Science',
+        name: '11th–12th Science',
         category: 'Science',
-        description: 'Science subject support. Ask about subjects and current batches.',
+        description: 'Science learning support for 11th and 12th.',
       }
     : course,
 );
