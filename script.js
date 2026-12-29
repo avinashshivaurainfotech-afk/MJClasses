@@ -1,7 +1,7 @@
 const seed = {
   courses: [
-    ['Classes 1–10 SSC', 'School Education'],
-    ['Classes 1–10 CBSE', 'School Education'],
+    ['Classes 1–12 SSC', 'School Education'],
+    ['Classes 1–12 CBSE', 'School Education'],
     ['Commerce', 'Commerce'],
     ['Science', 'Science'],
     ['11th Commerce', 'Junior College'],
@@ -11,8 +11,8 @@ const seed = {
     name: x[0],
     category: x[1],
     description: [
-      'School subject support for SSC learners in Classes 1-10.',
-      'School subject support for CBSE learners in Classes 1-10.',
+      'School subject support for SSC learners in Classes 1-12.',
+      'School subject support for CBSE learners in Classes 1-12.',
       'Build practical business knowledge and confidence for your next step.',
       'Science subject support. Ask about subjects and current batches.',
       'Junior college Commerce support. Ask about subjects and current batches.',
@@ -29,7 +29,7 @@ const seed = {
       mobile: '9000000001',
       class: 'Class 10',
       board: 'SSC',
-      course: 'Classes 1–10 SSC',
+      course: 'Classes 1–12 SSC',
       status: 'New',
     },
     {
@@ -99,6 +99,24 @@ db.courses = db.courses.map((course) =>
       }
     : course,
 );
+db.courses = db.courses.map((course) => {
+  const name = String(course.name || '').trim().toLowerCase().replace(/[–—]/g, '-');
+  if (name === 'classes 1-10 ssc') {
+    return {
+      ...course,
+      name: 'Classes 1–12 SSC',
+      description: 'School subject support for SSC learners in Classes 1-12.',
+    };
+  }
+  if (name === 'classes 1-10 cbse') {
+    return {
+      ...course,
+      name: 'Classes 1–12 CBSE',
+      description: 'School subject support for CBSE learners in Classes 1-12.',
+    };
+  }
+  return course;
+});
 function route() {
   if (location.pathname.startsWith('/admin')) {
     location.replace('/');
@@ -162,8 +180,8 @@ function card(c) {
   const name = String(c.name || '').toLowerCase();
   let description = c.description || 'Course details are available from MJ Classes.';
   if (description === 'Learning support and academic guidance for students.') {
-    if (name.includes('ssc')) description = 'School subject support for SSC learners in Classes 1-10.';
-    else if (name.includes('cbse')) description = 'School subject support for CBSE learners in Classes 1-10.';
+    if (name.includes('ssc')) description = 'School subject support for SSC learners in Classes 1-12.';
+    else if (name.includes('cbse')) description = 'School subject support for CBSE learners in Classes 1-12.';
     else if (name.includes('english')) description = 'Reading practice to build fluency and confidence.';
     else if (name.includes('science')) description = 'Junior college Science support. Ask about subjects and current batches.';
     else if (name.includes('commerce')) description = 'Junior college Commerce support. Ask about subjects and current batches.';
