@@ -14,6 +14,7 @@ import goalJeeImage from '../assets/goal-jee.webp';
 import goalNeetImage from '../assets/goal-neet.webp';
 import goalCommerceImage from '../assets/goal-commerce-young-adult.webp';
 import studentHubClassroomImage from '../assets/student-hub-classroom.webp';
+import mjClassesSealImage from '../assets/mj-classes-seal.webp';
 import goalClassesOneToFourImage from '../assets/goal-classes-1-4.webp';
 import goalClassesFiveToTenImage from '../assets/goal-classes-5-10.webp';
 import siteMarkup from './content/site.html?raw';
@@ -33,6 +34,7 @@ function LegacyInteractions() {
 
 function SiteMarkup() {
   const markup = siteMarkup
+    .replaceAll('__mj_classes_logo__', mjClassesSealImage)
     .replace('__hero_student_asset__', heroStudentVisual)
     .replace('__goal_jee__', goalJeeImage)
     .replace('__goal_neet__', goalNeetImage)
