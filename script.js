@@ -72,43 +72,108 @@ function route() {
     return;
   }
   document.querySelectorAll('.page').forEach((p) => p.classList.toggle('active', p.id === id));
-  document.querySelector('#nav').classList.remove('open');
+  document.querySelectorAll('#nav a[href^="#"]').forEach((link) => {
+    if (link.getAttribute('href') === `#${id}`) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  const nav = document.querySelector('#nav');
+  nav.classList.remove('open');
+  document.querySelector('.menu').setAttribute('aria-expanded', 'false');
   scrollTo(0, 0);
 }
 onhashchange = route;
 window.addEventListener('popstate', route);
-document.querySelector('.menu').onclick = () =>
-  document.querySelector('#nav').classList.toggle('open');
-function card(c) {
-  return `<article class="course-card"><span class="icon">${esc(c.icon || '✳')}</span><small>${esc(c.category)}</small><h3>${esc(c.name)}</h3><p>${esc(c.description || 'Course details are available from MJ Classes.')}</p><button data-course="${esc(c.name)}">Explore course →</button></article>`;
+document.querySelector('.menu').onclick = (event) => {
+  const isOpen = document.querySelector('#nav').classList.toggle('open');
+  event.currentTarget.setAttribute('aria-expanded', String(isOpen));
+  event.currentTarget.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+};
+const themeButton = document.querySelector('#theme-toggle');
+const savedTheme = localStorage.getItem('mjclasses-theme');
+const preferredTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeButton.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+  themeButton.textContent = theme === 'dark' ? '☀' : '◐';
 }
+setTheme(savedTheme || preferredTheme);
+themeButton.onclick = () => {
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('mjclasses-theme', theme);
+  setTheme(theme);
+};
+const siteHeader = document.querySelector('#site-header');
+const updateHeader = () => siteHeader.classList.toggle('is-compact', window.scrollY > 28);
+window.addEventListener('scroll', updateHeader, { passive: true });
+updateHeader();
+const goalCards = [...document.querySelectorAll('.goal-card')];
+function activateGoal(card) {
+  goalCards.forEach((item) => {
+    const active = item === card;
+    item.classList.toggle('is-active', active);
+    item.querySelector('.goal-toggle').setAttribute('aria-pressed', String(active));
+  });
+}
+goalCards.forEach((card) => {
+  card.addEventListener('pointerenter', () => activateGoal(card));
+  card.addEventListener('focusin', () => activateGoal(card));
+  card.querySelector('.goal-toggle').addEventListener('focus', () => activateGoal(card));
+  card.querySelector('.goal-toggle').addEventListener('click', () => activateGoal(card));
+});
+function card(c) {
+  return `<article class="course-card"><span class="icon">${esc(c.icon || '✳')}</span><small>${esc(c.category)}</small><h3>${esc(c.name)}</h3><p>${esc(c.description || 'Course details are available from MJ Classes.')}</p><button data-course="${esc(c.name)}">Explore course <span aria-hidden="true">→</span></button></article>`;
+}
+function matchesCourseFilter(course, filter) {
+  const name = String(course.name || '').toLowerCase();
+  if (filter === 'all') return true;
+  if (filter === 'Science') return name.includes('science');
+  if (filter === 'Commerce') return name.includes('commerce');
+  if (filter === 'Entrance') return /\b(jee|neet|mht-cet|entrance)\b/i.test(name);
+  if (filter === 'Professional') return /\b(ca|cs|cseet|b\.com|bba|professional)\b/i.test(name);
+  return false;
+}
+let courseRenderTimer;
 function courses(filter = 'all') {
   let list = db.courses.filter((c) => c.status !== 'Unpublished');
   document.querySelector('#home-courses').innerHTML = list.slice(0, 4).map(card).join('');
-  document.querySelector('#all-courses').innerHTML = list
-    .filter((c) => filter === 'all' || c.category === filter)
-    .map(card)
-    .join('');
-  document.querySelectorAll('[data-course]').forEach(
-    (b) =>
-      (b.onclick = () => {
-        let c = db.courses.find((x) => x.name === b.dataset.course);
+  const filtered = list.filter((c) => matchesCourseFilter(c, filter));
+  const grid = document.querySelector('#all-courses');
+  const updateGrid = () => {
+    grid.innerHTML = filtered.map(card).join('');
+    grid.dataset.activeFilter = filter;
+    document.querySelector('#course-filter-empty').hidden = filtered.length > 0;
+    document.querySelectorAll('[data-course]').forEach((button) => {
+      button.onclick = () => {
+        const course = db.courses.find((item) => item.name === button.dataset.course);
         const courseMessage = encodeURIComponent(
-          `Hello MJ Classes, please share current fees and batch timings for ${c.name}.`,
+          `Hello MJ Classes, please share current fees and batch timings for ${course.name}.`,
         );
         open(
-          `<h2>${esc(c.name)}</h2><p>${esc(c.description)}</p><p>Medium: ${esc(c.medium || 'Please enquire')}<br>Subjects: ${esc(c.subjects || 'Please enquire')}</p><a class="btn navy" href="https://wa.me/917058212507?text=${courseMessage}" target="_blank" rel="noreferrer">Ask about fees and batch timings</a><p><a class="under" href="#admission" onclick="close()">Request a free demo</a></p>`,
+          `<h2>${esc(course.name)}</h2><p>${esc(course.description)}</p><p>Medium: ${esc(course.medium || 'Please enquire')}<br>Subjects: ${esc(course.subjects || 'Please enquire')}</p><a class="btn navy" href="https://wa.me/917387859144?text=${courseMessage}" target="_blank" rel="noreferrer">Ask about fees and batch timings</a><p><a class="under" href="#admission" onclick="close()">Request a free demo</a></p>`,
         );
-      }),
-  );
+      };
+    });
+    requestAnimationFrame(() => grid.classList.remove('is-filtering'));
+  };
+  clearTimeout(courseRenderTimer);
+  if (grid.dataset.activeFilter) {
+    grid.classList.add('is-filtering');
+    courseRenderTimer = setTimeout(updateGrid, 120);
+  } else {
+    updateGrid();
+  }
 }
 document.querySelectorAll('#course-filters button').forEach(
   (b) =>
     (b.onclick = () => {
       document
         .querySelectorAll('#course-filters button')
-        .forEach((x) => x.classList.remove('selected'));
+        .forEach((x) => {
+          x.classList.remove('selected');
+          x.setAttribute('aria-pressed', 'false');
+        });
       b.classList.add('selected');
+      b.setAttribute('aria-pressed', 'true');
       courses(b.dataset.filter);
     }),
 );
@@ -179,7 +244,7 @@ document.querySelector('#enquiry-form').onsubmit = (e) => {
     `Best time to contact: ${values.preferred_time || 'Any time'}`,
     values.message ? `Message: ${values.message}` : '',
   ].filter(Boolean).join('\n');
-  const url = `https://wa.me/917058212507?text=${encodeURIComponent(body)}`;
+  const url = `https://wa.me/917387859144?text=${encodeURIComponent(body)}`;
   const opened = window.open(url, '_blank');
   if (opened) opened.opener = null;
   m.textContent = opened

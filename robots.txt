@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mj-classes-x21c-8hk2kk3p6-shivaura.vercel.app/sitemap.xml

@@ -2,35 +2,37 @@
   <span>LEARN</span> · <span>THINK</span> · <span>PROGRESS</span
   ><a href="#admission">Admissions enquiry ↗</a>
 </div>
-<header class="header">
+<header class="header" id="site-header">
   <a class="brand" href="#home"
     ><img
       src="assets/mj-classes-logo.png"
       alt="MJ Classes logo"
       onerror="this.hidden = true"
     /><span class="monogram">MJ<small>CLASSES</small></span
-    ><span><b>MJ CLASSES</b><small>Rasayani, Maharashtra</small></span></a
-  ><button class="menu" aria-label="Toggle menu">☰</button>
+    ><span><b>MJ CLASSES</b><small>Kharadi, Maharashtra</small></span></a
+  ><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle color theme">◐</button
+  ><button class="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="nav">☰</button>
   <nav id="nav">
     <a href="#home">Home</a><a href="#about">About us</a><a href="#courses">Courses</a
     ><a href="#faculty">Faculty</a><a href="#results">Results</a
     ><a href="#testimonials">Testimonials</a><a href="#gallery">Gallery</a
-    ><a href="#contact">Contact</a><a class="btn gold" href="#admission">Enquire now ↗</a>
+    ><a href="#contact">Contact</a><a class="btn gold" href="#admission">Enroll now ↗</a>
   </nav>
 </header>
 <main>
   <section class="page active" id="home">
     <div class="hero wrap">
       <div>
-        <div class="eyebrow">WELCOME TO MJ CLASSES</div>
-        <h1>Build a strong foundation for a <em>brighter future.</em></h1>
+        <div class="eyebrow">WELCOME TO MJ CLASSES · Kharadi</div>
+        <h1>MJ <em>CLASSES</em></h1>
+        <h2 class="hero-subtitle">Learn Smart. Dream Big. Achieve More.</h2>
         <p class="lead">
-          Thoughtful learning support for school and junior college students in Rasayani. Learn with
-          clarity, confidence and care.
+          Build a stronger academic future with quality learning support, clear guidance and personal attention.
         </p>
         <div class="actions">
           <a class="btn navy" href="#courses">Explore courses ↗</a
-          ><a class="under" href="#admission">Book a free demo class →</a>
+          ><a class="under" href="#admission">Book a free demo class →</a
+          ><a class="under" href="#contact">Contact us</a>
         </div>
         <div class="hero-contact"><a href="tel:+917387859144">Call +91 73878 59144</a><a href="https://wa.me/917387859144?text=Hello%20MJ%20Classes%2C%20I%27d%20like%20to%20ask%20about%20a%20free%20demo%20class." target="_blank" rel="noreferrer">WhatsApp us</a></div>
         <div class="hero-note">
@@ -38,18 +40,64 @@
         </div>
       </div>
       <div class="hero-art">
-        <div class="orb"></div>
-        <div class="art-kicker">A PLACE TO<br /><b>GROW</b></div>
-        <div class="open-book"><i></i><i></i></div>
-        <div class="pencil"></div>
-        <div class="stamp">
-          LEARN<br /><b>WITH<br />CARE</b>
-        </div>
-        <div class="art-caption">Curiosity is a<br />beautiful beginning.</div>
+        <img class="hero-student-visual" src="__hero_student_asset__" alt="A cheerful student celebrating an achievement, surrounded by science and learning graphics." />
+        <span class="hero-score hero-score-main" aria-hidden="true">96%</span>
+        <span class="hero-score hero-score-one" aria-hidden="true">80</span>
+        <span class="hero-score hero-score-two" aria-hidden="true">95</span>
       </div>
     </div>
-    <div class="ticker">
-      LEARN WITH PURPOSE　 ✳　 GROW WITH CONFIDENCE　 ✳　 MAKE YOUR NEXT STEP
+    <section class="goal-section" aria-labelledby="goal-title">
+      <div class="wrap">
+        <div class="goal-heading">
+          <div class="eyebrow">FIND YOUR NEXT STEP</div>
+          <h2 id="goal-title">Choose your <em>goal.</em></h2>
+          <p>Explore learning support that fits your class, subject and ambitions.</p>
+        </div>
+        <div class="goal-grid" aria-label="Learning goals">
+          <article class="goal-card goal-jee is-active">
+            <button class="goal-toggle" type="button" aria-label="Highlight JEE goal" aria-pressed="true">
+              <span class="goal-art"><img class="goal-photo" src="__goal_jee__" alt="Smiling Indian engineering student with glasses, a backpack, and a laptop" /><span class="goal-image-tag">JEE</span></span>
+              <span class="goal-arrow" aria-hidden="true">↗</span>
+            </button>
+            <div class="goal-copy"><small>ENGINEERING ENTRANCE</small><strong>JEE</strong><span>Build toward your engineering goal and entrance preparation support.</span><a class="goal-link" href="#courses">Explore courses <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="goal-card goal-neet">
+            <button class="goal-toggle" type="button" aria-label="Highlight NEET goal" aria-pressed="false">
+              <span class="goal-art"><img class="goal-photo" src="__goal_neet__" alt="Smiling Indian medical aspirant in a white lab coat and stethoscope" /><span class="goal-image-tag">NEET</span></span>
+              <span class="goal-arrow" aria-hidden="true">↗</span>
+            </button>
+            <div class="goal-copy"><small>MEDICAL ENTRANCE</small><strong>NEET</strong><span>Take the next step toward medicine.</span><a class="goal-link" href="#courses">Explore courses <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="goal-card goal-junior">
+            <button class="goal-toggle" type="button" aria-label="Highlight Classes 1 to 4 goal" aria-pressed="false">
+              <span class="goal-art"><img class="goal-photo" src="__goal_classes_1_4__" alt="Joyful Indian elementary student holding colorful notebooks with a backpack" /><span class="goal-image-tag">CLASSES 1–4</span></span>
+              <span class="goal-arrow" aria-hidden="true">↗</span>
+            </button>
+            <div class="goal-copy"><small>EARLY LEARNING</small><strong>Classes 1–4</strong><span>Grow strong basics with confidence.</span><a class="goal-link" href="#courses">Explore courses <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="goal-card goal-senior">
+            <button class="goal-toggle" type="button" aria-label="Highlight Classes 5 to 10 goal" aria-pressed="false">
+              <span class="goal-art"><img class="goal-photo" src="__goal_classes_5_10__" alt="Smiling Indian schoolboy with glasses holding an open book" /><span class="goal-image-tag">CLASSES 5–10</span></span>
+              <span class="goal-arrow" aria-hidden="true">↗</span>
+            </button>
+            <div class="goal-copy"><small>SCHOOL EDUCATION</small><strong>Classes 5–10</strong><span>Strengthen concepts for school.</span><a class="goal-link" href="#courses">Explore courses <span aria-hidden="true">↗</span></a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="stats-strip" aria-label="Learning at MJ Classes">
+      <div class="wrap stats-grid">
+        <article><span aria-hidden="true">✦</span><b>Personal attention</b><small>Support for each learner</small></article>
+        <article><span aria-hidden="true">↗</span><b>School to junior college</b><small>Learning support across stages</small></article>
+        <article><span aria-hidden="true">◎</span><b>Clear explanations</b><small>Build understanding with care</small></article>
+        <article><span aria-hidden="true">⌂</span><b>Based in Kharadi</b><small>Visit or get in touch</small></article>
+      </div>
+    </section>
+    <div class="ticker" tabindex="0" aria-label="Learn with purpose. Grow with confidence. Make your next step." aria-roledescription="marquee">
+      <div class="ticker-track">
+        <span class="ticker-group">LEARN WITH PURPOSE <b aria-hidden="true">✳</b> GROW WITH CONFIDENCE <b aria-hidden="true">✳</b> MAKE YOUR NEXT STEP <b aria-hidden="true">✳</b></span>
+        <span class="ticker-group" aria-hidden="true">LEARN WITH PURPOSE <b>✳</b> GROW WITH CONFIDENCE <b>✳</b> MAKE YOUR NEXT STEP <b>✳</b></span>
+      </div>
     </div>
     <section class="wrap section">
       <div class="section-title">
@@ -73,6 +121,7 @@
           <a class="under" href="#about">Get to know us →</a>
         </div>
         <div class="principles">
+          <span id="principles-progress-mount" aria-hidden="true"></span>
           <article>
             <b>01</b>
             <h3>Focused learning</h3>
@@ -151,7 +200,7 @@
   </section>
   <section class="page" id="about">
     <div class="pagehead wrap">
-      <div class="eyebrow">ABOUT MJ CLASSES · RASAYANI</div>
+      <div class="eyebrow">ABOUT MJ CLASSES · Kharadi</div>
       <h1>Learning with care.<br /><em>Growing with purpose.</em></h1>
       <p>
         MJ Classes supports learners across school and junior college with a focus on strong
@@ -224,10 +273,13 @@
     </div>
     <div class="wrap">
       <div class="filters" id="course-filters">
-        <button class="selected" data-filter="all">All programmes</button
-        ><button data-filter="School Education">School education</button
-        ><button data-filter="Junior College">Junior college</button>
+        <button class="selected" data-filter="all" aria-pressed="true">All</button
+        ><button data-filter="Science" aria-pressed="false">Science</button
+        ><button data-filter="Commerce" aria-pressed="false">Commerce</button
+        ><button data-filter="Entrance" aria-pressed="false">Entrance</button
+        ><button data-filter="Professional" aria-pressed="false">Professional</button>
       </div>
+      <p class="course-filter-empty" id="course-filter-empty" aria-live="polite" hidden>No courses are listed in this category yet. Contact MJ Classes to ask about current options.</p>
       <div class="cards all-courses" id="all-courses"></div>
       <p class="fine">
         Course fees, batch timings and subject specifics are shared directly by MJ Classes; they are
@@ -309,7 +361,7 @@
     <div class="pagehead wrap">
       <div class="eyebrow">WE’RE HERE TO HELP</div>
       <h1>Let’s talk about<br /><em>your next step.</em></h1>
-      <p>Get in touch with MJ Classes in Rasayani for course details and admission enquiries.</p>
+      <p>Get in touch with MJ Classes in Kharadi for course details and admission enquiries.</p>
     </div>
     <div class="wrap contact">
       <div class="contact-cards">
@@ -320,15 +372,15 @@
         </article>
         <article>
           <small>02 · VISIT</small>
-          <h3>Find us in Rasayani</h3>
+          <h3>Find us in Kharadi</h3>
           <p>
-            Office No. 11, Siddeshwari Corner, Diva Antilia, Wing-B, Rasayani, Maharashtra 410220,
+            Office No. 11, Siddeshwari Corner, Diva Antilia, Wing-B, Kharadi, Maharashtra 410220,
             India.
           </p>
           <a
             target="_blank"
             rel="noreferrer"
-            href="https://www.google.com/maps/search/?api=1&query=MJ+Classes+Rasayani"
+            href="https://www.google.com/maps/search/?api=1&query=MJ+Classes+Kharadi"
             >Open Google Maps ↗</a
           >
         </article>
@@ -343,13 +395,13 @@
         >
       </div>
       <div class="map">
-        <iframe title="Map to MJ Classes in Rasayani" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Office%20No.%2011%2C%20Siddeshwari%20Corner%2C%20Diva%20Antilia%2C%20Rasayani%2C%20Maharashtra%20410220&output=embed"></iframe>
+        <iframe title="Map to MJ Classes in Kharadi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Office%20No.%2011%2C%20Siddeshwari%20Corner%2C%20Diva%20Antilia%2C%20Kharadi%2C%20Maharashtra%20410220&output=embed"></iframe>
         <div class="pin">✦</div>
-        <b>MJ CLASSES</b><small>Rasayani, Maharashtra</small
+        <b>MJ CLASSES</b><small>Kharadi, Maharashtra</small
         ><a
           target="_blank"
           rel="noreferrer"
-          href="https://www.google.com/maps/search/?api=1&query=MJ+Classes+Rasayani"
+          href="https://www.google.com/maps/search/?api=1&query=MJ+Classes+Kharadi"
           >Open in Google Maps ↗</a
         >
       </div>
@@ -430,8 +482,8 @@
     </div>
     <section class="wrap admission-info">
       <div class="section-title"><div><div class="eyebrow">WHAT HAPPENS NEXT</div><h2>Joining MJ Classes,<br /><em>step by step.</em></h2></div></div>
-      <div class="steps"><article><b>01</b><h3>Send an enquiry</h3><p>Tell us the student’s class and course of interest.</p></article><article><b>02</b><h3>Talk with the institute</h3><p>We’ll confirm current fees, batch timings and availability.</p></article><article><b>03</b><h3>Visit or request a demo</h3><p>Arrange a conversation or visit the Rasayani centre before deciding.</p></article></div>
-      <div class="faq"><h2>Questions parents ask</h2><details><summary>Which classes and courses are available?</summary><p>MJ Classes lists school SSC and CBSE support, English reading, and 11th and 12th Science and Commerce. Contact the institute to confirm current batches.</p></details><details><summary>What are the fees and batch timings?</summary><p>They can vary by course and current batch. WhatsApp or call MJ Classes for the latest details before applying.</p></details><details><summary>Can my child attend a demo class?</summary><p>Use the enquiry form to request a free demo. The institute can confirm a suitable time and availability.</p></details><details><summary>Where is MJ Classes?</summary><p>Office No. 11, Siddeshwari Corner, Diva Antilia, Wing-B, Rasayani, Maharashtra 410220. Open the map on the Contact page for directions.</p></details></div>
+      <div class="steps"><article><b>01</b><h3>Send an enquiry</h3><p>Tell us the student’s class and course of interest.</p></article><article><b>02</b><h3>Talk with the institute</h3><p>We’ll confirm current fees, batch timings and availability.</p></article><article><b>03</b><h3>Visit or request a demo</h3><p>Arrange a conversation or visit the Kharadi centre before deciding.</p></article></div>
+      <div class="faq"><h2>Questions parents ask</h2><details><summary>Which classes and courses are available?</summary><p>MJ Classes lists school SSC and CBSE support, English reading, and 11th and 12th Science and Commerce. Contact the institute to confirm current batches.</p></details><details><summary>What are the fees and batch timings?</summary><p>They can vary by course and current batch. WhatsApp or call MJ Classes for the latest details before applying.</p></details><details><summary>Can my child attend a demo class?</summary><p>Use the enquiry form to request a free demo. The institute can confirm a suitable time and availability.</p></details><details><summary>Where is MJ Classes?</summary><p>Office No. 11, Siddeshwari Corner, Diva Antilia, Wing-B, Kharadi, Maharashtra 410220. Open the map on the Contact page for directions.</p></details></div>
     </section>
   </section>
 </main>
@@ -451,18 +503,18 @@
     <div>
       <b>CONNECT</b><a href="tel:+917387859144">+91 73878 59144</a
       ><a href="https://wa.me/917387859144">WhatsApp ↗</a
-      ><a href="https://www.google.com/maps/search/?api=1&query=MJ+Classes+Rasayani"
-        >Rasayani, Maharashtra ↗</a
+      ><a href="https://www.google.com/maps/search/?api=1&query=MJ+Classes+Kharadi"
+        >Kharadi, Maharashtra ↗</a
       ><span>Mon–Sat · 8:30 AM–8:00 PM</span>
     </div>
     <div><b>YOUR NEXT STEP</b><a class="foot-cta" href="#admission">Make an enquiry ↗</a></div>
   </div>
   <div class="wrap foot-bottom">
-    <span>© <span id="year"></span> MJ Classes · Rasayani</span
+    <span>© <span id="year"></span> MJ Classes · Kharadi</span
     ><span>Built around learning, care and progress.</span>
   </div>
 </footer>
-<a class="whatsapp-float" href="https://wa.me/917387859144?text=Hello%20MJ%20Classes%2C%20I%27d%20like%20to%20know%20about%20your%20courses." target="_blank" rel="noreferrer" aria-label="Chat with MJ Classes on WhatsApp"><span>W</span><b>Chat with us</b></a>
+<a class="whatsapp-float" href="https://wa.me/917387859144?text=Hello%20MJ%20Classes%2C%0AI%20would%20like%20to%20know%20more%20about%20your%20courses%20and%20admission%20process." target="_blank" rel="noreferrer" aria-label="Chat with MJ Classes on WhatsApp" title="Chat with MJ Classes"><span aria-hidden="true">✆</span><b>Chat with us</b></a>
 <div class="backdrop" id="backdrop" hidden>
   <div class="modal" role="dialog" aria-modal="true">
     <button id="close-modal" class="close">×</button>
