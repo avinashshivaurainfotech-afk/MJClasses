@@ -2,7 +2,7 @@ const seed = {
   courses: [
     ['Classes 1–10 SSC', 'School Education'],
     ['Classes 1–10 CBSE', 'School Education'],
-    ['English Reading', 'School Education'],
+    ['Commerce (Ages 16–17)', 'Junior College'],
     ['11th Science', 'Junior College'],
     ['11th Commerce', 'Junior College'],
     ['12th Science', 'Junior College'],
@@ -10,8 +10,16 @@ const seed = {
   ].map((x, i) => ({
     name: x[0],
     category: x[1],
-    description: 'Learning support and academic guidance for students.',
-    icon: ['01', '02', 'Aa', '∑', '₹', '⚗', '↗'][i],
+    description: [
+      'School subject support for SSC learners in Classes 1-10.',
+      'School subject support for CBSE learners in Classes 1-10.',
+      'Commerce support for 11th and 12th, usually ages 16–17.',
+      'Junior college Science support. Ask about subjects and current batches.',
+      'Junior college Commerce support. Ask about subjects and current batches.',
+      'Junior college Science support. Ask about subjects and current batches.',
+      'Junior college Commerce support. Ask about subjects and current batches.',
+    ][i],
+    icon: ['01', '02', '₹', '∑', '₹', '⚗', '₹'][i],
   })),
   faculty: [],
   students: [
@@ -56,6 +64,17 @@ try {
 for (const key of Object.keys(seed)) {
   if (!Array.isArray(db[key])) db[key] = seed[key];
 }
+db.courses = db.courses.map((course) =>
+  String(course.name || '').trim().toLowerCase() === 'english reading'
+    ? {
+        ...course,
+        name: 'Commerce (Ages 16–17)',
+        category: 'Junior College',
+        description: 'Commerce support for 11th and 12th, usually ages 16–17.',
+        icon: '₹',
+      }
+    : course,
+);
 const esc = (s) =>
   String(s ?? '').replace(
     /[&<>"']/g,
@@ -121,7 +140,16 @@ goalCards.forEach((card) => {
   card.querySelector('.goal-toggle').addEventListener('click', () => activateGoal(card));
 });
 function card(c) {
-  return `<article class="course-card"><span class="icon">${esc(c.icon || '✳')}</span><small>${esc(c.category)}</small><h3>${esc(c.name)}</h3><p>${esc(c.description || 'Course details are available from MJ Classes.')}</p><button data-course="${esc(c.name)}">Explore course <span aria-hidden="true">→</span></button></article>`;
+  const name = String(c.name || '').toLowerCase();
+  let description = c.description || 'Course details are available from MJ Classes.';
+  if (description === 'Learning support and academic guidance for students.') {
+    if (name.includes('ssc')) description = 'School subject support for SSC learners in Classes 1-10.';
+    else if (name.includes('cbse')) description = 'School subject support for CBSE learners in Classes 1-10.';
+    else if (name.includes('english')) description = 'Reading practice to build fluency and confidence.';
+    else if (name.includes('science')) description = 'Junior college Science support. Ask about subjects and current batches.';
+    else if (name.includes('commerce')) description = 'Junior college Commerce support. Ask about subjects and current batches.';
+  }
+  return `<article class="course-card"><span class="icon">${esc(c.icon || '✳')}</span><small>${esc(c.category)}</small><h3>${esc(c.name)}</h3><p>${esc(description)}</p><button data-course="${esc(c.name)}">Explore course <span aria-hidden="true">→</span></button></article>`;
 }
 function matchesCourseFilter(course, filter) {
   const name = String(course.name || '').toLowerCase();
@@ -165,17 +193,17 @@ function courses(filter = 'all') {
 }
 document.querySelectorAll('#course-filters button').forEach(
   (b) =>
-    (b.onclick = () => {
-      document
-        .querySelectorAll('#course-filters button')
-        .forEach((x) => {
-          x.classList.remove('selected');
-          x.setAttribute('aria-pressed', 'false');
-        });
-      b.classList.add('selected');
-      b.setAttribute('aria-pressed', 'true');
-      courses(b.dataset.filter);
-    }),
+  (b.onclick = () => {
+    document
+      .querySelectorAll('#course-filters button')
+      .forEach((x) => {
+        x.classList.remove('selected');
+        x.setAttribute('aria-pressed', 'false');
+      });
+    b.classList.add('selected');
+    b.setAttribute('aria-pressed', 'true');
+    courses(b.dataset.filter);
+  }),
 );
 courses();
 renderPublicProof();
