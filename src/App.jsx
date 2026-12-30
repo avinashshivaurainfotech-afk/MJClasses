@@ -8,6 +8,7 @@ import {
   useTransform,
 } from 'framer-motion';
 import legacyScript from '../script.js?raw';
+import heroStudentVisual from '../assets/mj-hero-student.webp';
 import goalCommerceImage from '../assets/goal-commerce-young-adult.webp';
 import mjClassesSealSmall from '../assets/mj-classes-seal-small.webp';
 import goalClassesOneToFourImage from '../assets/goal-classes-1-4.webp';
@@ -80,6 +81,7 @@ function LegacyInteractions() {
 function SiteMarkup({ ref }) {
   const markup = siteMarkup
     .replaceAll('__mj_classes_logo__', mjClassesSealSmall)
+    .replace('__hero_student_asset__', heroStudentVisual)
     .replace('__goal_commerce__', goalCommerceImage)
     .replace('__goal_classes_1_4__', goalClassesOneToFourImage)
     .replace('__goal_classes_5_10__', goalClassesFiveToTenImage);
