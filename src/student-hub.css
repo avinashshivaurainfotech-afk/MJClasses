@@ -17,15 +17,7 @@
   box-shadow: 0 10px 24px #d7652b24;
 }
 .btn.gold:hover { background: #d96728; }
-.hero h1 em, .pagehead h1 em, h2 em { color: var(--hub-orange); }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-.hero-actions .btn { font-size: 14px; min-height: 48px; }
-.hero-enroll {
-  border: 1px solid #176da84d;
-  background: #fff;
-  color: var(--hub-blue);
-}
-.hero-enroll:hover { background: var(--hub-blue-soft); }
+.pagehead h1 em, h2 em { color: var(--hub-orange); }
 
 .hub-hero {
   display: grid;
@@ -148,9 +140,6 @@
   .hub-empty-panel .hub-inline-link { grid-column: 2; }
 }
 @media (max-width: 560px) {
-  .hero h1 { font-size: clamp(36px, 10vw, 48px); line-height: 1.04; }
-  .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-  .hero-actions .btn { min-width: 0; padding: 12px 10px; font-size: 12px; }
   .hub-jump-nav { margin-right: -18px; margin-left: -18px; border-right: 0; border-left: 0; border-radius: 0; }
   .hub-jump-nav a { padding: 9px 12px; font-size: 11px; }
   .hub-stat-grid, .hub-resource-grid, .hub-test-grid { grid-template-columns: 1fr; }

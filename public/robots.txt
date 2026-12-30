@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mj-classes-x21c.vercel.app/sitemap.xml

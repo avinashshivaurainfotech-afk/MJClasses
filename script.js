@@ -133,19 +133,24 @@ function route() {
     if (link.getAttribute('href') === `#${pageId}`) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
-  const nav = document.querySelector('#nav');
-  nav.classList.remove('open');
-  document.querySelector('.menu').setAttribute('aria-expanded', 'false');
+  setMenu(false);
   if (!target || target === page) scrollTo(0, 0);
   else requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
 }
 onhashchange = route;
 window.addEventListener('popstate', route);
-document.querySelector('.menu').onclick = (event) => {
-  const isOpen = document.querySelector('#nav').classList.toggle('open');
-  event.currentTarget.setAttribute('aria-expanded', String(isOpen));
-  event.currentTarget.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
-};
+const navPanel = document.querySelector('#nav');
+const menuButton = document.querySelector('.menu');
+function setMenu(isOpen) {
+  navPanel.classList.toggle('open', isOpen);
+  menuButton.setAttribute('aria-expanded', String(isOpen));
+  menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+}
+menuButton.onclick = () => setMenu(!navPanel.classList.contains('open'));
+// Also covers tapping the link of the page that is already open, which fires no hashchange.
+document.addEventListener('click', (event) => {
+  if (!menuButton.contains(event.target) && (!navPanel.contains(event.target) || event.target.closest('a'))) setMenu(false);
+});
 const themeButton = document.querySelector('#theme-toggle');
 const savedTheme = localStorage.getItem('mjclasses-theme');
 function setTheme(theme) {
@@ -177,7 +182,20 @@ goalCards.forEach((card) => {
   card.querySelector('.goal-toggle').addEventListener('focus', () => activateGoal(card));
   card.querySelector('.goal-toggle').addEventListener('click', () => activateGoal(card));
 });
+const courseIcons = {
+  school: '<path d="M12 6.5C10 5 7 4.5 3.5 4.7v13C7 17.500 10 18 12 19.500c2-1.500 5-2 8.500-1.800v-13C17 4.500 14 5 12 6.500Z"/><path d="M12 6.500v13"/>',
+  commerce: '<path d="M4 20h16"/><path d="M6.500 20v-6M12 20V10M17.500 20V5"/><path d="m5 9 5-4 3 2 4-4"/>',
+  science: '<path d="M9.500 3.500h5M10.500 3.500v6L5 18.500a1.500 1.500 0 0 0 1.300 2.200h11.400a1.500 1.500 0 0 0 1.300-2.200l-5.500-9v-6"/><path d="M7.800 15h8.400"/>',
+};
+function courseTheme(c) {
+  const text = `${c.category || ''} ${c.name || ''}`.toLowerCase();
+  return ['commerce', 'science', 'school'].find((key) => text.includes(key)) || '';
+}
 function card(c) {
+  const theme = courseTheme(c);
+  const icon = theme
+    ? `<svg viewBox="0 0 24 24" focusable="false">${courseIcons[theme]}</svg>`
+    : esc(c.icon || '✳');
   const name = String(c.name || '').toLowerCase();
   let description = c.description || 'Course details are available from MJ Classes.';
   if (description === 'Learning support and academic guidance for students.') {
@@ -187,7 +205,7 @@ function card(c) {
     else if (name.includes('science')) description = 'Junior college Science support. Ask about subjects and current batches.';
     else if (name.includes('commerce')) description = 'Junior college Commerce support. Ask about subjects and current batches.';
   }
-  return `<article class="course-card"><span class="icon">${esc(c.icon || '✳')}</span><small>${esc(c.category)}</small><h3>${esc(c.name)}</h3><p>${esc(description)}</p><button data-course="${esc(c.name)}">Explore course <span aria-hidden="true">→</span></button></article>`;
+  return `<article class="course-card${theme ? ` course-card--${theme}` : ''}"><div class="course-card-top"><span class="icon" aria-hidden="true">${icon}</span><small>${esc(c.category)}</small></div><h3>${esc(c.name)}</h3><p>${esc(description)}</p><button type="button" data-course="${esc(c.name)}" aria-label="Explore course: ${esc(c.name)}">Explore course <span aria-hidden="true">→</span></button></article>`;
 }
 function matchesCourseFilter(course, filter) {
   const name = String(course.name || '').toLowerCase();
@@ -215,7 +233,7 @@ function courses(filter = 'all') {
           `Hello MJ Classes, please share current fees and batch timings for ${course.name}.`,
         );
         open(
-          `<h2>${esc(course.name)}</h2><p>${esc(course.description)}</p><p>Medium: ${esc(course.medium || 'Please enquire')}<br>Subjects: ${esc(course.subjects || 'Please enquire')}</p><a class="btn navy" href="https://wa.me/917387859144?text=${courseMessage}" target="_blank" rel="noreferrer">Ask about fees and batch timings</a><p><a class="under" href="#admission" onclick="close()">Request a free demo</a></p>`,
+          `<h2>${esc(course.name)}</h2><p>${esc(course.description)}</p><p>Medium: ${esc(course.medium || 'Please enquire')}<br>Subjects: ${esc(course.subjects || 'Please enquire')}</p><a class="btn navy" href="https://wa.me/917387859144?text=${courseMessage}" target="_blank" rel="noreferrer">Ask about fees and batch timings</a><p><a class="under" href="#admission" data-close-modal>Request a free demo</a></p>`,
         );
       };
     });
@@ -474,9 +492,14 @@ function close() {
 }
 document.querySelector('#close-modal').onclick = close;
 document.querySelector('#backdrop').onclick = (e) => {
-  if (e.target.id === 'backdrop') close();
+  if (e.target.id === 'backdrop' || e.target.closest('[data-close-modal]')) close();
 };
 onkeydown = (e) => {
-  if (e.key === 'Escape') close();
+  if (e.key !== 'Escape') return;
+  close();
+  if (navPanel.classList.contains('open')) {
+    setMenu(false);
+    menuButton.focus();
+  }
 };
 route();

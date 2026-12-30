@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { gsap } from 'gsap';
 import {
   MotionConfig,
   motion,
@@ -15,7 +14,7 @@ import goalJeeImage from '../assets/goal-jee.webp';
 import goalNeetImage from '../assets/goal-neet.webp';
 import goalCommerceImage from '../assets/goal-commerce-young-adult.webp';
 import studentHubClassroomImage from '../assets/student-hub-classroom.webp';
-import mjClassesSealImage from '../assets/mj-classes-seal.webp';
+import mjClassesSealSmall from '../assets/mj-classes-seal-small.webp';
 import goalClassesOneToFourImage from '../assets/goal-classes-1-4.webp';
 import goalClassesFiveToTenImage from '../assets/goal-classes-5-10.webp';
 import siteMarkup from './content/site.html?raw';
@@ -23,78 +22,41 @@ import './logo-intro.css';
 
 const INTRO_SESSION_KEY = 'mj-classes-logo-intro-played';
 
+// The animation itself lives in logo-intro.css; the overlay's own fade-out ends the intro.
 function IntroOverlay({ onComplete }) {
   const overlayRef = useRef(null);
-  const logoRef = useRef(null);
-  const titleRef = useRef(null);
-  const taglineRef = useRef(null);
 
   useEffect(() => {
-    const overlay = overlayRef.current;
-    if (!overlay) return undefined;
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const letters = titleRef.current?.querySelectorAll('[data-intro-letter]') || [];
-    const timeline = gsap.timeline({ onComplete });
-
-    if (reducedMotion) {
-      gsap.set([logoRef.current, titleRef.current, taglineRef.current], { autoAlpha: 1 });
-      timeline.to(overlay, { autoAlpha: 0, duration: 0.35, delay: 0.55, ease: 'power1.out' });
-      return () => timeline.kill();
-    }
-
-    gsap.set(logoRef.current, { autoAlpha: 0, scale: 0.72, rotate: -5 });
-    gsap.set(letters, { autoAlpha: 0, y: 20, rotateX: -45, transformOrigin: '50% 100%' });
-    gsap.set(taglineRef.current, { autoAlpha: 0, y: 10 });
-    gsap.set(overlay, { autoAlpha: 1 });
-
-    timeline
-      .to(logoRef.current, {
-        autoAlpha: 1,
-        scale: 1.04,
-        rotate: 0,
-        duration: 1.05,
-        ease: 'power3.out',
-      })
-      .to(logoRef.current, { scale: 1, duration: 0.45, ease: 'power2.out' }, '-=0.25')
-      .to(letters, {
-        autoAlpha: 1,
-        y: 0,
-        rotateX: 0,
-        duration: 0.72,
-        stagger: 0.045,
-        ease: 'back.out(1.35)',
-      }, '-=0.05')
-      .to(taglineRef.current, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power2.out' }, '-=0.2')
-      .to({}, { duration: 0.55 })
-      .to(overlay, { autoAlpha: 0, duration: 0.75, ease: 'power2.inOut' });
-
-    return () => timeline.kill();
-  }, [onComplete]);
+    // Any tap, key press or scroll jumps straight to the fade-out.
+    const skip = () => {
+      const [fade] = overlayRef.current?.getAnimations() ?? [];
+      if (fade) fade.currentTime = Math.max(fade.currentTime ?? 0, fade.effect.getTiming().delay);
+    };
+    const skipEvents = ['pointerdown', 'keydown', 'wheel', 'touchmove'];
+    skipEvents.forEach((name) => window.addEventListener(name, skip, { passive: true }));
+    return () => skipEvents.forEach((name) => window.removeEventListener(name, skip));
+  }, []);
 
   return (
-    <div className="logo-intro" ref={overlayRef} role="status" aria-label="MJ Classes">
+    <div
+      className="logo-intro"
+      ref={overlayRef}
+      role="status"
+      aria-label="MJ Classes"
+      onAnimationEnd={(event) => {
+        if (event.target === event.currentTarget) onComplete();
+      }}
+    >
       <div className="logo-intro__lockup">
-        <img
-          className="logo-intro__logo"
-          ref={logoRef}
-          src={mjClassesSealImage}
-          alt=""
-          aria-hidden="true"
-        />
-        <h1 className="logo-intro__title" ref={titleRef} aria-label="MJ CLASSES">
+        <img className="logo-intro__logo" src={mjClassesSealSmall} alt="" aria-hidden="true" />
+        <p className="logo-intro__title" aria-hidden="true">
           {'MJ CLASSES'.split('').map((letter, index) => (
-            <span
-              className="logo-intro__letter"
-              data-intro-letter
-              aria-hidden="true"
-              key={`${letter}-${index}`}
-            >
+            <span className="logo-intro__letter" style={{ '--i': index }} key={`${letter}-${index}`}>
               {letter === ' ' ? '\u00a0' : letter}
             </span>
           ))}
-        </h1>
-        <p className="logo-intro__tagline" ref={taglineRef}>LEARN <span>•</span> THINK <span>•</span> PROGRESS</p>
+        </p>
+        <p className="logo-intro__tagline">LEARN <span>•</span> THINK <span>•</span> PROGRESS</p>
       </div>
     </div>
   );
@@ -113,9 +75,11 @@ function LegacyInteractions() {
   return null;
 }
 
-function SiteMarkup() {
+// Holds the motion scope: this ref must be attached before MotionEnhancements' layout effect runs,
+// so it belongs on this earlier sibling and not on their shared parent.
+function SiteMarkup({ ref }) {
   const markup = siteMarkup
-    .replaceAll('__mj_classes_logo__', mjClassesSealImage)
+    .replaceAll('__mj_classes_logo__', mjClassesSealSmall)
     .replace('__hero_student_asset__', heroStudentVisual)
     .replace('__goal_jee__', goalJeeImage)
     .replace('__goal_neet__', goalNeetImage)
@@ -123,7 +87,7 @@ function SiteMarkup() {
     .replace('__student_classroom__', studentHubClassroomImage)
     .replace('__goal_classes_1_4__', goalClassesOneToFourImage)
     .replace('__goal_classes_5_10__', goalClassesFiveToTenImage);
-  return <div dangerouslySetInnerHTML={{ __html: markup }} />;
+  return <div ref={ref} dangerouslySetInnerHTML={{ __html: markup }} />;
 }
 
 function MotionEnhancements({ scope, animate }) {
@@ -131,15 +95,16 @@ function MotionEnhancements({ scope, animate }) {
   const skyParallax = useTransform(scrollYProgress, [0, 1], [0, -90]);
   const [timelineRange, setTimelineRange] = useState([0, 1]);
   const [timelineMount, setTimelineMount] = useState(null);
-  const [activeFilterButton, setActiveFilterButton] = useState(null);
   const timelineProgress = useTransform(scrollY, timelineRange, [0, 1], { clamp: true });
 
   useLayoutEffect(() => {
     const root = scope.current;
     if (!root) return undefined;
 
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
     const heroItems = Array.from(
-      root.querySelectorAll('.hero .eyebrow, .hero h1, .hero-subtitle, .hero .lead, .hero-note'),
+      root.querySelectorAll('.hero .eyebrow, .hero h1, .hero-subtitle, .hero .lead, .hero-actions, .hero-facts, .hero-visual'),
     );
     animate(
       heroItems,
@@ -147,6 +112,11 @@ function MotionEnhancements({ scope, animate }) {
       { duration: 0.5, ease: 'easeOut', delay: stagger(0.075) },
     );
 
+    // Cards that share a row follow each other in; everything else reveals immediately.
+    const revealDelay = (element) => {
+      if (!element.matches('.course-card, .goal-card, .stats-grid article')) return 0;
+      return (Array.from(element.parentElement.children).indexOf(element) % 4) * 0.07;
+    };
     const revealed = new WeakSet();
     const revealObserver = new IntersectionObserver(
       (entries) => {
@@ -156,11 +126,12 @@ function MotionEnhancements({ scope, animate }) {
           animate(
             entry.target,
             { opacity: [0, 1], y: [14, 0] },
-            { duration: 0.48, ease: 'easeOut' },
+            { duration: 0.5, ease: 'easeOut', delay: revealDelay(entry.target) },
           ).then(() => entry.target.style.removeProperty('opacity'));
         });
       },
-      { threshold: 0.14 },
+      // The tall top margin also reveals anything a fast scroll or jump has already passed.
+      { threshold: 0.14, rootMargin: '100000px 0px 0px 0px' },
     );
 
     const revealSelector =
@@ -191,18 +162,9 @@ function MotionEnhancements({ scope, animate }) {
     measureMethod();
     window.addEventListener('resize', measureMethod, { passive: true });
 
-    const filterRoot = root.querySelector('#course-filters');
-    const updateFilter = () => setActiveFilterButton(filterRoot?.querySelector('button.selected') || null);
-    updateFilter();
-    const filterObserver = filterRoot
-      ? new MutationObserver(updateFilter)
-      : null;
-    filterObserver?.observe(filterRoot, { subtree: true, attributes: true, attributeFilter: ['class'] });
-
     return () => {
       contentObserver.disconnect();
       revealObserver.disconnect();
-      filterObserver?.disconnect();
       window.removeEventListener('resize', measureMethod);
     };
   }, [animate, scope]);
@@ -219,16 +181,6 @@ function MotionEnhancements({ scope, animate }) {
           <motion.span className="principles-progress-fill" style={{ scaleY: timelineProgress }} />,
           timelineMount,
         )}
-      {activeFilterButton &&
-        createPortal(
-          <motion.span
-            className="course-filter-pill"
-            layoutId="course-filter-active-pill"
-            transition={{ type: 'spring', stiffness: 420, damping: 36 }}
-            aria-hidden="true"
-          />,
-          activeFilterButton,
-        )}
     </>
   );
 }
@@ -237,8 +189,8 @@ function AnimatedWebsite() {
   const [scope, animate] = useAnimate();
 
   return (
-    <div className="app-motion-root" ref={scope}>
-      <SiteMarkup />
+    <div className="app-motion-root">
+      <SiteMarkup ref={scope} />
       <MotionEnhancements scope={scope} animate={animate} />
       <LegacyInteractions />
     </div>
