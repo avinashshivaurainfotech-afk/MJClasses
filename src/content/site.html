@@ -1,7 +1,11 @@
 <div class="topline">
   <a class="topline-phone" href="tel:+917387859144">Call +91 73878 59144</a>
   <p class="topline-motto"><span>LEARN</span> · <span>THINK</span> · <span>PROGRESS</span></p>
-  <a href="#admission">Admissions enquiry <span aria-hidden="true">↗</span></a>
+  <a class="topline-admission" href="#admission">Admissions enquiry <span aria-hidden="true">↗</span></a>
+  <div class="lang-toggle lang-toggle--topline" role="group" aria-label="Language / भाषा" data-i18n-skip>
+    <button type="button" data-set-lang="en" lang="en" aria-pressed="true">EN</button
+    ><button type="button" data-set-lang="mr" lang="mr" aria-pressed="false">मराठी</button>
+  </div>
 </div>
 <header class="header" id="site-header">
   <a class="brand" href="#home"
@@ -10,7 +14,11 @@
       src="__mj_classes_logo__"
       alt="MJ Classes seal logo"
     /><span><b>MJ CLASSES</b><small>Kharadi, Maharashtra</small></span></a
-  ><button
+  ><div class="lang-toggle lang-toggle--header" role="group" aria-label="Language / भाषा" data-i18n-skip>
+    <button type="button" data-set-lang="en" lang="en" aria-pressed="true">EN</button
+    ><button type="button" data-set-lang="mr" lang="mr" aria-pressed="false">मराठी</button>
+  </div>
+  <button
     class="theme-toggle"
     id="theme-toggle"
     type="button"
@@ -23,8 +31,13 @@
   </button>
   <nav id="nav" aria-label="Main navigation">
     <a href="#home">Home</a><a href="#about">About us</a><a href="#courses">Courses</a
-    ><a href="#student-hub">Student Hub</a><a href="#contact">Contact</a
+    ><a href="#sanskar">Sanskar Classes</a><a href="#student-hub">Student Hub</a
+    ><a href="#contact">Contact</a
     ><a class="btn gold" href="#admission">Enroll now ↗</a>
+    <div class="lang-toggle lang-toggle--menu" role="group" aria-label="Language / भाषा" data-i18n-skip>
+      <button type="button" data-set-lang="en" lang="en" aria-pressed="true">EN</button
+      ><button type="button" data-set-lang="mr" lang="mr" aria-pressed="false">मराठी</button>
+    </div>
     <!-- Hidden until these pages have real content. Move each link back above when ready:
       <a href="#faculty">Faculty</a>
       <a href="#results">Results</a>
@@ -35,37 +48,9 @@
 </header>
 <main id="main-content">
   <section class="page active" id="home">
-    <div class="hero wrap">
-      <div>
-        <div class="eyebrow">WELCOME TO MJ CLASSES · KHARADI</div>
-        <h1>Learn Today,<br /><em>Lead Tomorrow.</em></h1>
-        <h2 class="hero-subtitle">School and junior college learning in Kharadi.</h2>
-        <p class="lead">
-          School support for Classes 1–10 SSC and CBSE, plus 11th–12th Science and Commerce learning
-          in Kharadi.
-        </p>
-        <div class="hero-actions">
-          <a class="btn gold" href="#admission">Ask about classes <span aria-hidden="true">↗</span></a>
-          <a class="btn hero-enroll" href="#courses">Explore courses</a>
-        </div>
-        <ul class="hero-facts" aria-label="At a glance">
-          <li><b>Classes 1–10</b><span>SSC and CBSE</span></li>
-          <li><b>11th–12th</b><span>Science and Commerce</span></li>
-          <li><b>Mon–Sat</b><span>8:30 AM–8:00 PM</span></li>
-        </ul>
-      </div>
-      <div class="hero-visual">
-        <div class="hero-art">
-          <img
-            class="hero-student-visual"
-            src="__hero_student_asset__"
-            alt="A cheerful student celebrating an achievement, surrounded by science and learning graphics."
-            fetchpriority="high"
-          />
-        </div>
-        <p class="hero-note"><b>Learning that grows with you</b><small>LEARN · THINK · PROGRESS</small></p>
-      </div>
-    </div>
+    <!-- Slides, counters and the FAQ are React components in src/components. -->
+    <div id="hero-mount" data-i18n-skip></div>
+    <div id="stats-mount" data-i18n-skip></div>
     <section class="goal-section" aria-labelledby="goal-title">
       <div class="wrap">
         <div class="goal-heading">
@@ -204,6 +189,76 @@
       </div>
       <div class="cards" id="home-courses"></div>
     </section>
+    <section class="sanskar" id="sanskar" aria-labelledby="sanskar-title">
+      <div class="wrap">
+        <div class="sanskar-intro">
+          <figure class="sanskar-figure">
+            <img
+              src="images/sanskar/sanskar-main.svg"
+              alt="Illustration of a lit diya under a marigold garland with a rangoli"
+              width="640"
+              height="600"
+              loading="lazy"
+            />
+          </figure>
+          <div>
+            <div class="eyebrow">NEW FOR CHILDREN</div>
+            <h2 id="sanskar-title">Sanskar Classes:<br /><em>values for life.</em></h2>
+            <p class="sanskar-native sanskar-native--title" lang="mr" data-i18n-skip>संस्कार वर्ग</p>
+            <p>
+              Alongside school studies, children learn good habits, respect for elders and the prayers
+              and traditions many families hold dear.
+            </p>
+            <ul class="sanskar-points">
+              <li>Good habits and discipline</li>
+              <li>Respect for parents, teachers and elders</li>
+              <li>Clear recitation, learned step by step</li>
+            </ul>
+            <a
+              class="btn gold sanskar-cta"
+              href="https://wa.me/917387859144?text=Hello%20MJ%20Classes%2C%20I%20would%20like%20to%20know%20more%20about%20Sanskar%20Classes%20for%20my%20child.%20Please%20share%20the%20age%20group%2C%20days%2C%20timings%20and%20fees."
+              target="_blank"
+              rel="noreferrer"
+              >Enquire for Sanskar Classes <span aria-hidden="true">↗</span></a
+            >
+            <small class="sanskar-fine">Ask us for the age group, days, timings and fees.</small>
+          </div>
+        </div>
+        <h3 class="sanskar-subhead">What children learn</h3>
+        <div class="sanskar-grid">
+          <article class="sanskar-card">
+            <img src="images/sanskar/prayer.svg" alt="Illustration of hands joined in prayer" width="320" height="200" loading="lazy" />
+            <h3>Daily Prayers &amp; Gratitude</h3>
+            <span class="sanskar-native" lang="mr" data-i18n-skip>प्रार्थना</span>
+            <p>Begin and end the day calmly, with simple prayers and a habit of saying thank you.</p>
+          </article>
+          <article class="sanskar-card">
+            <img src="images/sanskar/rituals.svg" alt="Illustration of a kalash with mango leaves and a coconut" width="320" height="200" loading="lazy" />
+            <h3>Basic Hindu Rituals &amp; Etiquette</h3>
+            <span class="sanskar-native" lang="mr" data-i18n-skip>धार्मिक संस्कार व शिष्टाचार</span>
+            <p>Understand everyday puja, namaskar and festival customs, and good manners at home and outside.</p>
+          </article>
+          <article class="sanskar-card">
+            <img src="images/sanskar/shubham-karoti.svg" alt="Illustration of a glowing diya in the evening" width="320" height="200" loading="lazy" />
+            <h3>Shubham Karoti</h3>
+            <span class="sanskar-native" lang="mr" data-i18n-skip>शुभं करोति</span>
+            <p>The evening lamp prayer, recited together with its meaning.</p>
+          </article>
+          <article class="sanskar-card">
+            <img src="images/sanskar/hanuman-chalisa.svg" alt="Illustration of a golden gada" width="320" height="200" loading="lazy" />
+            <h3>Hanuman Chalisa</h3>
+            <span class="sanskar-native" lang="mr" data-i18n-skip>हनुमान चालीसा</span>
+            <p>Learn the verses little by little, with stories of courage and devotion.</p>
+          </article>
+          <article class="sanskar-card">
+            <img src="images/sanskar/ramraksha.svg" alt="Illustration of a bow and arrow above a lotus" width="320" height="200" loading="lazy" />
+            <h3>Ramraksha Stotra</h3>
+            <span class="sanskar-native" lang="mr" data-i18n-skip>रामरक्षा स्तोत्र</span>
+            <p>Practise clear Sanskrit pronunciation through this well-loved stotra.</p>
+          </article>
+        </div>
+      </div>
+    </section>
     <section class="band">
       <div class="wrap split">
         <div>
@@ -255,6 +310,7 @@
         </article>
       </div>
     </section>
+    <section class="wrap section home-faq" id="faq"><div id="faq-mount" data-i18n-skip></div></section>
     <section class="wrap cta">
       <div>
         <div class="eyebrow">TAKE YOUR NEXT STEP</div>
@@ -342,6 +398,7 @@
         <button class="selected" data-filter="all" aria-pressed="true">All</button
         ><button data-filter="Science" aria-pressed="false">Science</button
         ><button data-filter="Commerce" aria-pressed="false">Commerce</button
+        ><button data-filter="Sanskar" aria-pressed="false">Sanskar</button
         ><button data-filter="Entrance" aria-pressed="false">Entrance</button
         ><button data-filter="Professional" aria-pressed="false">Professional</button>
       </div>
@@ -677,37 +734,7 @@
           <p>Arrange a conversation or visit the Kharadi centre before deciding.</p>
         </article>
       </div>
-      <div class="faq">
-        <h2>Questions parents ask</h2>
-        <details>
-          <summary>Which classes and courses are available?</summary>
-          <p>
-            MJ Classes lists school SSC and CBSE support, and 11th and 12th Science and Commerce.
-            Contact the institute to confirm current batches.
-          </p>
-        </details>
-        <details>
-          <summary>What are the fees and batch timings?</summary>
-          <p>
-            They can vary by course and current batch. WhatsApp or call MJ Classes for the latest
-            details before applying.
-          </p>
-        </details>
-        <details>
-          <summary>Can my child attend a demo class?</summary>
-          <p>
-            Use the enquiry form to request a free demo. The institute can confirm a suitable time
-            and availability.
-          </p>
-        </details>
-        <details>
-          <summary>Where is MJ Classes?</summary>
-          <p>
-            Office No. 11, Siddeshwari Corner, Diva Antilia, Wing-B, Kharadi, Maharashtra 410220.
-            Open the map on the Contact page for directions.
-          </p>
-        </details>
-      </div>
+      <div id="faq-admission-mount" data-i18n-skip></div>
     </section>
   </section>
 </main>
@@ -722,7 +749,7 @@
     </div>
     <div>
       <b>EXPLORE</b><a href="#about">About us</a><a href="#courses">Courses</a
-      ><a href="#student-hub">Student Hub</a>
+      ><a href="#sanskar">Sanskar Classes</a><a href="#student-hub">Student Hub</a>
       <!-- Hidden until these pages have real content. Move each link back above when ready:
         <a href="#faculty">Faculty</a>
         <a href="#results">Results</a>
@@ -744,7 +771,7 @@
 </footer>
 <a
   class="whatsapp-float"
-  href="https://wa.me/917387859144?text=Hello%20MJ%20Classes%2C%0AI%20would%20like%20to%20know%20more%20about%20your%20courses%20and%20admission%20process."
+  href="https://wa.me/917387859144?text=Hello%20MJ%20Classes%2C%20I%20would%20like%20to%20know%20more%20about%20your%20courses%20and%20admission%20process."
   target="_blank"
   rel="noreferrer"
   aria-label="Chat with MJ Classes on WhatsApp"
@@ -752,8 +779,8 @@
   ><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3a8.7 8.7 0 0 0-7.5 13.1L3.4 20.6l4.7-1.2A8.7 8.7 0 1 0 12 3Z"/><path d="M9 8.1c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.7c.1.3.1.5-.1.7l-.6.7c-.2.2-.2.4 0 .6.5.8 1.2 1.4 2 1.9.3.2.5.2.7 0l.8-.9c.2-.2.4-.3.7-.2l1.7.8c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.5-1.2.7-1.9.6-1-.1-2.3-.6-3.8-1.9-1.2-1-2-2.3-2.2-3.2-.2-.8 0-1.5.4-2 .3-.4.7-.7 1.2-.8Z"/></svg></span><b>Chat with us</b></a
 >
 <div class="backdrop" id="backdrop" hidden>
-  <div class="modal" role="dialog" aria-modal="true">
-    <button id="close-modal" class="close">×</button>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Course details">
+    <button id="close-modal" class="close" aria-label="Close">×</button>
     <div id="modal-body"></div>
   </div>
 </div>

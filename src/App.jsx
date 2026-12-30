@@ -3,13 +3,11 @@ import { createPortal } from 'react-dom';
 import {
   MotionConfig,
   motion,
-  stagger,
   useAnimate,
   useScroll,
   useTransform,
 } from 'framer-motion';
 import legacyScript from '../script.js?raw';
-import heroStudentVisual from '../assets/mj-hero-student.webp';
 import goalJeeImage from '../assets/goal-jee.webp';
 import goalNeetImage from '../assets/goal-neet.webp';
 import goalCommerceImage from '../assets/goal-commerce-young-adult.webp';
@@ -18,6 +16,11 @@ import mjClassesSealSmall from '../assets/mj-classes-seal-small.webp';
 import goalClassesOneToFourImage from '../assets/goal-classes-1-4.webp';
 import goalClassesFiveToTenImage from '../assets/goal-classes-5-10.webp';
 import siteMarkup from './content/site.html?raw';
+import Faq from './components/Faq.jsx';
+import HeroCarousel from './components/HeroCarousel.jsx';
+import QuickEnquiry from './components/QuickEnquiry.jsx';
+import Stats from './components/Stats.jsx';
+import { startDomTranslation } from './i18n/index.js';
 import './logo-intro.css';
 
 const INTRO_SESSION_KEY = 'mj-classes-logo-intro-played';
@@ -80,7 +83,6 @@ function LegacyInteractions() {
 function SiteMarkup({ ref }) {
   const markup = siteMarkup
     .replaceAll('__mj_classes_logo__', mjClassesSealSmall)
-    .replace('__hero_student_asset__', heroStudentVisual)
     .replace('__goal_jee__', goalJeeImage)
     .replace('__goal_neet__', goalNeetImage)
     .replace('__goal_commerce__', goalCommerceImage)
@@ -90,11 +92,34 @@ function SiteMarkup({ ref }) {
   return <div ref={ref} dangerouslySetInnerHTML={{ __html: markup }} />;
 }
 
+// React sections rendered into their placeholders inside site.html.
+const sections = {
+  '#hero-mount': HeroCarousel,
+  '#stats-mount': Stats,
+  '#faq-mount': Faq,
+  '#faq-admission-mount': Faq,
+};
+
+function PageSections({ scope }) {
+  const [mounts, setMounts] = useState([]);
+
+  useLayoutEffect(() => {
+    setMounts(Object.keys(sections).map((selector) => [selector, scope.current.querySelector(selector)]));
+    return startDomTranslation(scope.current);
+  }, [scope]);
+
+  return mounts.map(([selector, element]) => {
+    const Section = sections[selector];
+    return createPortal(<Section />, element, selector);
+  });
+}
+
 function MotionEnhancements({ scope, animate }) {
   const { scrollY, scrollYProgress } = useScroll();
   const skyParallax = useTransform(scrollYProgress, [0, 1], [0, -90]);
   const [timelineRange, setTimelineRange] = useState([0, 1]);
   const [timelineMount, setTimelineMount] = useState(null);
+  const [activeFilterButton, setActiveFilterButton] = useState(null);
   const timelineProgress = useTransform(scrollY, timelineRange, [0, 1], { clamp: true });
 
   useLayoutEffect(() => {
@@ -103,18 +128,9 @@ function MotionEnhancements({ scope, animate }) {
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
-    const heroItems = Array.from(
-      root.querySelectorAll('.hero .eyebrow, .hero h1, .hero-subtitle, .hero .lead, .hero-actions, .hero-facts, .hero-visual'),
-    );
-    animate(
-      heroItems,
-      { opacity: [0, 1], y: [18, 0] },
-      { duration: 0.5, ease: 'easeOut', delay: stagger(0.075) },
-    );
-
     // Cards that share a row follow each other in; everything else reveals immediately.
     const revealDelay = (element) => {
-      if (!element.matches('.course-card, .goal-card, .stats-grid article')) return 0;
+      if (!element.matches('.course-card, .goal-card, .sanskar-card, .stats-grid article')) return 0;
       return (Array.from(element.parentElement.children).indexOf(element) % 4) * 0.07;
     };
     const revealed = new WeakSet();
@@ -135,7 +151,7 @@ function MotionEnhancements({ scope, animate }) {
     );
 
     const revealSelector =
-      '.pagehead, .goal-section, .stats-strip, .section-title, .goal-card, .stats-grid article, .course-card, .principles article, .proof-card, .steps article, .faq details, .dark .split, .band .split';
+      '.pagehead, .goal-section, .stats-strip, .section-title, .goal-card, .stats-grid article, .course-card, .principles article, .proof-card, .steps article, .sanskar-figure, .sanskar-card, .faq-layout, .dark .split, .band .split';
     const observeReveals = () => {
       root.querySelectorAll(revealSelector).forEach((element) => {
         if (revealed.has(element)) return;
@@ -162,7 +178,14 @@ function MotionEnhancements({ scope, animate }) {
     measureMethod();
     window.addEventListener('resize', measureMethod, { passive: true });
 
+    const filterRoot = root.querySelector('#course-filters');
+    const updateFilter = () => setActiveFilterButton(filterRoot.querySelector('button.selected'));
+    updateFilter();
+    const filterObserver = new MutationObserver(updateFilter);
+    filterObserver.observe(filterRoot, { subtree: true, attributes: true, attributeFilter: ['class'] });
+
     return () => {
+      filterObserver.disconnect();
       contentObserver.disconnect();
       revealObserver.disconnect();
       window.removeEventListener('resize', measureMethod);
@@ -181,6 +204,16 @@ function MotionEnhancements({ scope, animate }) {
           <motion.span className="principles-progress-fill" style={{ scaleY: timelineProgress }} />,
           timelineMount,
         )}
+      {activeFilterButton &&
+        createPortal(
+          <motion.span
+            className="course-filter-pill"
+            layoutId="course-filter-active-pill"
+            transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+            aria-hidden="true"
+          />,
+          activeFilterButton,
+        )}
     </>
   );
 }
@@ -191,8 +224,10 @@ function AnimatedWebsite() {
   return (
     <div className="app-motion-root">
       <SiteMarkup ref={scope} />
+      <PageSections scope={scope} />
       <MotionEnhancements scope={scope} animate={animate} />
       <LegacyInteractions />
+      <QuickEnquiry />
     </div>
   );
 }

@@ -30,7 +30,7 @@
   font-weight: 500;
 }
 .topline a { padding: 8px 0; }
-.topline a:last-child { justify-self: end; }
+.topline-admission { justify-self: end; }
 .topline a:hover { color: #f4d27a; }
 .topline-motto { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .14em; }
 .topline-motto span { color: #f4d27a; }
@@ -249,6 +249,9 @@
 .course-card:hover button span { translate: 4px 0; }
 .filters button { min-height: 44px; font-size: 14px; }
 .filters button.selected { border-color: #155d93; background: #155d93; color: #fff; }
+/* While the sliding pill is mounted it paints the selected state itself. */
+.filters button.selected:has(.course-filter-pill) { border-color: transparent; background: transparent; }
+.course-filter-pill { position: absolute; z-index: -1; inset: -1px; border-radius: inherit; background: #155d93; pointer-events: none; }
 
 /* Dark theme */
 [data-theme='dark'] .header { background: #071226f5; }
@@ -263,9 +266,15 @@
 [data-theme='dark'] .course-card:hover button { color: #0b1730; }
 [data-theme='dark'] .filters button.selected { border-color: #2f7fb8; background: #155d93; }
 [data-theme='dark'] footer .brand small { color: #cbd5e1; }
+[data-theme='dark'] .goal-card:not(.is-active, :hover) { background: #1a2740; }
+[data-theme='dark'] .goal-copy small { color: #a9b8cf; }
+[data-theme='dark'] :is(.goal-link, .under) { color: #c4b5fd; }
+[data-theme='dark'] :is(.principles, .value-grid) h3 { color: var(--heading); }
+[data-theme='dark'] :is(.principles, .value-grid) article { border-color: var(--surface-line); }
+[data-theme='dark'] :is(.foot > div, .foot p, .foot-cta, .foot-bottom) { color: #cbd5e1; }
 
-/* Below this width the links move into the menu. Raise it to 1180px if all nine links return. */
-@media (max-width: 900px) {
+/* Below this width the links move into the menu. Marathi labels set the limit; re-check it when adding links. */
+@media (max-width: 1180px) {
   .menu { display: grid; }
   .header { gap: 10px; }
   .header nav {

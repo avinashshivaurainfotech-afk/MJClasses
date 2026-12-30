@@ -1,9 +1,11 @@
+const { t, subscribe } = window.mjI18n;
 const seed = {
   courses: [
     ['Classes 1–10 SSC', 'School Education'],
     ['Classes 1–10 CBSE', 'School Education'],
     ['11th–12th Commerce', 'Commerce'],
     ['11th–12th Science', 'Science'],
+    ['Sanskar Classes', 'Values and Culture'],
   ].map((x, i) => ({
     name: x[0],
     category: x[1],
@@ -12,8 +14,9 @@ const seed = {
       'School subject support for CBSE learners in Classes 1-10.',
       'Build practical business knowledge and confidence for your next step.',
       'Science learning support for 11th and 12th.',
+      'Prayers, stotras, good habits and etiquette for children.',
     ][i],
-    icon: ['01', '02', '₹', '∑'][i],
+    icon: ['01', '02', '₹', '∑', '✦'][i],
   })),
   faculty: [],
   students: [
@@ -183,13 +186,14 @@ goalCards.forEach((card) => {
   card.querySelector('.goal-toggle').addEventListener('click', () => activateGoal(card));
 });
 const courseIcons = {
+  sanskar: '<path d="M3.5 13.5c1 4.500 4 7 8.500 7s7.500-2.500 8.500-7c-2.500 1.300-5.500 2-8.500 2s-6-.7-8.500-2Z"/><path d="M12 3.500c3 3.200 3.500 5.500 2 7.200-1 1.100-3 1.100-4 0-1.500-1.700-1-4 2-7.200Z"/>',
   school: '<path d="M12 6.5C10 5 7 4.5 3.5 4.7v13C7 17.500 10 18 12 19.500c2-1.500 5-2 8.500-1.800v-13C17 4.500 14 5 12 6.500Z"/><path d="M12 6.500v13"/>',
   commerce: '<path d="M4 20h16"/><path d="M6.500 20v-6M12 20V10M17.500 20V5"/><path d="m5 9 5-4 3 2 4-4"/>',
   science: '<path d="M9.500 3.500h5M10.500 3.500v6L5 18.500a1.500 1.500 0 0 0 1.300 2.200h11.400a1.500 1.500 0 0 0 1.300-2.200l-5.500-9v-6"/><path d="M7.800 15h8.400"/>',
 };
 function courseTheme(c) {
   const text = `${c.category || ''} ${c.name || ''}`.toLowerCase();
-  return ['commerce', 'science', 'school'].find((key) => text.includes(key)) || '';
+  return ['sanskar', 'commerce', 'science', 'school'].find((key) => text.includes(key)) || '';
 }
 function card(c) {
   const theme = courseTheme(c);
@@ -205,17 +209,24 @@ function card(c) {
     else if (name.includes('science')) description = 'Junior college Science support. Ask about subjects and current batches.';
     else if (name.includes('commerce')) description = 'Junior college Commerce support. Ask about subjects and current batches.';
   }
-  return `<article class="course-card${theme ? ` course-card--${theme}` : ''}"><div class="course-card-top"><span class="icon" aria-hidden="true">${icon}</span><small>${esc(c.category)}</small></div><h3>${esc(c.name)}</h3><p>${esc(description)}</p><button type="button" data-course="${esc(c.name)}" aria-label="Explore course: ${esc(c.name)}">Explore course <span aria-hidden="true">→</span></button></article>`;
+  return `<article class="course-card${theme ? ` course-card--${theme}` : ''}"><div class="course-card-top"><span class="icon" aria-hidden="true">${icon}</span><small>${esc(c.category)}</small></div><h3>${esc(c.name)}</h3><p>${esc(description)}</p><button type="button" data-course="${esc(c.name)}">Explore course <span aria-hidden="true">→</span></button></article>`;
 }
 function matchesCourseFilter(course, filter) {
   const name = String(course.name || '').toLowerCase();
   if (filter === 'all') return true;
   if (filter === 'Science') return name.includes('science');
   if (filter === 'Commerce') return name.includes('commerce');
+  if (filter === 'Sanskar') return name.includes('sanskar');
   if (filter === 'Entrance') return /\b(jee|neet|mht-cet|entrance)\b/i.test(name);
   if (filter === 'Professional') return /\b(ca|cs|cseet|b\.com|bba|professional)\b/i.test(name);
   return false;
 }
+function labelCourseButtons() {
+  document.querySelectorAll('[data-course]').forEach((button) => {
+    button.setAttribute('aria-label', t('Explore course: {name}', { name: t(button.dataset.course) }));
+  });
+}
+subscribe(labelCourseButtons);
 let courseRenderTimer;
 function courses(filter = 'all') {
   let list = db.courses.filter((c) => c.status !== 'Unpublished');
@@ -224,15 +235,16 @@ function courses(filter = 'all') {
   const grid = document.querySelector('#all-courses');
   const updateGrid = () => {
     grid.innerHTML = filtered.map(card).join('');
+    labelCourseButtons();
     grid.dataset.activeFilter = filter;
     document.querySelector('#course-filter-empty').hidden = filtered.length > 0;
     document.querySelectorAll('[data-course]').forEach((button) => {
       button.onclick = () => {
         const course = db.courses.find((item) => item.name === button.dataset.course);
         const courseMessage = encodeURIComponent(
-          `Hello MJ Classes, please share current fees and batch timings for ${course.name}.`,
+          t('Hello MJ Classes, please share current fees and batch timings for {course}.', { course: t(course.name) }),
         );
-        open(
+        openModal(
           `<h2>${esc(course.name)}</h2><p>${esc(course.description)}</p><p>Medium: ${esc(course.medium || 'Please enquire')}<br>Subjects: ${esc(course.subjects || 'Please enquire')}</p><a class="btn navy" href="https://wa.me/917387859144?text=${courseMessage}" target="_blank" rel="noreferrer">Ask about fees and batch timings</a><p><a class="under" href="#admission" data-close-modal>Request a free demo</a></p>`,
         );
       };
@@ -322,6 +334,8 @@ const practiceAgain = document.querySelector('#practice-test-again');
 let activePractice = null;
 let secondsLeft = 300;
 let practiceTimerId = null;
+let showPracticeResult = () => {};
+subscribe(() => showPracticeResult());
 function stopPracticeTimer() {
   clearInterval(practiceTimerId);
   practiceTimerId = null;
@@ -345,7 +359,10 @@ function finishPracticeTest(timedOut = false) {
   practiceSubmit.hidden = true;
   practiceAgain.hidden = false;
   practiceResult.hidden = false;
-  practiceResult.textContent = `${timedOut ? 'Time is up. ' : ''}You scored ${score} out of ${activePractice.questions.length}. This demo score is not saved.`;
+  showPracticeResult = () => {
+    practiceResult.textContent = `${timedOut ? `${t('Time is up.')} ` : ''}${t('You scored {score} out of {total}. This demo score is not saved.', { score, total: activePractice.questions.length })}`;
+  };
+  showPracticeResult();
 }
 function startPracticeTest(key) {
   activePractice = practiceTests[key];
@@ -357,7 +374,7 @@ function startPracticeTest(key) {
   practiceAgain.hidden = true;
   practiceSubmit.hidden = false;
   practiceQuestions.innerHTML = activePractice.questions.map((question, index) =>
-    `<fieldset class="hub-question"><legend>${index + 1}. ${esc(question.prompt)}</legend>${question.options.map((option, optionIndex) => `<label class="hub-option"><input type="radio" name="question-${index}" value="${optionIndex}" required><span>${esc(option)}</span></label>`).join('')}</fieldset>`,
+    `<fieldset class="hub-question"><legend>${index + 1}. <span>${esc(question.prompt)}</span></legend>${question.options.map((option, optionIndex) => `<label class="hub-option"><input type="radio" name="question-${index}" value="${optionIndex}" required><span>${esc(option)}</span></label>`).join('')}</fieldset>`,
   ).join('');
   practicePlayer.hidden = false;
   practiceListVisibility(true);
@@ -456,15 +473,15 @@ document.querySelector('#enquiry-form').onsubmit = (e) => {
   }
   const values = Object.fromEntries(new FormData(f));
   const body = [
-    'Hello MJ Classes, I would like to request a free demo class / admission details.',
-    `Student: ${values.student}`,
-    `Parent: ${values.parent}`,
-    `Mobile: ${values.mobile}`,
-    `Class: ${values.class}`,
-    `Board: ${values.board || 'Not specified'}`,
-    `Course: ${values.course}`,
-    `Best time to contact: ${values.preferred_time || 'Any time'}`,
-    values.message ? `Message: ${values.message}` : '',
+    t('Hello MJ Classes, I would like to request a free demo class / admission details.'),
+    t('Student: {value}', { value: values.student }),
+    t('Parent: {value}', { value: values.parent }),
+    t('Mobile: {value}', { value: values.mobile }),
+    t('Class: {value}', { value: values.class }),
+    t('Board: {value}', { value: values.board || t('Not specified') }),
+    t('Course: {value}', { value: values.course }),
+    t('Best time to contact: {value}', { value: values.preferred_time || t('Any time') }),
+    values.message ? t('Message: {value}', { value: values.message }) : '',
   ].filter(Boolean).join('\n');
   const url = `https://wa.me/917387859144?text=${encodeURIComponent(body)}`;
   const opened = window.open(url, '_blank');
@@ -483,20 +500,20 @@ document.querySelector('#enquiry-form').onsubmit = (e) => {
     m.append(' ', link);
   }
 };
-function open(s) {
+function openModal(s) {
   document.querySelector('#modal-body').innerHTML = s;
   document.querySelector('#backdrop').hidden = false;
 }
-function close() {
+function closeModal() {
   document.querySelector('#backdrop').hidden = true;
 }
-document.querySelector('#close-modal').onclick = close;
+document.querySelector('#close-modal').onclick = closeModal;
 document.querySelector('#backdrop').onclick = (e) => {
-  if (e.target.id === 'backdrop' || e.target.closest('[data-close-modal]')) close();
+  if (e.target.id === 'backdrop' || e.target.closest('[data-close-modal]')) closeModal();
 };
 onkeydown = (e) => {
   if (e.key !== 'Escape') return;
-  close();
+  closeModal();
   if (navPanel.classList.contains('open')) {
     setMenu(false);
     menuButton.focus();
