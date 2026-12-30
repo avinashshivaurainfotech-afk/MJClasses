@@ -245,7 +245,7 @@ function courses(filter = 'all') {
           t('Hello MJ Classes, please share current fees and batch timings for {course}.', { course: t(course.name) }),
         );
         openModal(
-          `<h2>${esc(course.name)}</h2><p>${esc(course.description)}</p><p>Medium: ${esc(course.medium || 'Please enquire')}<br>Subjects: ${esc(course.subjects || 'Please enquire')}</p><a class="btn navy" href="https://wa.me/917387859144?text=${courseMessage}" target="_blank" rel="noreferrer">Ask about fees and batch timings</a><p><a class="under" href="#admission" data-close-modal>Request a free demo</a></p>`,
+          `<h2>${esc(course.name)}</h2><p>${esc(course.description)}</p><p>Medium: ${esc(course.medium || 'Please enquire')}<br>Subjects: ${esc(course.subjects || 'Please enquire')}</p><a class="btn navy" href="https://wa.me/917559444923?text=${courseMessage}" target="_blank" rel="noreferrer">Ask about fees and batch timings</a><p><a class="under" href="#admission" data-close-modal>Request a free demo</a></p>`,
         );
       };
     });
@@ -283,6 +283,7 @@ function selectCourses() {
     db.courses.map((c) => `<option>${esc(c.name)}</option>`).join('');
 }
 selectCourses();
+if (document.querySelector('#practice-test-list')) {
 const materialClassFilter = document.querySelector('#materials-class-filter');
 const materialSubjectFilter = document.querySelector('#materials-subject-filter');
 function filterStudyMaterials() {
@@ -402,6 +403,7 @@ document.querySelector('#practice-test-cancel').addEventListener('click', () => 
   practiceListVisibility(false);
 });
 practiceAgain.addEventListener('click', () => startPracticeTest(Object.keys(practiceTests).find((key) => practiceTests[key] === activePractice)));
+}
 function renderPublicProof() {
   const published = (key) => db[key].filter((item) => item.status === 'Published');
   const faculty = published('faculty');
@@ -483,7 +485,7 @@ document.querySelector('#enquiry-form').onsubmit = (e) => {
     t('Best time to contact: {value}', { value: values.preferred_time || t('Any time') }),
     values.message ? t('Message: {value}', { value: values.message }) : '',
   ].filter(Boolean).join('\n');
-  const url = `https://wa.me/917387859144?text=${encodeURIComponent(body)}`;
+  const url = `https://wa.me/917559444923?text=${encodeURIComponent(body)}`;
   const opened = window.open(url, '_blank');
   if (opened) opened.opener = null;
   m.textContent = opened

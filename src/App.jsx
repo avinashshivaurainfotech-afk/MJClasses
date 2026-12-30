@@ -8,10 +8,7 @@ import {
   useTransform,
 } from 'framer-motion';
 import legacyScript from '../script.js?raw';
-import goalJeeImage from '../assets/goal-jee.webp';
-import goalNeetImage from '../assets/goal-neet.webp';
 import goalCommerceImage from '../assets/goal-commerce-young-adult.webp';
-import studentHubClassroomImage from '../assets/student-hub-classroom.webp';
 import mjClassesSealSmall from '../assets/mj-classes-seal-small.webp';
 import goalClassesOneToFourImage from '../assets/goal-classes-1-4.webp';
 import goalClassesFiveToTenImage from '../assets/goal-classes-5-10.webp';
@@ -83,10 +80,7 @@ function LegacyInteractions() {
 function SiteMarkup({ ref }) {
   const markup = siteMarkup
     .replaceAll('__mj_classes_logo__', mjClassesSealSmall)
-    .replace('__goal_jee__', goalJeeImage)
-    .replace('__goal_neet__', goalNeetImage)
     .replace('__goal_commerce__', goalCommerceImage)
-    .replace('__student_classroom__', studentHubClassroomImage)
     .replace('__goal_classes_1_4__', goalClassesOneToFourImage)
     .replace('__goal_classes_5_10__', goalClassesFiveToTenImage);
   return <div ref={ref} dangerouslySetInnerHTML={{ __html: markup }} />;
@@ -108,7 +102,7 @@ function PageSections({ scope }) {
     return startDomTranslation(scope.current);
   }, [scope]);
 
-  return mounts.map(([selector, element]) => {
+  return mounts.filter(([, element]) => element).map(([selector, element]) => {
     const Section = sections[selector];
     return createPortal(<Section />, element, selector);
   });
