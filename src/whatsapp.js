@@ -1,4 +1,4 @@
-const NUMBER = '917387859144';
+const NUMBER = '917559444923';
 
 export const whatsappLink = (message) => `https://wa.me/${NUMBER}?text=${encodeURIComponent(message)}`;
 
