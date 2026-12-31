@@ -1,16 +1,17 @@
 import { useId, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { t, useLang } from '../i18n/index.js';
+import { business } from '../config/site.js';
 import { whatsappLink } from '../whatsapp.js';
 
 const questions = [
   ['Which classes and courses are available?', 'MJ Classes lists school SSC and CBSE support, and 11th and 12th Science and Commerce. Contact the institute to confirm current batches.'],
-  ['What are the timings?', 'The institute is open Monday to Saturday, 8:30 AM–8:00 PM. Your child’s own batch time depends on the class and course, so please confirm it with us.'],
+  ['What are the timings?', `Classes run ${business.days}, ${business.hours}. Your child’s own batch time depends on the class and course, so please confirm it with us.`],
   ['How do I choose the right batch?', 'Tell us the student’s class, board and course. We’ll share the current batches and help you choose one that suits your child.'],
   ['What are the fees and batch timings?', 'They can vary by course and current batch. WhatsApp or call MJ Classes for the latest details before applying.'],
   ['Can my child attend a demo class?', 'Use the enquiry form to request a free demo. The institute can confirm a suitable time and availability.'],
-  ['What are Sanskar Classes?', 'They introduce children to good habits, values and tradition through daily prayers, basic rituals and etiquette, Shubham Karoti, Hanuman Chalisa and Ramraksha Stotra. Ask us for the age group, days and fees.'],
-  ['Where is MJ Classes?', 'Office No. 11, Siddeshwari Corner, Diva Antilia, Wing-B, Kharadi, Maharashtra 410220. Open the map on the Contact page for directions.'],
+  ['What are Sanskar Classes?', 'They introduce children to good habits, values and tradition through daily prayers, basic rituals and etiquette, Shubham Karoti, Hanuman Chalisa, Ramraksha Stotra, Abhang and Manache Shlok. Ask us for the age group, days and fees.'],
+  ['Where is MJ Classes?', `${business.address} Open the map on the Contact page for directions.`],
 ];
 
 export default function Faq() {
@@ -27,8 +28,8 @@ export default function Faq() {
         <h2>{t('Questions parents ask')}</h2>
         <div className="faq-help">
           <b>{t('Still have a question?')}</b>
-          <p>{t('Call or message us, Monday to Saturday, 8:30 AM–8:00 PM.')}</p>
-          <a className="btn gold" href="tel:+917387859144">+91 73878 59144</a>
+          <p>{t(`Call or message us, ${business.days}, ${business.hours}.`)}</p>
+          <a className="btn gold" href={`tel:${business.tel}`}>{business.phone}</a>
           <a
             className="btn faq-whatsapp"
             href={whatsappLink(t('Hello MJ Classes, I would like to know more about your courses and admission process.'))}

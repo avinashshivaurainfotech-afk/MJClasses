@@ -14,7 +14,7 @@ const seed = {
       'School subject support for CBSE learners in Classes 1-10.',
       'Build practical business knowledge and confidence for your next step.',
       'Science learning support for 11th and 12th.',
-      'Prayers, stotras, good habits and etiquette for children.',
+      'Prayers, Abhang, shlokas, good habits and etiquette for children.',
     ][i],
     icon: ['01', '02', '₹', '∑', '✦'][i],
   })),
@@ -132,8 +132,10 @@ function route() {
   const page = target?.matches('.page') ? target : target?.closest('.page');
   const pageId = page?.id || 'home';
   document.querySelectorAll('.page').forEach((p) => p.classList.toggle('active', p.id === pageId));
+  // Sections with their own menu link, such as Sanskar Classes, are highlighted instead of their page.
+  const currentId = document.querySelector(`#nav a[href="#${CSS.escape(id)}"]`) ? id : pageId;
   document.querySelectorAll('#nav a[href^="#"]').forEach((link) => {
-    if (link.getAttribute('href') === `#${pageId}`) link.setAttribute('aria-current', 'page');
+    if (link.getAttribute('href') === `#${currentId}`) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
   setMenu(false);
@@ -159,7 +161,6 @@ const savedTheme = localStorage.getItem('mjclasses-theme');
 function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
   themeButton.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
-  themeButton.textContent = theme === 'dark' ? '☀' : '◐';
 }
 setTheme(savedTheme || 'light');
 themeButton.onclick = () => {
@@ -241,11 +242,11 @@ function courses(filter = 'all') {
     document.querySelectorAll('[data-course]').forEach((button) => {
       button.onclick = () => {
         const course = db.courses.find((item) => item.name === button.dataset.course);
-        const courseMessage = encodeURIComponent(
+        const courseLink = window.mjWhatsappLink(
           t('Hello MJ Classes, please share current fees and batch timings for {course}.', { course: t(course.name) }),
         );
         openModal(
-          `<h2>${esc(course.name)}</h2><p>${esc(course.description)}</p><p>Medium: ${esc(course.medium || 'Please enquire')}<br>Subjects: ${esc(course.subjects || 'Please enquire')}</p><a class="btn navy" href="https://wa.me/917559444923?text=${courseMessage}" target="_blank" rel="noreferrer">Ask about fees and batch timings</a><p><a class="under" href="#admission" data-close-modal>Request a free demo</a></p>`,
+          `<h2>${esc(course.name)}</h2><p>${esc(course.description)}</p><p>Medium: ${esc(course.medium || 'Please enquire')}<br>Subjects: ${esc(course.subjects || 'Please enquire')}</p><a class="btn navy" href="${esc(courseLink)}" target="_blank" rel="noreferrer">Ask about fees and batch timings</a><p><a class="under" href="#admission" data-close-modal>Request a free demo</a></p>`,
         );
       };
     });
@@ -485,7 +486,7 @@ document.querySelector('#enquiry-form').onsubmit = (e) => {
     t('Best time to contact: {value}', { value: values.preferred_time || t('Any time') }),
     values.message ? t('Message: {value}', { value: values.message }) : '',
   ].filter(Boolean).join('\n');
-  const url = `https://wa.me/917559444923?text=${encodeURIComponent(body)}`;
+  const url = window.mjWhatsappLink(body);
   const opened = window.open(url, '_blank');
   if (opened) opened.opener = null;
   m.textContent = opened

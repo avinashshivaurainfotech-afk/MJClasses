@@ -1,4 +1,22 @@
-<div class="topline ticker-shell" aria-label="Contact and class schedule"><div class="ticker-track"><span>LEARN · THINK · PROGRESS</span><span>MONDAY TO FRIDAY · 3:00 PM–6:30 PM</span><a href="tel:+917559444923">CALL +91 7559444923</a><span aria-hidden="true">LEARN · THINK · PROGRESS</span></div></div>
+<!-- The second group repeats the first so the strip can loop without a gap. -->
+<div class="topline ticker-shell" role="region" aria-label="Contact and class schedule">
+  <div class="ticker-track">
+    <div class="ticker-group">
+      <span>LEARN · THINK · PROGRESS</span>
+      <span>Admissions Open</span>
+      <span><span>{{DAYS}}</span> · <span>{{HOURS}}</span></span>
+      <a href="{{TEL}}"><span>Call</span> {{PHONE}}</a>
+      <span>Kharadi, Pune</span>
+    </div>
+    <div class="ticker-group" aria-hidden="true">
+      <span>LEARN · THINK · PROGRESS</span>
+      <span>Admissions Open</span>
+      <span><span>{{DAYS}}</span> · <span>{{HOURS}}</span></span>
+      <a href="{{TEL}}" tabindex="-1"><span>Call</span> {{PHONE}}</a>
+      <span>Kharadi, Pune</span>
+    </div>
+  </div>
+</div>
 <header class="header" id="site-header">
   <a class="brand" href="#home"
     ><img
@@ -13,9 +31,10 @@
     aria-label="Switch to dark mode"
     title="Toggle color theme"
   >
-    <span aria-hidden="true">☾</span></button
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.500a8.5 8.5 0 1 0 10.700 10.700Z" /></svg
+    ><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.500v2.200M12 19.300v2.200M2.500 12h2.200M19.300 12h2.200M5.300 5.300l1.500 1.500M17.200 17.200l1.500 1.500M5.300 18.700l1.500-1.500M17.200 6.800l1.500-1.500" /></svg></button
   ><div class="language-switch" role="group" aria-label="Select language" data-i18n-skip><button type="button" data-set-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="mr" lang="mr" aria-pressed="false">मराठी</button></div><button class="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="nav">
-    ☰
+    <span class="menu-bars" aria-hidden="true"></span>
   </button>
   <nav id="nav" aria-label="Main navigation">
      <a href="#home">Home</a><a href="#about">About us</a><a href="#courses">Courses</a
@@ -26,7 +45,9 @@
 </header>
 <main id="main-content">
   <section class="page active" id="home">
-    <div id="hero-mount"></div>
+    <!-- Slides, counters and the FAQ are React components in src/components. -->
+    <div id="hero-mount" data-i18n-skip></div>
+    <div id="stats-mount" data-i18n-skip></div>
     <section class="goal-section" aria-labelledby="goal-title">
       <div class="wrap">
         <div class="goal-heading">
@@ -39,20 +60,20 @@
             <button
               class="goal-toggle"
               type="button"
-              aria-label="Highlight JEE goal"
+              aria-label="Highlight 1st to 4th"
               aria-pressed="true"
             >
               <span class="goal-art"
                 ><img
                   class="goal-photo"
                   src="__goal_classes_1_4__"
-                  alt="Smiling Indian engineering student with glasses, a backpack, and a laptop"
+                  alt="Smiling young school student holding notebooks"
                 /><span class="goal-image-tag">1ST–4TH</span></span
               >
               <span class="goal-arrow" aria-hidden="true">↗</span>
             </button>
             <div class="goal-copy">
-              <small>FOUNDATION YEARS</small><strong>1st to 4th Standard</strong
+              <small>FOUNDATION YEARS</small><strong>1st to 4th</strong
               ><span>Interactive learning, personal attention and strong conceptual foundations.</span
               ><a class="goal-link" href="#courses"
                 >Explore courses <span aria-hidden="true">↗</span></a
@@ -63,20 +84,20 @@
             <button
               class="goal-toggle"
               type="button"
-              aria-label="Highlight NEET goal"
+              aria-label="Highlight 5th to 10th"
               aria-pressed="false"
             >
               <span class="goal-art"
                 ><img
                   class="goal-photo"
                   src="__goal_classes_5_10__"
-                  alt="Smiling Indian medical aspirant in a white lab coat and stethoscope"
+                  alt="Smiling Indian school student with glasses holding an open book"
                 /><span class="goal-image-tag">5TH–10TH</span></span
               >
               <span class="goal-arrow" aria-hidden="true">↗</span>
             </button>
             <div class="goal-copy">
-              <small>SCHOOL YEARS</small><strong>5th to 10th Standard</strong
+              <small>SCHOOL YEARS</small><strong>5th to 10th</strong
               ><span>Strengthen academic concepts, build confidence and prepare for school examinations.</span
               ><a class="goal-link" href="#courses"
                 >Explore courses <span aria-hidden="true">↗</span></a
@@ -87,20 +108,20 @@
             <button
               class="goal-toggle"
               type="button"
-              aria-label="Highlight Commerce goal"
+              aria-label="Highlight 11th to 12th"
               aria-pressed="false"
             >
               <span class="goal-art"
                 ><img
                   class="goal-photo"
                   src="__goal_commerce__"
-                  alt="Indian young adult Commerce student holding notebooks with a backpack"
+                  alt="Smiling junior college student with a backpack and notebooks"
                 /><span class="goal-image-tag">11TH–12TH</span></span
               >
               <span class="goal-arrow" aria-hidden="true">↗</span>
             </button>
             <div class="goal-copy">
-              <strong>11th to 12th Standard</strong
+              <small>JUNIOR COLLEGE</small><strong>11th to 12th</strong
               ><span>Focused subject learning, conceptual clarity and structured board examination preparation.</span
               ><a class="goal-link" href="#courses"
                 >Explore courses <span aria-hidden="true">↗</span></a
@@ -141,8 +162,91 @@
       </div>
       <div class="cards" id="home-courses"></div>
     </section>
+    <section class="sanskar" id="sanskar" aria-labelledby="sanskar-title">
+      <div class="wrap">
+        <div class="sanskar-intro">
+          <figure class="sanskar-figure">
+            <img
+              src="images/sanskar/sanskar-main.svg"
+              alt="Illustration of a lit diya under a marigold garland with a rangoli"
+              width="640"
+              height="600"
+              loading="lazy"
+            />
+          </figure>
+          <div>
+            <div class="eyebrow">NEW FOR CHILDREN</div>
+            <h2 id="sanskar-title">Sanskar Classes:<br /><em>values for life.</em></h2>
+            <p class="sanskar-native sanskar-native--title" lang="mr" data-i18n-skip>संस्कार वर्ग</p>
+            <p>
+              Alongside school studies, children learn good habits, respect for elders and the prayers
+              and traditions many families hold dear.
+            </p>
+            <ul class="sanskar-points">
+              <li>Good habits and discipline</li>
+              <li>Respect for parents, teachers and elders</li>
+              <li>Clear recitation, learned step by step</li>
+            </ul>
+            <a
+              class="btn gold sanskar-cta"
+              href="{{WHATSAPP}}?text=Hello%20MJ%20Classes%2C%20I%20would%20like%20to%20know%20more%20about%20Sanskar%20Classes%20for%20my%20child.%20Please%20share%20the%20age%20group%2C%20days%2C%20timings%20and%20fees."
+              target="_blank"
+              rel="noreferrer"
+              >Enquire for Sanskar Classes <span aria-hidden="true">↗</span></a
+            >
+            <small class="sanskar-fine">Ask us for the age group, days, timings and fees.</small>
+          </div>
+        </div>
+        <h3 class="sanskar-subhead">What children learn</h3>
+        <!-- Artwork: public/images/sanskar/. Replace a file there (same name) or change its src here. -->
+        <div class="sanskar-grid">
+          <article class="sanskar-card">
+            <img src="images/sanskar/prayer.svg" alt="Illustration of a girl with her hands joined in prayer" width="320" height="200" loading="lazy" />
+            <h3>Daily Prayers &amp; Gratitude</h3>
+            <span class="sanskar-native" lang="mr" data-i18n-skip>प्रार्थना</span>
+            <p>Begin and end the day calmly, with simple prayers and a habit of saying thank you.</p>
+          </article>
+          <article class="sanskar-card">
+            <img src="images/sanskar/rituals.svg" alt="Illustration of a kalash with mango leaves and a coconut" width="320" height="200" loading="lazy" />
+            <h3>Basic Hindu Rituals &amp; Etiquette</h3>
+            <span class="sanskar-native" lang="mr" data-i18n-skip>धार्मिक संस्कार व शिष्टाचार</span>
+            <p>Understand everyday puja, namaskar and festival customs, and good manners at home and outside.</p>
+          </article>
+          <article class="sanskar-card">
+            <img src="images/sanskar/shubham-karoti.svg" alt="Illustration of a glowing diya in the evening" width="320" height="200" loading="lazy" />
+            <h3>Shubham Karoti</h3>
+            <span class="sanskar-native" lang="mr" data-i18n-skip>शुभं करोति</span>
+            <p>The evening lamp prayer, recited together with its meaning.</p>
+          </article>
+          <article class="sanskar-card">
+            <img src="images/sanskar/hanuman-chalisa.svg" alt="Illustration of a golden gada" width="320" height="200" loading="lazy" />
+            <h3>Hanuman Chalisa</h3>
+            <span class="sanskar-native" lang="mr" data-i18n-skip>हनुमान चालीसा</span>
+            <p>Learn the verses little by little, with stories of courage and devotion.</p>
+          </article>
+          <article class="sanskar-card">
+            <img src="images/sanskar/ramraksha.svg" alt="Illustration of a bow and arrow above a lotus" width="320" height="200" loading="lazy" />
+            <h3>Ramraksha Stotra</h3>
+            <span class="sanskar-native" lang="mr" data-i18n-skip>रामरक्षा स्तोत्र</span>
+            <p>Practise clear Sanskrit pronunciation through this well-loved stotra.</p>
+          </article>
+          <article class="sanskar-card">
+            <img src="images/sanskar/abhang.svg" alt="Illustration of a girl singing an Abhang with small cymbals" width="320" height="200" loading="lazy" />
+            <h3>Abhang</h3>
+            <span class="sanskar-native" lang="mr" data-i18n-skip>अभंग</span>
+            <p>Sing traditional Marathi Abhangas and understand their message of devotion, kindness and humility.</p>
+          </article>
+          <article class="sanskar-card">
+            <img src="images/sanskar/manache-shlok.svg" alt="Illustration of a girl and a boy reading together" width="320" height="200" loading="lazy" />
+            <h3>Manache Shlok</h3>
+            <span class="sanskar-native" lang="mr" data-i18n-skip>मनाचे श्लोक</span>
+            <p>Learn positive thinking, self-control and good behaviour through Samarth Ramdas Swami’s verses.</p>
+          </article>
+        </div>
+      </div>
+    </section>
     <section class="band">
-      <div class="wrap split">
+      <div class="wrap split approach">
         <div>
           <div class="eyebrow">THE MJ APPROACH</div>
           <h2>Good learning starts with <em>being understood.</em></h2>
@@ -154,9 +258,21 @@
         </div>
         <div class="principles">
           <span id="principles-progress-mount" aria-hidden="true"></span>
-          <article class="learning-feature feature-personal"><b aria-hidden="true">✳</b><h3>Personal Attention</h3><p>Every student is different. We focus on individual learning needs and provide the guidance students require.</p></article>
-          <article class="learning-feature feature-concepts"><b aria-hidden="true">◎</b><h3>Concept-Based Learning</h3><p>We focus on understanding concepts rather than simply memorising answers.</p></article>
-          <article class="learning-feature feature-growth"><b aria-hidden="true">↗</b><h3>Confidence &amp; Growth</h3><p>We encourage students to ask questions, participate actively and develop confidence in their abilities.</p></article>
+          <article>
+            <b aria-hidden="true">1</b>
+            <div><h3>Personal Attention</h3><p>Every student is different. We focus on individual needs and give the guidance each one requires.</p></div>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.800"/><path d="M4.500 20c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/></svg>
+          </article>
+          <article>
+            <b aria-hidden="true">2</b>
+            <div><h3>Concept-Based Learning</h3><p>We focus on understanding concepts, not simply memorising answers.</p></div>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.500h6M10 20.500h4M8.500 14.500A6 6 0 1 1 15.500 14.500c-.6.5-.9 1.200-.9 2H9.400c0-.8-.3-1.500-.9-2Z"/></svg>
+          </article>
+          <article>
+            <b aria-hidden="true">3</b>
+            <div><h3>Confidence &amp; Growth</h3><p>Students ask questions, take part and learn to trust their own abilities.</p></div>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 10 12.500l3.500 3.500L20 8.500M15 8h5v5"/></svg>
+          </article>
         </div>
       </div>
     </section>
@@ -172,14 +288,17 @@
         </div>
         <article class="home-next-step">
           <small>PROGRAMMES INCLUDE</small>
-          <b>Classes 1–10</b>
-          <span>SSC · CBSE · Commerce</span>
-          <b>11th–12th</b>
+          <b>1st to 4th</b>
+          <span>SSC · CBSE</span>
+          <b>5th to 10th</b>
+          <span>SSC · CBSE</span>
+          <b>11th to 12th</b>
           <span>Science · Commerce</span>
           <a class="under" href="#courses">Compare courses <span aria-hidden="true">→</span></a>
         </article>
       </div>
     </section>
+    <section class="wrap section home-faq" id="faq"><div id="faq-mount" data-i18n-skip></div></section>
     <section class="wrap cta">
       <div>
         <div class="eyebrow">TAKE YOUR NEXT STEP</div>
@@ -190,12 +309,49 @@
     </section>
   </section>
   <section class="page" id="about">
-    <div class="pagehead wrap"><div class="eyebrow">ABOUT MJ CLASSES · KHARADI</div><h1>Learning with care.<br /><em>Growing with purpose.</em></h1><p>Academic guidance and cultural learning that help every student grow with knowledge, confidence and character.</p></div>
-    <section class="wrap section vision-block"><div class="eyebrow">OUR VISION</div><h2>Discover potential.<br /><em>Fulfil every dream.</em></h2><p>To become a trusted and respected centre of educational excellence that inspires every student to discover their potential, fulfil their dreams and succeed in life. We aspire to nurture a generation of knowledgeable, confident, independent and responsible individuals who combine academic excellence with strong moral values, good character and a positive outlook towards life.</p></section>
-    <section class="band mission-block"><div class="wrap split"><div><div class="eyebrow">OUR MISSION</div><h2>Education that builds <em>character.</em></h2></div><div><p>To provide quality education, personal guidance and an inspiring learning environment that encourages every student to learn, grow and achieve their best. Alongside modern education, we aim to instil discipline, respect, honesty, humility and good values through cultural learning, including Abhangas, Shlokas, prayers and Indian traditions. We are committed to developing knowledge, confidence, practical skills and strong character so that every learner is prepared to face life's challenges and build a successful and meaningful future.</p></div></div></section>
-    <section class="wrap section story-section"><div class="story-copy"><div class="eyebrow">OUR STORY</div><h2>A belief in every <em>child's potential.</em></h2><p>My journey in the field of education began with a simple yet powerful belief — every child has the potential to achieve something wonderful when given the right guidance, encouragement and opportunities.</p><p>With over 18+ years of experience in teaching, I have had the privilege of guiding students, understanding their dreams and witnessing their growth. Throughout these years, I realised that education is not just about academic achievements; it is also about building confidence, developing good character and preparing children for the journey of life.</p><p>With this belief and a deep passion for teaching, I started M J Classes, Kharadi - a place where every student is encouraged to learn, explore, grow and achieve their fullest potential.</p><p>I strongly believe that education and moral values should go hand in hand. Along with quality academic education, I wanted children to understand and appreciate our rich Indian culture and traditions. This is why our Sanskar Classes form an important part of our journey, introducing students to the beautiful teachings of Abhangas, Shlokas, prayers and moral values.</p><p>Through M J Classes, my dream is to create an environment where children grow not only in knowledge but also in confidence, kindness, discipline and good character.</p><p>For me, every student's progress is a source of happiness, and every young mind we guide is an opportunity to shape a brighter tomorrow.</p><div class="experience-badge">18+ <span>Years of Teaching Experience</span></div><p class="founder-signature">With love, dedication and a vision for every learner,<br /><strong>Dr. Madhavi Jadhav</strong><br />Founder – M J Classes, Kharadi</p></div></section>
+    <div class="pagehead wrap">
+      <div class="eyebrow">ABOUT MJ CLASSES · KHARADI</div>
+      <h1>Learning with care.<br /><em>Growing with purpose.</em></h1>
+      <p>Academic guidance and cultural learning that help every student grow with knowledge, confidence and character.</p>
+    </div>
+    <div class="wrap about-cards">
+      <article>
+        <div class="eyebrow">OUR VISION</div>
+        <h2>Discover potential. <em>Fulfil every dream.</em></h2>
+        <p>To be a trusted centre of learning where every student discovers their potential and grows into a knowledgeable, confident and responsible person.</p>
+      </article>
+      <article>
+        <div class="eyebrow">OUR MISSION</div>
+        <h2>Education that builds <em>character.</em></h2>
+        <ul class="about-points">
+          <li>Quality education with personal guidance</li>
+          <li>An inspiring place to learn, ask and grow</li>
+          <li>Discipline, respect, honesty and humility</li>
+          <li>Abhangas, Shlokas, prayers and Indian traditions</li>
+        </ul>
+      </article>
+    </div>
+    <section class="wrap about-story">
+      <aside class="about-founder">
+        <img src="assets/dr-madhavi-jadhav.jpeg" alt="Portrait of Dr. Madhavi Jadhav" width="1103" height="1426" loading="lazy" />
+        <strong>Dr. Madhavi Jadhav</strong>
+        <span>Founder – M J Classes, Kharadi</span>
+        <p><b>18+</b> <span>Years of Teaching Experience</span></p>
+      </aside>
+      <div>
+        <div class="eyebrow">OUR STORY</div>
+        <h2>A belief in every <em>child’s potential.</em></h2>
+        <blockquote>Every child has the potential to achieve something wonderful when given the right guidance, encouragement and opportunities.</blockquote>
+        <ol class="about-steps">
+          <li><h3>What teaching taught me</h3><p>Education is not just about academic achievements. It is also about building confidence, good character and readiness for life.</p></li>
+          <li><h3>Why I started M J Classes</h3><p>I wanted a place where every student is encouraged to learn, explore, grow and achieve their fullest potential.</p></li>
+          <li><h3>Why values matter here</h3><p>Education and moral values should go hand in hand. That is why Sanskar Classes are an important part of our journey.</p></li>
+        </ol>
+        <a class="under" href="#sanskar">Explore Sanskar Classes →</a>
+      </div>
+    </section>
   </section>
-  <section class="page" id="sanskar"><div class="pagehead wrap"><div class="eyebrow">CULTURE · CHARACTER · VALUES</div><h1>Sanskar Classes<br /><em>Values for life.</em></h1><p>Traditional teachings shared with care to help children grow in kindness, humility and self-discipline.</p></div><div class="wrap sanskar-grid"><article><span class="sanskar-mark">अभंग</span><div class="eyebrow">DEVOTION & KINDNESS</div><h2>Abhang (अभंग)</h2><p>Introduce students to traditional Marathi Abhangas and their teachings, helping them understand devotion, kindness, humility and Indian cultural values.</p></article><article><span class="sanskar-mark">मनाचे श्लोक</span><div class="eyebrow">POSITIVE THINKING & SELF-CONTROL</div><h2>Manache Shlok (मनाचे श्लोक)</h2><p>Teach students the importance of positive thinking, discipline, self-control, good behaviour and moral values through Samarth Ramdas Swami's Manache Shlok.</p></article></div></section>  <section class="page" id="courses">
+  <section class="page" id="courses">
     <div class="pagehead wrap">
       <div class="eyebrow">ACADEMIC PROGRAMMES</div>
       <h1>Find your next<br /><em>learning step.</em></h1>
@@ -209,6 +365,7 @@
         <button class="selected" data-filter="all" aria-pressed="true">All</button
         ><button data-filter="Science" aria-pressed="false">Science</button
         ><button data-filter="Commerce" aria-pressed="false">Commerce</button
+        ><button data-filter="Sanskar" aria-pressed="false">Sanskar</button
         ><button data-filter="Entrance" aria-pressed="false">Entrance</button
         ><button data-filter="Professional" aria-pressed="false">Professional</button>
       </div>
@@ -228,7 +385,9 @@
       <h1>Guidance shaped<br /><em>by experience.</em></h1>
       <p>Dedicated teaching and personal guidance for every learner.</p>
     </div>
-    <div class="wrap faculty-grid" id="faculty-list"><article class="faculty-card"><img class="faculty-portrait faculty-image" src="/assets/dr-madhavi-jadhav.jpeg" alt="Portrait of Dr. Madhavi Jadhav" loading="lazy" /><div class="faculty-copy"><div class="eyebrow">FOUNDER · M J CLASSES, KHARADI</div><h2>Dr. Madhavi Jadhav</h2><p class="faculty-experience">18+ Years of Teaching Experience</p><p>With a deep passion for teaching, Dr. Madhavi Jadhav guides students with personal attention and a belief in each learner's potential.</p></div></article></div>
+    <!-- PHOTO SLOT: to use a new photo of Dr. Jadhav, replace public/assets/dr-madhavi-jadhav.jpeg
+         (portrait, about 1100 x 1400 px, same file name). The About page uses the same file. -->
+    <div class="wrap faculty-grid" id="faculty-list"><article class="faculty-card"><img class="faculty-portrait faculty-image" src="assets/dr-madhavi-jadhav.jpeg" alt="Portrait of Dr. Madhavi Jadhav" loading="lazy" /><div class="faculty-copy"><div class="eyebrow">FOUNDER · M J CLASSES, KHARADI</div><h2>Dr. Madhavi Jadhav</h2><p class="faculty-experience">18+ Years of Teaching Experience</p><p>With a deep passion for teaching, Dr. Madhavi Jadhav guides students with personal attention and a belief in each learner's potential.</p></div></article></div>
   </section>
   <section class="page" id="results">
     <div class="pagehead wrap">
@@ -291,27 +450,25 @@
         <article>
           <small>01 · CALL</small>
           <h3>Speak with us</h3>
-          <a href="tel:+917559444923">+91 7559444923 ↗</a>
+          <a href="{{TEL}}">{{PHONE}} ↗</a>
         </article>
         <article>
           <small>02 · VISIT</small>
           <h3>Find us in Kharadi</h3>
-          <p>
-            Shop No. 19, Gera World of Joy Rd, Kharadi, Pune, Maharashtra – 412207.
-          </p>
+          <p>{{ADDRESS}}</p>
           <a
             target="_blank"
             rel="noreferrer"
-            href="https://maps.app.goo.gl/zUra8xJKFNMLhSep9"
+            href="{{MAPS}}"
             >Open Google Maps ↗</a
           >
         </article>
         <article>
           <small>03 · HOURS</small>
           <h3>Class timings</h3>
-          <p>Monday to Friday<br />3:00 PM–6:30 PM</p>
+          <p>{{DAYS}}<br />{{HOURS}}</p>
         </article>
-        <a class="whatsapp" href="https://wa.me/917559444923" target="_blank" rel="noreferrer"
+        <a class="whatsapp" href="{{WHATSAPP}}" target="_blank" rel="noreferrer"
           ><small>CHAT ON WHATSAPP</small><b>Ask us a question ↗</b></a
         >
       </div>
@@ -320,14 +477,14 @@
           title="Map to MJ Classes in Kharadi"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
-          src="https://maps.google.com/maps?q=Shop%20No.%2019%2C%20Gera%20World%20of%20Joy%20Rd%2C%20Kharadi%2C%20Pune%2C%20Maharashtra%20412207&output=embed"
+          src="{{MAP_EMBED}}"
         ></iframe>
         <div class="pin">✦</div>
         <b>MJ CLASSES</b><small>Kharadi, Maharashtra</small
         ><a
           target="_blank"
           rel="noreferrer"
-          href="https://maps.app.goo.gl/zUra8xJKFNMLhSep9"
+          href="{{MAPS}}"
           >Open in Google Maps ↗</a
         >
       </div>
@@ -347,8 +504,8 @@
         <span>✳</span>
         <h2>Start a conversation.</h2>
         <p>Choose the course you’re interested in and leave a message if you have a question.</p>
-        <a href="tel:+917559444923">+91 7559444923 ↗</a>
-        <a class="aside-whatsapp" href="https://wa.me/917559444923" target="_blank" rel="noreferrer"
+        <a href="{{TEL}}">{{PHONE}} ↗</a>
+        <a class="aside-whatsapp" href="{{WHATSAPP}}" target="_blank" rel="noreferrer"
           >Message us on WhatsApp</a
         >
         <div class="notice">
@@ -447,37 +604,7 @@
           <p>Arrange a conversation or visit the Kharadi centre before deciding.</p>
         </article>
       </div>
-      <div class="faq">
-        <h2>Questions parents ask</h2>
-        <details>
-          <summary>Which classes and courses are available?</summary>
-          <p>
-            MJ Classes lists school SSC and CBSE support, and 11th and 12th Science and Commerce.
-            Contact the institute to confirm current batches.
-          </p>
-        </details>
-        <details>
-          <summary>What are the fees and batch timings?</summary>
-          <p>
-            They can vary by course and current batch. WhatsApp or call MJ Classes for the latest
-            details before applying.
-          </p>
-        </details>
-        <details>
-          <summary>Can my child attend a demo class?</summary>
-          <p>
-            Use the enquiry form to request a free demo. The institute can confirm a suitable time
-            and availability.
-          </p>
-        </details>
-        <details>
-          <summary>Where is MJ Classes?</summary>
-          <p>
-            Shop No. 19, Gera World of Joy Rd, Kharadi, Pune, Maharashtra – 412207.
-            Open the map on the Contact page for directions.
-          </p>
-        </details>
-      </div>
+      <div id="faq-admission-mount" data-i18n-skip></div>
     </section>
   </section>
 </main>
@@ -485,15 +612,25 @@
   <div class="wrap foot">
     <div class="footer-brand"><a class="brand" href="#home"><img class="brand-logo" src="__mj_classes_logo__" alt="MJ Classes seal logo" /><span><b>M J CLASSES</b><small>Kharadi</small></span></a><p>A place where education, confidence and values come together to help every student achieve their potential.</p></div>
     <div><b>QUICK LINKS</b><a href="#home">Home</a><a href="#about">About Us</a><a href="#courses">Our Courses</a><a href="#sanskar">Sanskar Classes</a><a href="#faculty">Faculty</a><a href="#contact">Contact</a></div>
-    <div><b>CONTACT</b><a href="tel:+917559444923">+91 7559444923</a><span>Monday to Friday<br />3:00 PM–6:30 PM</span><span>Shop No. 19, Gera World of Joy Rd, Kharadi, Pune, Maharashtra – 412207.</span><a href="tel:+917559444923">Call Now ↗</a><a href="https://wa.me/917559444923" target="_blank" rel="noreferrer">WhatsApp ↗</a><a href="https://maps.app.goo.gl/zUra8xJKFNMLhSep9" target="_blank" rel="noreferrer">Get Directions ↗</a></div>
-    <div><b>FOLLOW US</b><a href="https://www.instagram.com/mjclasseskharadi?dmpr=MXhmdW92dTUxd20zYw==" target="_blank" rel="noreferrer">Instagram ↗</a><a href="https://wa.me/917559444923" target="_blank" rel="noreferrer">WhatsApp ↗</a></div>
+    <div>
+      <b>CONTACT</b>
+      <a href="{{TEL}}">{{PHONE}}</a>
+      <span><span>{{DAYS}}</span><br /><span>{{HOURS}}</span></span>
+      <span>{{ADDRESS}}</span>
+      <a href="{{MAPS}}" target="_blank" rel="noreferrer">Get Directions ↗</a>
+    </div>
+    <div>
+      <b>FOLLOW US</b>
+      <a class="foot-social" href="{{INSTAGRAM}}" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg><span>Instagram</span></a>
+      <a class="foot-social foot-social--whatsapp" href="{{WHATSAPP}}" target="_blank" rel="noreferrer"><span>WhatsApp</span></a>
+    </div>
   </div>
   <div class="wrap foot-bottom"><span>© <span id="year">2027</span> M J Classes Kharadi. All Rights Reserved.</span></div>
   <div class="footer-credit">Made with <span aria-label="love">❤️</span> by <a href="https://www.shivaurainfotech.com/" target="_blank" rel="noreferrer">ShivAura Infotech, Pune</a></div>
 </footer>
 <a
   class="whatsapp-float"
-  href="https://wa.me/917559444923?text=Hello%20MJ%20Classes%2C%0AI%20would%20like%20to%20know%20more%20about%20your%20courses%20and%20admission%20process."
+  href="{{WHATSAPP}}?text=Hello%20MJ%20Classes%2C%0AI%20would%20like%20to%20know%20more%20about%20your%20courses%20and%20admission%20process."
   target="_blank"
   rel="noreferrer"
   aria-label="Chat with MJ Classes on WhatsApp"
@@ -502,7 +639,7 @@
 >
 <div class="backdrop" id="backdrop" hidden>
   <div class="modal" role="dialog" aria-modal="true">
-    <button id="close-modal" class="close">×</button>
+    <button id="close-modal" class="close" aria-label="Close">×</button>
     <div id="modal-body"></div>
   </div>
 </div>

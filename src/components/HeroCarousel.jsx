@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { t, useLang } from '../i18n/index.js';
+import { business } from '../config/site.js';
 import { SANSKAR_MESSAGE, whatsappLink } from '../whatsapp.js';
 import heroStudent from '../../assets/mj-hero-student.webp';
 import classroom from '../../assets/student-hub-classroom.webp';
 import youngStudent from '../../assets/goal-classes-1-4.webp';
+import seal from '../../assets/mj-classes-seal-small.webp';
 
 const AUTOPLAY_MS = 6500;
 const SWIPE_DISTANCE = 60;
@@ -22,7 +24,7 @@ const slides = [
     facts: [
       ['Classes 1–10', 'SSC and CBSE'],
       ['11th–12th', 'Science and Commerce'],
-      ['Mon–Sat', '8:30 AM–8:00 PM'],
+      [business.days, business.hours],
     ],
     image: heroStudent,
     imageClass: 'hero-student-visual',
@@ -63,7 +65,7 @@ const slides = [
     name: 'Sanskar Classes',
     eyebrow: 'NEW · SANSKAR CLASSES',
     title: ['Good habits.', 'Strong values.'],
-    subtitle: 'Prayers, stotras and everyday manners for children.',
+    subtitle: 'Prayers, Abhang, shlokas and everyday manners for children.',
     lead: 'A gentle introduction to Indian culture and tradition, taught with care.',
     primary: { label: 'Explore Sanskar Classes', href: '#sanskar' },
     secondary: { label: 'Ask on WhatsApp', message: SANSKAR_MESSAGE },
@@ -86,7 +88,7 @@ function Slide({ slide, index, active }) {
     >
       <div className="hero wrap">
         <div>
-          <div className="eyebrow">{t(slide.eyebrow)}</div>
+          <div className="eyebrow"><img src={seal} alt="" />{t(slide.eyebrow)}</div>
           <Title className="hero-title">
             {t(slide.title[0])}
             <br />
@@ -129,7 +131,10 @@ function Slide({ slide, index, active }) {
               fetchPriority={index === 0 ? 'high' : 'low'}
             />
           </div>
-          <p className="hero-note"><b>{t(slide.note)}</b><small>{t('LEARN · THINK · PROGRESS')}</small></p>
+          <div className="hero-note">
+            <img src={seal} alt="" />
+            <p><b>{t(slide.note)}</b><small>{t('LEARN · THINK · PROGRESS')}</small></p>
+          </div>
         </div>
       </div>
     </div>

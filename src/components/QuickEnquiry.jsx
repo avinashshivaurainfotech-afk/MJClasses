@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { t, useLang } from '../i18n/index.js';
+import { business } from '../config/site.js';
 import { openWhatsApp, whatsappLink } from '../whatsapp.js';
 
 const DISMISSED_KEY = 'mjclasses-quick-enquiry-closed';
@@ -118,7 +119,7 @@ export default function QuickEnquiry() {
     <>
       <CallbackStrip />
       <nav className="action-bar" aria-label={t('Quick contact')}>
-        <a href="tel:+917387859144">{t('Call')}</a>
+        <a href={`tel:${business.tel}`}>{t('Call')}</a>
         <a
           className="action-bar-whatsapp"
           href={whatsappLink(t('Hello MJ Classes, I would like to know more about your courses and admission process.'))}

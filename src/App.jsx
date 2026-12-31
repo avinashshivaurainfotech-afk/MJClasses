@@ -8,11 +8,11 @@ import {
   useTransform,
 } from 'framer-motion';
 import legacyScript from '../script.js?raw';
-import heroStudentVisual from '../assets/mj-hero-student.webp';
 import goalCommerceImage from '../assets/goal-commerce-young-adult.webp';
 import mjClassesSealSmall from '../assets/mj-classes-seal-small.webp';
 import goalClassesOneToFourImage from '../assets/goal-classes-1-4.webp';
 import goalClassesFiveToTenImage from '../assets/goal-classes-5-10.webp';
+import { markupTokens } from './config/site.js';
 import siteMarkup from './content/site.html?raw';
 import Faq from './components/Faq.jsx';
 import HeroCarousel from './components/HeroCarousel.jsx';
@@ -80,8 +80,8 @@ function LegacyInteractions() {
 // so it belongs on this earlier sibling and not on their shared parent.
 function SiteMarkup({ ref }) {
   const markup = siteMarkup
+    .replace(/\{\{(\w+)\}\}/g, (_, token) => markupTokens[token].replaceAll('&', '&amp;'))
     .replaceAll('__mj_classes_logo__', mjClassesSealSmall)
-    .replace('__hero_student_asset__', heroStudentVisual)
     .replace('__goal_commerce__', goalCommerceImage)
     .replace('__goal_classes_1_4__', goalClassesOneToFourImage)
     .replace('__goal_classes_5_10__', goalClassesFiveToTenImage);

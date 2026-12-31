@@ -9,9 +9,11 @@ index.html              Vite HTML entry point
 src/
   App.jsx               React app and legacy interaction mount
   main.jsx              React entry point and stylesheet import
-  student-hub.css       Student Hub layout, cards and responsive styling
+  config/site.js        Contact details and site address (single source)
+  components/           Banner, counters, FAQ and quick enquiry
+  i18n/                 English / Marathi switch and Marathi text
   content/site.html     Website page markup
-script.js               Website and demo admin interactions
+script.js               Page switching, theme, course cards and enquiry form
 styles.css              Site styling and responsive layout
 assets/                 Static images and other assets
 public/materials/       Sample revision PDFs available for download
@@ -34,15 +36,24 @@ scripts/                Script for regenerating the sample PDFs
 For a production build, run `npm run build`, then preview it with `npm run preview`.
 Run `npm run format` to format the project files with Prettier.
 
-## Demo admin
+## Contact details and domain
 
-- Email: `demo@mjclasses.in`
-- Password: `MJClasses123`
+Phone, WhatsApp, address, days, hours, map and Instagram live in `src/config/site.js`. Change them
+there and every page, WhatsApp link and Marathi translation follows.
 
-The admin interface is a browser-only demonstration. Content is stored in this browser's local storage; it is not sent to MJ Classes and is not secure storage for sensitive student information. Initial student rows are fictional examples.
+To move to the owner's domain, change `SITE_URL` in the same file and rebuild. The canonical link,
+sharing tags, structured data, `robots.txt` and `sitemap.xml` are generated from it.
 
-The Student Hub is also a front-end preview. Attendance, personal progress, schedules and notices are not connected to a student account or institute backend. Practice test scores are calculated in the browser and are not saved. Downloadable study sheets are independent sample materials, not official MJ Classes handouts; run `python scripts/generate_study_materials.py` to regenerate them.
+## Marathi
 
-## Logo
+English text is the lookup key. After changing any English wording, update the matching entry in
+`src/i18n/mr.js`, or that text will appear in English when मराठी is selected.
 
-Place the original logo image at `assets/mj-classes-logo.png`.
+## Images to replace
+
+| File | Used for |
+| --- | --- |
+| `public/assets/dr-madhavi-jadhav.jpeg` | Dr. Madhavi Jadhav on the Faculty and About pages (portrait, about 1100 x 1400 px) |
+| `public/images/sanskar/*.svg` | Sanskar Classes artwork. For a real photo, add the file here and change its `src` in `src/content/site.html` (hero slide: `src/components/HeroCarousel.jsx`) |
+| `assets/goal-classes-1-4.webp`, `goal-classes-5-10.webp`, `goal-commerce-young-adult.webp` | Class cards on the home page |
+| `assets/student-hub-classroom.webp`, `mj-hero-student.webp` | Home page banners |

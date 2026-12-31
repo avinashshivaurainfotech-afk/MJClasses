@@ -9,9 +9,8 @@ const stats = [
   { value: 12, label: 'Class levels', detail: 'Class 1 to 12th', confirmed: true },
   { value: 2, label: 'School boards', detail: 'SSC and CBSE', confirmed: true },
   { value: 2, label: 'Junior college streams', detail: 'Science and Commerce', confirmed: true },
-  { value: 6, label: 'Days open a week', detail: 'Monday to Saturday', confirmed: true },
+  { value: 18, suffix: '+', label: 'Years of teaching', detail: 'Led by Dr. Madhavi Jadhav', confirmed: true },
   { value: 100, suffix: '+', label: 'Students taught', detail: 'PLACEHOLDER', confirmed: false },
-  { value: 5, suffix: '+', label: 'Years of teaching', detail: 'PLACEHOLDER', confirmed: false },
 ];
 const visibleStats = stats.filter((stat) => stat.confirmed || import.meta.env.DEV);
 

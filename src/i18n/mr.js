@@ -1,10 +1,12 @@
 // Marathi text, keyed by the exact English source. Edit the right-hand side to reword.
 // Keys may be fragments where a heading is split across lines in site.html.
+// The address, days and hours come from ../config/site.js.
+import { business } from '../config/site.js';
+
 export default {
   'MJ Classes | Learn Today, Lead Tomorrow': 'MJ Classes | आज शिका, उद्या नेतृत्व करा',
 
   // Top bar, navigation
-  'Call +91 73878 59144': 'कॉल करा +91 73878 59144',
   LEARN: 'शिका', THINK: 'विचार करा', PROGRESS: 'प्रगती करा',
   'Admissions enquiry': 'प्रवेश चौकशी',
   'Kharadi, Maharashtra': 'खराडी, महाराष्ट्र',
@@ -14,7 +16,7 @@ export default {
   'Toggle color theme': 'रंगसंगती बदला',
   'Open navigation': 'मेनू उघडा', 'Close navigation': 'मेनू बंद करा',
   'Main navigation': 'मुख्य मेनू', Language: 'भाषा',
-  Home: 'मुख्यपृष्ठ', 'About us': 'आमच्याविषयी', Courses: 'अभ्यासक्रम',
+  Home: 'मुख्यपृष्ठ', 'About us': 'आमच्याविषयी', 'About Us': 'आमच्याविषयी', Courses: 'अभ्यासक्रम',
   'Sanskar Classes': 'संस्कार वर्ग', 'Student Hub': 'विद्यार्थी विभाग', Contact: 'संपर्क',
   'Enroll now': 'प्रवेश घ्या',
 
@@ -32,7 +34,7 @@ export default {
   'At a glance': 'थोडक्यात माहिती',
   'Classes 1–10': 'इयत्ता १ ली ते १० वी', 'SSC and CBSE': 'SSC व CBSE',
   '11th–12th': '११ वी–१२ वी', 'Science and Commerce': 'विज्ञान व वाणिज्य',
-  'Mon–Sat': 'सोम–शनि', '8:30 AM–8:00 PM': 'सकाळी ८:३० ते रात्री ८:००',
+  [business.days]: business.daysMr, [business.hours]: business.hoursMr,
   'Learning that grows with you': 'तुमच्यासोबत वाढणारे शिक्षण',
   'LEARN · THINK · PROGRESS': 'शिका · विचार करा · प्रगती करा',
   'A cheerful student celebrating an achievement, surrounded by science and learning graphics.':
@@ -57,7 +59,7 @@ export default {
   'Smiling young school student holding notebooks': 'वह्या हातात घेतलेला हसरा शालेय विद्यार्थी',
   'NEW · SANSKAR CLASSES': 'नवीन · संस्कार वर्ग',
   'Good habits.': 'चांगल्या सवयी.', 'Strong values.': 'उत्तम संस्कार.',
-  'Prayers, stotras and everyday manners for children.': 'मुलांसाठी प्रार्थना, स्तोत्रे आणि रोजचे शिष्टाचार.',
+  'Prayers, Abhang, shlokas and everyday manners for children.': 'मुलांसाठी प्रार्थना, अभंग, श्लोक आणि रोजचे शिष्टाचार.',
   'A gentle introduction to Indian culture and tradition, taught with care.':
     'भारतीय संस्कृती आणि परंपरेची प्रेमाने करून दिलेली ओळख.',
   'Explore Sanskar Classes': 'संस्कार वर्ग पाहा',
@@ -70,7 +72,6 @@ export default {
   'Class levels': 'इयत्ता', 'Class 1 to 12th': '१ ली ते १२ वी',
   'School boards': 'शालेय मंडळे',
   'Junior college streams': 'कनिष्ठ महाविद्यालयीन शाखा',
-  'Days open a week': 'आठवड्यातील कामाचे दिवस', 'Monday to Saturday': 'सोमवार ते शनिवार',
 
   // Goals
   'FIND YOUR NEXT STEP': 'पुढचे पाऊल निवडा', 'Choose your': 'तुमचे ध्येय', 'goal.': 'निवडा.',
@@ -94,7 +95,7 @@ export default {
 
   // Benefits
   'Learning at MJ Classes': 'MJ Classes मधील शिक्षण',
-  'Personal attention': 'वैयक्तिक लक्ष', 'Support for each learner': 'प्रत्येक विद्यार्थ्याला मदत',
+  'Personal attention': 'वैयक्तिक लक्ष', 'Personal Attention': 'वैयक्तिक लक्ष', 'Support for each learner': 'प्रत्येक विद्यार्थ्याला मदत',
   'School to junior college': 'शाळा ते कनिष्ठ महाविद्यालय', 'Learning support across stages': 'प्रत्येक टप्प्यावर मार्गदर्शन',
   'Clear explanations': 'स्पष्ट मांडणी', 'Build understanding with care': 'समजून घेत शिकणे',
   'Based in Kharadi': 'खराडीमध्ये', 'Visit or get in touch': 'भेट द्या किंवा संपर्क साधा',
@@ -108,7 +109,7 @@ export default {
   'School subject support for CBSE learners in Classes 1-10.': 'इयत्ता १ ली ते १० वीच्या CBSE विद्यार्थ्यांसाठी शालेय विषयांचे मार्गदर्शन.',
   'Science learning support for 11th and 12th.': '११ वी व १२ वी विज्ञान शाखेसाठी मार्गदर्शन.',
   'Values and Culture': 'संस्कार व संस्कृती',
-  'Prayers, stotras, good habits and etiquette for children.': 'मुलांसाठी प्रार्थना, स्तोत्रे, चांगल्या सवयी आणि शिष्टाचार.',
+  'Prayers, Abhang, shlokas, good habits and etiquette for children.': 'मुलांसाठी प्रार्थना, अभंग, श्लोक, चांगल्या सवयी आणि शिष्टाचार.',
   'Explore course': 'अभ्यासक्रम पाहा', 'Explore course: {name}': 'अभ्यासक्रम पाहा: {name}',
   'Course details are available from MJ Classes.': 'अभ्यासक्रमाची माहिती MJ Classes कडे उपलब्ध आहे.',
   'ACADEMIC PROGRAMMES': 'शैक्षणिक अभ्यासक्रम', 'Find your next': 'तुमचे पुढचे', 'learning step.': 'शैक्षणिक पाऊल.',
@@ -144,7 +145,7 @@ export default {
   'Learn the verses little by little, with stories of courage and devotion.': 'शौर्य आणि भक्तीच्या गोष्टींसह थोडे-थोडे करून पठण शिकणे.',
   'Ramraksha Stotra': 'रामरक्षा स्तोत्र',
   'Practise clear Sanskrit pronunciation through this well-loved stotra.': 'या लाडक्या स्तोत्रातून संस्कृतच्या स्पष्ट उच्चारांचा सराव.',
-  'Illustration of hands joined in prayer': 'प्रार्थनेसाठी जोडलेल्या हातांचे चित्र',
+  'Illustration of a girl with her hands joined in prayer': 'हात जोडून प्रार्थना करणाऱ्या मुलीचे चित्र',
   'Illustration of a kalash with mango leaves and a coconut': 'आंब्याची पाने व नारळ ठेवलेल्या कलशाचे चित्र',
   'Illustration of a glowing diya in the evening': 'सायंकाळी तेवणाऱ्या दिव्याचे चित्र',
   'Illustration of a golden gada': 'सोनेरी गदेचे चित्र',
@@ -170,13 +171,13 @@ export default {
 
   // FAQ
   'FOR PARENTS': 'पालकांसाठी', 'Questions parents ask': 'पालकांचे नेहमीचे प्रश्न',
-  'Still have a question?': 'आणखी काही प्रश्न आहे?', 'Call or message us, Monday to Saturday, 8:30 AM–8:00 PM.': 'सोमवार ते शनिवार, सकाळी ८:३० ते रात्री ८:०० या वेळेत कॉल किंवा मेसेज करा.',
+  'Still have a question?': 'आणखी काही प्रश्न आहे?', [`Call or message us, ${business.days}, ${business.hours}.`]: `${business.daysMr}, ${business.hoursMr} या वेळेत कॉल किंवा मेसेज करा.`,
   'Which classes and courses are available?': 'कोणत्या इयत्ता आणि अभ्यासक्रम उपलब्ध आहेत?',
   'MJ Classes lists school SSC and CBSE support, and 11th and 12th Science and Commerce. Contact the institute to confirm current batches.':
     'MJ Classes मध्ये SSC व CBSE शालेय मार्गदर्शन, तसेच ११ वी व १२ वी विज्ञान आणि वाणिज्य उपलब्ध आहे. सध्याच्या बॅचची खात्री करण्यासाठी संस्थेशी संपर्क साधा.',
   'What are the timings?': 'वेळा काय आहेत?',
-  'The institute is open Monday to Saturday, 8:30 AM–8:00 PM. Your child’s own batch time depends on the class and course, so please confirm it with us.':
-    'संस्था सोमवार ते शनिवार, सकाळी ८:३० ते रात्री ८:०० या वेळेत सुरू असते. तुमच्या पाल्याच्या बॅचची वेळ इयत्ता आणि अभ्यासक्रमानुसार ठरते; कृपया ती आमच्याकडून निश्चित करून घ्या.',
+  [`Classes run ${business.days}, ${business.hours}. Your child’s own batch time depends on the class and course, so please confirm it with us.`]:
+    `वर्ग ${business.daysMr}, ${business.hoursMr} या वेळेत असतात. तुमच्या पाल्याच्या बॅचची वेळ इयत्ता आणि अभ्यासक्रमानुसार ठरते; कृपया ती आमच्याकडून निश्चित करून घ्या.`,
   'What are the fees and batch timings?': 'शुल्क आणि बॅचच्या वेळा काय आहेत?',
   'They can vary by course and current batch. WhatsApp or call MJ Classes for the latest details before applying.':
     'अभ्यासक्रम आणि सध्याच्या बॅचनुसार त्या बदलू शकतात. अर्ज करण्यापूर्वी ताज्या माहितीसाठी MJ Classes ला WhatsApp किंवा कॉल करा.',
@@ -187,11 +188,11 @@ export default {
   'Use the enquiry form to request a free demo. The institute can confirm a suitable time and availability.':
     'मोफत डेमोसाठी चौकशी अर्ज भरा. सोयीची वेळ आणि उपलब्धता संस्था निश्चित करेल.',
   'What are Sanskar Classes?': 'संस्कार वर्ग म्हणजे काय?',
-  'They introduce children to good habits, values and tradition through daily prayers, basic rituals and etiquette, Shubham Karoti, Hanuman Chalisa and Ramraksha Stotra. Ask us for the age group, days and fees.':
-    'रोजची प्रार्थना, धार्मिक संस्कार व शिष्टाचार, शुभं करोति, हनुमान चालीसा आणि रामरक्षा स्तोत्र यांतून मुलांना चांगल्या सवयी, मूल्ये आणि परंपरांची ओळख करून दिली जाते. वयोगट, दिवस आणि शुल्काची माहिती आमच्याकडून घ्या.',
+  'They introduce children to good habits, values and tradition through daily prayers, basic rituals and etiquette, Shubham Karoti, Hanuman Chalisa, Ramraksha Stotra, Abhang and Manache Shlok. Ask us for the age group, days and fees.':
+    'रोजची प्रार्थना, धार्मिक संस्कार व शिष्टाचार, शुभं करोति, हनुमान चालीसा, रामरक्षा स्तोत्र, अभंग आणि मनाचे श्लोक यांतून मुलांना चांगल्या सवयी, मूल्ये आणि परंपरांची ओळख करून दिली जाते. वयोगट, दिवस आणि शुल्काची माहिती आमच्याकडून घ्या.',
   'Where is MJ Classes?': 'MJ Classes कोठे आहे?',
-  'Office No. 11, Siddeshwari Corner, Diva Antilia, Wing-B, Kharadi, Maharashtra 410220. Open the map on the Contact page for directions.':
-    'ऑफिस नं. ११, सिद्धेश्वरी कॉर्नर, दिवा अँटिलिया, विंग-बी, खराडी, महाराष्ट्र ४१०२२०. मार्गासाठी संपर्क पानावरील नकाशा उघडा.',
+  [`${business.address} Open the map on the Contact page for directions.`]:
+    `${business.addressMr} मार्गासाठी संपर्क पानावरील नकाशा उघडा.`,
 
   // Quick enquiry
   'Quick enquiry': 'त्वरित चौकशी', 'Request a callback': 'कॉलबॅकची विनंती करा', 'We’ll call you back': 'आम्ही तुम्हाला कॉल करू',
@@ -202,7 +203,7 @@ export default {
   Call: 'कॉल करा', Enquire: 'चौकशी करा', 'Quick contact': 'त्वरित संपर्क',
 
   // About
-  'ABOUT MJ CLASSES · Kharadi': 'MJ CLASSES विषयी · खराडी', 'Learning with care.': 'आपुलकीने शिक्षण.', 'Growing with purpose.': 'ध्येयाने प्रगती.',
+  'ABOUT MJ CLASSES · KHARADI': 'MJ CLASSES विषयी · खराडी', 'Learning with care.': 'आपुलकीने शिक्षण.', 'Growing with purpose.': 'ध्येयाने प्रगती.',
   'MJ Classes supports learners across school and junior college with a focus on strong foundations, clear teaching and steady academic guidance.':
     'पक्का पाया, स्पष्ट शिकवण आणि सातत्यपूर्ण मार्गदर्शन यांवर भर देत MJ Classes शालेय व कनिष्ठ महाविद्यालयीन विद्यार्थ्यांना साथ देते.',
   with: 'जिज्ञासेने', curiosity: 'शिका', 'THINK · PROGRESS': 'विचार करा · प्रगती करा',
@@ -287,9 +288,8 @@ export default {
   'WE’RE HERE TO HELP': 'आम्ही मदतीसाठी आहोत', 'Let’s talk about': 'चला बोलूया', 'your next step.': 'तुमच्या पुढच्या पावलाविषयी.',
   'Get in touch with MJ Classes in Kharadi for course details and admission enquiries.': 'अभ्यासक्रमाची माहिती आणि प्रवेशाच्या चौकशीसाठी खराडीतील MJ Classes शी संपर्क साधा.',
   '01 · CALL': '०१ · कॉल', 'Speak with us': 'आमच्याशी बोला', '02 · VISIT': '०२ · भेट', 'Find us in Kharadi': 'खराडीतील आमचा पत्ता',
-  'Office No. 11, Siddeshwari Corner, Diva Antilia, Wing-B, Kharadi, Maharashtra 410220, India.': 'ऑफिस नं. ११, सिद्धेश्वरी कॉर्नर, दिवा अँटिलिया, विंग-बी, खराडी, महाराष्ट्र ४१०२२०, भारत.',
-  'Open Google Maps': 'Google Maps उघडा', 'Open in Google Maps': 'Google Maps मध्ये उघडा', '03 · HOURS': '०३ · वेळ', 'Listed opening hours': 'कामकाजाची वेळ',
-  'Monday–Saturday': 'सोमवार–शनिवार', 'Sunday hours are not listed.': 'रविवारची वेळ दिलेली नाही.', 'CHAT ON WHATSAPP': 'WHATSAPP वर बोला', 'Ask us a question': 'आम्हाला प्रश्न विचारा', 'Map to MJ Classes in Kharadi': 'खराडीतील MJ Classes चा नकाशा',
+  'Open Google Maps': 'Google Maps उघडा', 'Open in Google Maps': 'Google Maps मध्ये उघडा', '03 · HOURS': '०३ · वेळ',
+ 'CHAT ON WHATSAPP': 'WHATSAPP वर बोला', 'Ask us a question': 'आम्हाला प्रश्न विचारा', 'Map to MJ Classes in Kharadi': 'खराडीतील MJ Classes चा नकाशा',
 
   // Admission form
   'ADMISSION ENQUIRY': 'प्रवेश चौकशी', 'Tell us what you’re': 'तुम्हाला काय हवे आहे', 'looking for.': 'ते सांगा.',
@@ -311,7 +311,7 @@ export default {
 
   // Footer
   'Build a Strong Foundation': 'भक्कम पाया घडवा', 'for a Brighter Future': 'उज्ज्वल भविष्यासाठी',
-  EXPLORE: 'पाहा', CONNECT: 'संपर्क', 'Mon–Sat · 8:30 AM–8:00 PM': 'सोम–शनि · सकाळी ८:३० ते रात्री ८:००', 'YOUR NEXT STEP': 'पुढचे पाऊल', 'Make an enquiry': 'चौकशी करा',
+  EXPLORE: 'पाहा', CONNECT: 'संपर्क', 'YOUR NEXT STEP': 'पुढचे पाऊल', 'Make an enquiry': 'चौकशी करा',
   'MJ Classes · Kharadi': 'MJ Classes · खराडी', 'Built around learning, care and progress.': 'शिक्षण, आपुलकी आणि प्रगतीसाठी.',
   'Chat with us': 'आमच्याशी बोला', 'Chat with MJ Classes': 'MJ Classes शी बोला', 'Chat with MJ Classes on WhatsApp': 'WhatsApp वर MJ Classes शी बोला',
 
@@ -326,4 +326,57 @@ export default {
   'Hello MJ Classes, I would like to request a free demo class / admission details.': 'नमस्कार MJ Classes, मला मोफत डेमो वर्ग / प्रवेशाची माहिती हवी आहे.',
   'Hello MJ Classes, please call me back.': 'नमस्कार MJ Classes, कृपया मला कॉल करा.',
   'Name: {value}': 'नाव: {value}', 'Student: {value}': 'विद्यार्थी: {value}', 'Parent: {value}': 'पालक: {value}', 'Mobile: {value}': 'मोबाइल: {value}', 'Class: {value}': 'वर्ग: {value}', 'Board: {value}': 'मंडळ: {value}', 'Course: {value}': 'अभ्यासक्रम: {value}', 'Best time to contact: {value}': 'संपर्काची वेळ: {value}', 'Message: {value}': 'संदेश: {value}', 'Not specified': 'दिलेले नाही',
+
+  // Top strip, goals, approach
+  'Contact and class schedule': 'संपर्क आणि वर्गाच्या वेळा', 'Kharadi, Pune': 'खराडी, पुणे', Kharadi: 'खराडी', Faculty: 'शिक्षकवृंद',
+  'Educational classes': 'शैक्षणिक वर्ग',
+  '1st to 4th': 'पहिली ते चौथी', '5th to 10th': 'पाचवी ते दहावी', '11th to 12th': 'अकरावी बारावी',
+  '1ST–4TH': '१ली–४थी', '5TH–10TH': '५वी–१०वी', '11TH–12TH': '११वी–१२वी',
+  'Highlight 1st to 4th': 'पहिली ते चौथी ठळक करा', 'Highlight 5th to 10th': 'पाचवी ते दहावी ठळक करा', 'Highlight 11th to 12th': 'अकरावी बारावी ठळक करा',
+  'FOUNDATION YEARS': 'पायाभरणीची वर्षे', 'SCHOOL YEARS': 'शालेय वर्षे', 'JUNIOR COLLEGE': 'कनिष्ठ महाविद्यालय', 'SSC · CBSE': 'SSC · CBSE',
+  'Smiling Indian school student with glasses holding an open book': 'उघडे पुस्तक हातात घेतलेला हसरा शालेय विद्यार्थी',
+  'Smiling junior college student with a backpack and notebooks': 'बॅग आणि वह्यांसह हसरा कनिष्ठ महाविद्यालयीन विद्यार्थी',
+  'Interactive learning, personal attention and strong conceptual foundations.': 'संवादातून शिक्षण, वैयक्तिक लक्ष आणि संकल्पनांचा भक्कम पाया.',
+  'Strengthen academic concepts, build confidence and prepare for school examinations.': 'संकल्पना पक्क्या करा, आत्मविश्वास वाढवा आणि शालेय परीक्षांची तयारी करा.',
+  'Focused subject learning, conceptual clarity and structured board examination preparation.': 'विषयांचा सखोल अभ्यास, स्पष्ट संकल्पना आणि बोर्ड परीक्षेची नियोजनबद्ध तयारी.',
+  'Years of teaching': 'वर्षांचा अध्यापन अनुभव', 'Led by Dr. Madhavi Jadhav': 'डॉ. माधवी जाधव यांचे मार्गदर्शन',
+  'Every student is different. We focus on individual needs and give the guidance each one requires.': 'प्रत्येक विद्यार्थी वेगळा असतो. आम्ही प्रत्येकाची गरज ओळखून आवश्यक ते मार्गदर्शन देतो.',
+  'Concept-Based Learning': 'संकल्पनांवर आधारित शिक्षण',
+  'We focus on understanding concepts, not simply memorising answers.': 'उत्तरे केवळ पाठ करण्यापेक्षा संकल्पना समजून घेण्यावर आमचा भर असतो.',
+  'Confidence & Growth': 'आत्मविश्वास आणि प्रगती',
+  'Students ask questions, take part and learn to trust their own abilities.': 'विद्यार्थी प्रश्न विचारतात, सहभागी होतात आणि स्वतःच्या क्षमतेवर विश्वास ठेवायला शिकतात.',
+
+  // Sanskar Classes: Abhang and Manache Shlok
+  Abhang: 'अभंग', 'Manache Shlok': 'मनाचे श्लोक',
+  'Sing traditional Marathi Abhangas and understand their message of devotion, kindness and humility.': 'पारंपरिक मराठी अभंग गाणे आणि त्यांतील भक्ती, दया व नम्रतेचा संदेश समजून घेणे.',
+  'Learn positive thinking, self-control and good behaviour through Samarth Ramdas Swami’s verses.': 'समर्थ रामदास स्वामींच्या श्लोकांतून सकारात्मक विचार, संयम आणि चांगले वागणे शिकणे.',
+  'Illustration of a girl singing an Abhang with small cymbals': 'टाळ वाजवत अभंग गाणाऱ्या मुलीचे चित्र',
+  'Illustration of a girl and a boy reading together': 'एकत्र वाचन करणाऱ्या मुलगी आणि मुलाचे चित्र',
+
+  // About us and founder's story
+  'Academic guidance and cultural learning that help every student grow with knowledge, confidence and character.': 'ज्ञान, आत्मविश्वास आणि चारित्र्य घडवणारे शैक्षणिक मार्गदर्शन व संस्कार.',
+  'Discover potential.': 'क्षमता ओळखा.', 'Fulfil every dream.': 'प्रत्येक स्वप्न पूर्ण करा.',
+  'To be a trusted centre of learning where every student discovers their potential and grows into a knowledgeable, confident and responsible person.': 'प्रत्येक विद्यार्थ्याला स्वतःची क्षमता ओळखता यावी आणि तो ज्ञानी, आत्मविश्वासू व जबाबदार व्यक्ती म्हणून घडावा, असे विश्वासार्ह शिक्षणकेंद्र बनणे.',
+  'Education that builds': 'शिक्षणातून घडते', 'character.': 'चारित्र्य.',
+  'Quality education with personal guidance': 'वैयक्तिक मार्गदर्शनासह दर्जेदार शिक्षण', 'An inspiring place to learn, ask and grow': 'शिकण्यासाठी, विचारण्यासाठी आणि घडण्यासाठी प्रेरणादायी जागा',
+  'Discipline, respect, honesty and humility': 'शिस्त, आदर, प्रामाणिकपणा आणि नम्रता', 'Abhangas, Shlokas, prayers and Indian traditions': 'अभंग, श्लोक, प्रार्थना आणि भारतीय परंपरा',
+  'OUR STORY': 'आमची गोष्ट', 'A belief in every': 'प्रत्येक मुलाच्या', 'child’s potential.': 'क्षमतेवर विश्वास.',
+  'Portrait of Dr. Madhavi Jadhav': 'डॉ. माधवी जाधव यांचे छायाचित्र', 'Dr. Madhavi Jadhav': 'डॉ. माधवी जाधव',
+  'Founder – M J Classes, Kharadi': 'संस्थापिका – M J Classes, खराडी', 'Years of Teaching Experience': 'वर्षांचा अध्यापन अनुभव',
+  'Every child has the potential to achieve something wonderful when given the right guidance, encouragement and opportunities.': 'योग्य मार्गदर्शन, प्रोत्साहन आणि संधी मिळाल्यास प्रत्येक मूल काहीतरी अद्भुत साध्य करू शकते.',
+  'What teaching taught me': 'अध्यापनाने मला काय शिकवले', 'Education is not just about academic achievements. It is also about building confidence, good character and readiness for life.': 'शिक्षण म्हणजे केवळ गुण मिळवणे नाही. आत्मविश्वास, चांगले चारित्र्य आणि आयुष्याची तयारी घडवणे हेही शिक्षणच आहे.',
+  'Why I started M J Classes': 'M J Classes का सुरू केले', 'I wanted a place where every student is encouraged to learn, explore, grow and achieve their fullest potential.': 'प्रत्येक विद्यार्थ्याला शिकण्यासाठी, शोध घेण्यासाठी आणि स्वतःची पूर्ण क्षमता गाठण्यासाठी प्रोत्साहन मिळेल अशी जागा मला निर्माण करायची होती.',
+  'Why values matter here': 'येथे संस्कार महत्त्वाचे का', 'Education and moral values should go hand in hand. That is why Sanskar Classes are an important part of our journey.': 'शिक्षण आणि नैतिक मूल्ये हातात हात घालून चालायला हवीत. म्हणूनच संस्कार वर्ग आमच्या प्रवासाचा महत्त्वाचा भाग आहेत.',
+
+  // Faculty
+  'MEET OUR FACULTY': 'आमचे शिक्षक', 'Guidance shaped': 'अनुभवातून घडलेले', 'by experience.': 'मार्गदर्शन.',
+  'Dedicated teaching and personal guidance for every learner.': 'प्रत्येक विद्यार्थ्यासाठी समर्पित अध्यापन आणि वैयक्तिक मार्गदर्शन.',
+  'FOUNDER · M J CLASSES, KHARADI': 'संस्थापिका · M J CLASSES, खराडी', '18+ Years of Teaching Experience': '१८+ वर्षांचा अध्यापन अनुभव',
+  "With a deep passion for teaching, Dr. Madhavi Jadhav guides students with personal attention and a belief in each learner's potential.": 'अध्यापनाची मनापासून आवड असलेल्या डॉ. माधवी जाधव प्रत्येक विद्यार्थ्याकडे वैयक्तिक लक्ष देतात आणि त्याच्या क्षमतेवर विश्वास ठेवून मार्गदर्शन करतात.',
+
+  // Contact details and footer
+  [business.address]: business.addressMr, 'Class timings': 'वर्गाच्या वेळा',
+  'A place where education, confidence and values come together to help every student achieve their potential.': 'शिक्षण, आत्मविश्वास आणि संस्कार यांचा संगम, जिथे प्रत्येक विद्यार्थी आपली क्षमता गाठतो.',
+  'QUICK LINKS': 'महत्त्वाचे दुवे', 'Our Courses': 'आमचे अभ्यासक्रम', CONTACT: 'संपर्क', 'Get Directions': 'दिशा पाहा', 'FOLLOW US': 'आम्हाला फॉलो करा', Instagram: 'इन्स्टाग्राम',
+  'M J Classes Kharadi. All Rights Reserved.': 'M J Classes खराडी. सर्व हक्क राखीव.', 'Made with': 'निर्मिती', by: '·', love: 'प्रेमाने',
 };

@@ -1,6 +1,7 @@
-const NUMBER = '917559444923';
+import { business } from './config/site.js';
 
-export const whatsappLink = (message) => `https://wa.me/${NUMBER}?text=${encodeURIComponent(message)}`;
+export const whatsappLink = (message) =>
+  `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(message)}`;
 
 /** Open WhatsApp in a new tab, or in this one if the browser blocks the tab. */
 export function openWhatsApp(message) {
@@ -12,3 +13,6 @@ export function openWhatsApp(message) {
 
 export const SANSKAR_MESSAGE =
   'Hello MJ Classes, I would like to know more about Sanskar Classes for my child. Please share the age group, days, timings and fees.';
+
+// script.js runs as a classic script, so it reaches the link helper through this.
+window.mjWhatsappLink = whatsappLink;
