@@ -14,21 +14,9 @@ export const business = {
   hoursMr: 'दुपारी ३:०० ते सायंकाळी ६:३०',
   address: 'Shop No. 19, Gera World of Joy Rd, Kharadi, Pune, Maharashtra. 412207',
   addressMr: 'शॉप नं. १९, गेरा वर्ल्ड ऑफ जॉय रोड, खराडी, पुणे, महाराष्ट्र. ४१२२०७',
+  mapEmbed: 'https://maps.google.com/maps?q=Shop%20No.%2019%2C%20Gera%20World%20of%20Joy%20Rd%2C%20Kharadi%2C%20Pune%2C%20Maharashtra.%20412207&output=embed',
   maps: 'https://maps.app.goo.gl/zUra8xJKFNMLhSep9',
   instagram: 'https://www.instagram.com/mjclasseskharadi/',
-};
-
-/** Values for the {{TOKENS}} in site.html. */
-export const markupTokens = {
-  PHONE: business.phone,
-  TEL: `tel:${business.tel}`,
-  WHATSAPP: `https://wa.me/${business.whatsapp}`,
-  DAYS: business.days,
-  HOURS: business.hours,
-  ADDRESS: business.address,
-  MAPS: business.maps,
-  MAP_EMBED: `https://maps.google.com/maps?q=${encodeURIComponent(business.address)}&output=embed`,
-  INSTAGRAM: business.instagram,
 };
 
 export const structuredData = {

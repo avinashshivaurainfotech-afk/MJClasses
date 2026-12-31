@@ -1,83 +1,29 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { t, useLang } from '../i18n/index.js';
-import { business } from '../config/site.js';
-import { SANSKAR_MESSAGE, whatsappLink } from '../whatsapp.js';
-import heroStudent from '../../assets/mj-hero-student.webp';
-import classroom from '../../assets/student-hub-classroom.webp';
-import youngStudent from '../../assets/goal-classes-1-4.webp';
+import { Link } from 'react-router-dom';
 import seal from '../../assets/mj-classes-seal-small.webp';
+import { slides } from '../data/hero.js';
+import { t } from '../i18n/index.js';
+import { whatsappLink } from '../whatsapp.js';
+import { useEnquiry } from './Enquiry.jsx';
+import { SplitHeading, WhatsAppButton } from './ui.jsx';
 
 const AUTOPLAY_MS = 6500;
 const SWIPE_DISTANCE = 60;
 const SWIPE_VELOCITY = 400;
 
-const slides = [
-  {
-    name: 'Welcome',
-    eyebrow: 'WELCOME TO MJ CLASSES · KHARADI',
-    title: ['Learn Today,', 'Lead Tomorrow.'],
-    subtitle: 'School and junior college learning in Kharadi.',
-    lead: 'School support for Classes 1–10 SSC and CBSE, plus 11th–12th Science and Commerce learning in Kharadi.',
-    primary: { label: 'Ask about classes', href: '#admission' },
-    secondary: { label: 'Explore courses', href: '#courses' },
-    facts: [
-      ['Classes 1–10', 'SSC and CBSE'],
-      ['11th–12th', 'Science and Commerce'],
-      [business.days, business.hours],
-    ],
-    image: heroStudent,
-    imageClass: 'hero-student-visual',
-    alt: 'A cheerful student celebrating an achievement, surrounded by science and learning graphics.',
-    note: 'Learning that grows with you',
-  },
-  {
-    name: 'Admissions Open',
-    eyebrow: 'ADMISSIONS OPEN',
-    title: ['Admissions are open.', 'Find your batch.'],
-    subtitle: 'Classes 1–10 SSC and CBSE, and 11th–12th Science and Commerce.',
-    lead: 'Tell us the student’s class and we’ll share current batches, timings and fees.',
-    primary: { label: 'Enquire about admission', href: '#admission' },
-    secondary: {
-      label: 'Ask on WhatsApp',
-      message: 'Hello MJ Classes, I would like to know about admission, current batches and fees.',
-    },
-    image: classroom,
-    alt: 'Illustrative classroom scene with students learning together',
-    note: 'Clear teaching, steady guidance',
-  },
-  {
-    name: 'Free Demo Class',
-    eyebrow: 'FREE DEMO CLASS',
-    title: ['See how we teach,', 'before you join.'],
-    subtitle: 'Request a free demo class for your child.',
-    lead: 'We’ll confirm a suitable day and time with you before the visit.',
-    primary: { label: 'Book a free demo', href: '#admission' },
-    secondary: {
-      label: 'Ask on WhatsApp',
-      message: 'Hello MJ Classes, I would like to request a free demo class for my child.',
-    },
-    image: youngStudent,
-    alt: 'Smiling young school student holding notebooks',
-    note: 'Meet us before you decide',
-  },
-  {
-    name: 'Sanskar Classes',
-    eyebrow: 'NEW · SANSKAR CLASSES',
-    title: ['Good habits.', 'Strong values.'],
-    subtitle: 'Prayers, Abhang, shlokas and everyday manners for children.',
-    lead: 'A gentle introduction to Indian culture and tradition, taught with care.',
-    primary: { label: 'Explore Sanskar Classes', href: '#sanskar' },
-    secondary: { label: 'Ask on WhatsApp', message: SANSKAR_MESSAGE },
-    image: 'images/sanskar/sanskar-main.svg',
-    alt: 'Illustration of a lit diya under a marigold garland with a rangoli',
-    note: 'Values that stay for life',
-  },
-];
+function SlideAction({ action, className }) {
+  const openEnquiry = useEnquiry();
+  if (action.to) return <Link className={className} to={action.to}>{t(action.label)}</Link>;
+  if (action.whatsapp) return <WhatsAppButton href={whatsappLink(action.whatsapp)}>{action.label}</WhatsAppButton>;
+  return (
+    <button type="button" className={className} onClick={() => openEnquiry({ purpose: action.enquiry })}>
+      {t(action.label)}
+    </button>
+  );
+}
 
 function Slide({ slide, index, active }) {
-  const Title = index === 0 ? 'h1' : 'h2';
-  const { primary, secondary } = slide;
   return (
     <div
       className="hero-slide"
@@ -86,32 +32,14 @@ function Slide({ slide, index, active }) {
       aria-label={t('Slide {n} of {total}', { n: index + 1, total: slides.length })}
       inert={!active}
     >
-      <div className="hero wrap">
+      <div className="wrap hero">
         <div>
-          <div className="eyebrow"><img src={seal} alt="" />{t(slide.eyebrow)}</div>
-          <Title className="hero-title">
-            {t(slide.title[0])}
-            <br />
-            <em>{t(slide.title[1])}</em>
-          </Title>
-          <p className="hero-subtitle">{t(slide.subtitle)}</p>
+          <div className="eyebrow eyebrow--pill">{t(slide.eyebrow)}</div>
+          <SplitHeading as={index === 0 ? 'h1' : 'h2'} className="hero-title" text={slide.title} />
           <p className="lead">{t(slide.lead)}</p>
-          <div className="hero-actions">
-            <a className="btn gold" href={primary.href}>
-              {t(primary.label)} <span aria-hidden="true">↗</span>
-            </a>
-            {secondary.href ? (
-              <a className="btn hero-enroll" href={secondary.href}>{t(secondary.label)}</a>
-            ) : (
-              <a
-                className="btn hero-enroll"
-                href={whatsappLink(t(secondary.message))}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {t(secondary.label)}
-              </a>
-            )}
+          <div className="actions">
+            <SlideAction action={slide.primary} className="btn btn--primary btn--large" />
+            <SlideAction action={slide.secondary} className="btn btn--outline btn--large" />
           </div>
           {slide.facts && (
             <ul className="hero-facts" aria-label={t('At a glance')}>
@@ -122,17 +50,9 @@ function Slide({ slide, index, active }) {
           )}
         </div>
         <div className="hero-visual">
-          <div className="hero-art">
-            <img
-              className={slide.imageClass}
-              src={slide.image}
-              alt={t(slide.alt)}
-              draggable="false"
-              fetchPriority={index === 0 ? 'high' : 'low'}
-            />
-          </div>
+          <img className="hero-photo" src={slide.image} alt={t(slide.alt)} draggable="false" fetchPriority={index === 0 ? 'high' : 'low'} />
           <div className="hero-note">
-            <img src={seal} alt="" />
+            <img src={seal} alt="" width="56" height="56" />
             <p><b>{t(slide.note)}</b><small>{t('LEARN · THINK · PROGRESS')}</small></p>
           </div>
         </div>
@@ -142,7 +62,6 @@ function Slide({ slide, index, active }) {
 }
 
 export default function HeroCarousel() {
-  useLang();
   const reducedMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [stopped, setStopped] = useState(false);
@@ -183,7 +102,10 @@ export default function HeroCarousel() {
         }}
         onClickCapture={(event) => {
           // A swipe that ends on a link must not follow it.
-          if (dragged.current) event.preventDefault();
+          if (dragged.current) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
           dragged.current = false;
         }}
       >
@@ -200,7 +122,7 @@ export default function HeroCarousel() {
       </motion.div>
 
       <div className="hero-controls wrap">
-        <button type="button" className="hero-arrow" aria-label={t('Previous slide')} onClick={() => show(index - 1)}>←</button>
+        <button type="button" className="icon-btn" aria-label={t('Previous slide')} onClick={() => show(index - 1)}>←</button>
         <div className="hero-dots">
           {slides.map((slide, position) => (
             <button
@@ -212,11 +134,11 @@ export default function HeroCarousel() {
             />
           ))}
         </div>
-        <button type="button" className="hero-arrow" aria-label={t('Next slide')} onClick={() => show(index + 1)}>→</button>
+        <button type="button" className="icon-btn" aria-label={t('Next slide')} onClick={() => show(index + 1)}>→</button>
         {!reducedMotion && (
           <button
             type="button"
-            className={`hero-arrow hero-pause${stopped ? ' is-stopped' : ''}`}
+            className={`icon-btn hero-pause${stopped ? ' is-stopped' : ''}`}
             aria-label={t(stopped ? 'Play slides' : 'Pause slides')}
             onClick={() => setStopped(!stopped)}
           />

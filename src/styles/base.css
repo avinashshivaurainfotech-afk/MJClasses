@@ -1,0 +1,213 @@
+/* Colours, type and the building blocks every page uses. */
+:root {
+  /* English letters always come from Plus Jakarta Sans; Marathi from the next font in the list. */
+  --font: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --script: 'Plus Jakarta Sans', 'Rozha One', 'Noto Sans Devanagari', serif;
+  --page: #f6fbff;
+  --surface: #fff;
+  --card: #ffffffe0; /* slightly see-through, so the sky shows */
+  --edge: #ffffff;
+  --heading: #0b2350;
+  --text: #3d4f69;
+  --line: #d6e4f1;
+  --navy: #0b2a5b;
+  --blue: #1260a8;
+  --link: #1260a8;
+  --saffron: #ffa62b;
+  --accent: #a94400;
+  --sky-soft: #e4f2fd;
+  --kids: #fff7e8;
+  --shadow: 0 1px 2px #0b2a5b12, 0 6px 16px #0b2a5b0d, 0 20px 44px #0b2a5b14;
+  --shadow-lift: 0 2px 4px #0b2a5b14, 0 12px 26px #0b2a5b17, 0 32px 60px #0b2a5b21;
+  --header-height: 76px;
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  --page: #081429;
+  --surface: #101f3c;
+  --card: #101f3ce0;
+  --edge: #ffffff14;
+  --heading: #f5f9ff;
+  --text: #c5d2e6;
+  --line: #2a3f64;
+  --link: #96cbf8;
+  --accent: #ffb765;
+  --sky-soft: #16305a;
+  --kids: #141a35;
+  --shadow: 0 1px 2px #0000004d, 0 8px 20px #00000038, 0 22px 48px #00000047;
+  --shadow-lift: 0 2px 4px #0000004d, 0 14px 30px #0000004d, 0 34px 64px #00000066;
+  color-scheme: dark;
+}
+
+/* Tones colour a card. --tone is for text and icons on --tone-soft or a plain surface. */
+.tone-sun { --tone: #8a4b00; --tone-soft: #ffeec9; --tone-line: #f6d79a; }
+.tone-rose { --tone: #a02a5a; --tone-soft: #fde6ee; --tone-line: #f6c6d7; }
+.tone-mint { --tone: #0b6650; --tone-soft: #dcf5ea; --tone-line: #b3e4d0; }
+.tone-lilac { --tone: #5b3fa8; --tone-soft: #ece6fc; --tone-line: #d4c8f5; }
+.tone-sky { --tone: #1260a8; --tone-soft: #dff0fd; --tone-line: #b3d8f5; }
+.tone-navy { --tone: #0b2a5b; --tone-soft: #dfe8f6; --tone-line: #b7c9e4; }
+.tone-saffron { --tone: #a94400; --tone-soft: #ffe8d1; --tone-line: #fbcb9d; }
+[data-theme='dark'] {
+  .tone-sun { --tone: #ffd384; --tone-soft: #3a2f1c; --tone-line: #5b4a28; }
+  .tone-rose { --tone: #ffb3cd; --tone-soft: #3c2236; --tone-line: #5d3450; }
+  .tone-mint { --tone: #92e3c6; --tone-soft: #14392f; --tone-line: #215747; }
+  .tone-lilac { --tone: #cdbdfb; --tone-soft: #2a2652; --tone-line: #433c78; }
+  .tone-sky { --tone: #96cbf8; --tone-soft: #15345c; --tone-line: #24507f; }
+  .tone-navy { --tone: #b7cef2; --tone-soft: #1b3158; --tone-line: #2f4c7e; }
+  .tone-saffron { --tone: #ffb765; --tone-soft: #3d2918; --tone-line: #613f22; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 100px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 400 16px/1.65 var(--font);
+}
+h1, h2, h3, p, ul, ol, dl, dd, blockquote, figure, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+fieldset { min-width: 0; border: 0; }
+main:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+
+h1, h2, h3 { color: var(--heading); font-weight: 800; letter-spacing: -.025em; text-wrap: balance; }
+h1 { font-size: clamp(34px, 4.8vw, 58px); line-height: 1.1; }
+h2 { font-size: clamp(27px, 3.4vw, 42px); line-height: 1.18; }
+h3 { font-size: 19px; line-height: 1.35; letter-spacing: -.01em; }
+h1 em, h2 em { color: var(--accent); font-style: normal; }
+.lead { font-size: 18px; }
+.fine { margin-top: 24px; font-size: 14.5px; }
+.eyebrow { margin-bottom: 12px; color: var(--link); font-size: 13px; font-weight: 700; letter-spacing: .08em; }
+blockquote { padding-left: 18px; border-left: 4px solid var(--saffron); color: var(--heading); font-size: 18px; font-weight: 600; line-height: 1.6; }
+
+/* Marathi. Devanagari letters hang from a joined headline, so they never take letter-spacing,
+   and vowel signs above and below the line need more height than English. */
+:lang(mr) { letter-spacing: 0 !important; }
+html[lang='mr'] {
+  body { font-weight: 500; line-height: 1.7; }
+  h1 { font-size: clamp(31px, 4.2vw, 50px); line-height: 1.36; }
+  h2 { font-size: clamp(25px, 3vw, 37px); line-height: 1.4; }
+  h3 { font-weight: 700; line-height: 1.45; }
+  .eyebrow { font-size: 14.5px; }
+  .btn { line-height: 1.5; }
+}
+/* Calligraphy, for a few titles only. Rozha One has one, already bold, weight, so the browser must not
+   thicken it. Check any other font with lang="mr": Amita and Yatra One break joined letters there. */
+.script, html[lang='mr'] :is(.hero-title em, .script-first, blockquote) { font-family: var(--script); font-weight: 700; font-synthesis: none; line-height: 1.45; }
+html[lang='mr'] .hero-title em { font-size: 1.12em; }
+html[lang='mr'] h2.script-first { font-size: clamp(28px, 3.4vw, 42px); }
+html[lang='mr'] blockquote { font-size: 21px; line-height: 1.6; }
+
+.wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+.section { padding-block: clamp(52px, 6.5vw, 88px); }
+.section--flush { padding-top: 0; }
+.section-head { max-width: 680px; margin-bottom: 32px; }
+.section-head p { margin-top: 12px; font-size: 17px; }
+.section-more { margin-top: 28px; }
+.split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(28px, 5vw, 72px); }
+.split--top { align-items: start; }
+
+/* Pictures sit in a frame that clips the slow zoom. The warm edge and slight dimming calm them at night. */
+.photo-frame { position: relative; overflow: hidden; border-radius: 16px; background: var(--sky-soft); }
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; transition: scale .6s cubic-bezier(.2, .7, .3, 1); }
+.photo-frame::after { content: ''; position: absolute; inset: 0; border: 1px solid #0b2a5b1a; border-radius: inherit; }
+article:hover > .photo-frame img { scale: 1.05; }
+[data-theme='dark'] .photo-frame::after { border-color: #ffce8a47; }
+[data-theme='dark'] :is(.photo-frame img, .hero-photo, .class-photo, .band-photo img, .person-card img) { filter: brightness(.88) saturate(.94); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Icons */
+.icon { flex: none; width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.icon--solid { fill: currentColor; stroke: none; }
+.tone-icon { display: grid; flex: none; width: 50px; height: 50px; place-items: center; border-radius: 15px; background: var(--tone-soft); color: var(--tone); font-size: 21px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 9px 18px;
+  border: 2px solid transparent;
+  border-radius: 13px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease, translate .18s ease;
+}
+.btn:hover { translate: 0 -2px; }
+.btn--large { min-height: 54px; padding: 11px 24px; font-size: 16px; }
+.btn--wide { width: 100%; }
+.btn--primary { background: var(--saffron); color: #0b2350; }
+.btn--primary:hover { background: #ffb954; }
+.btn--outline { border-color: var(--link); background: var(--surface); color: var(--link); }
+.btn--outline:hover { background: var(--sky-soft); }
+.btn--soft { background: var(--sky-soft); color: var(--link); }
+.btn--tone { background: var(--tone); color: var(--surface); }
+.btn--whatsapp { background: #0f7a43; color: #fff; }
+.btn--whatsapp:hover { background: #0c6637; }
+.btn--whatsapp-soft { background: #def5e7; color: #0b5c33; }
+[data-theme='dark'] .btn--whatsapp-soft { background: #143a2a; color: #9be8bd; }
+.btn--instagram { background: #a5305f; color: #fff; }
+[class*='tone-'] > .card-actions .btn--soft, .other-grid .btn--soft { background: var(--tone-soft); color: var(--tone); }
+.icon-btn {
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--heading);
+  font-size: 17px;
+  transition: background-color .18s ease;
+}
+.icon-btn:hover { background: var(--sky-soft); }
+
+.tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.tags li { padding: 3px 11px; border-radius: 99px; background: var(--tone-soft); color: var(--tone); font-size: 13.5px; font-weight: 700; }
+.tick-list { display: grid; gap: 11px; color: var(--heading); font-weight: 600; }
+.tick-list li { display: flex; gap: 11px; }
+.tick-list .icon { width: 24px; height: 24px; margin-top: 2px; padding: 5px; border-radius: 50%; background: #0f7a43; color: #fff; stroke-width: 3.4; }
+
+/* Numbered steps */
+.steps { display: grid; gap: 14px; counter-reset: step; }
+.steps li { position: relative; min-height: 78px; padding: 18px 20px 18px 74px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); counter-increment: step; }
+.steps li::before { content: counter(step); position: absolute; top: 18px; left: 18px; display: grid; width: 40px; height: 40px; place-items: center; border-radius: 13px; background: var(--saffron); color: #0b2350; font-size: 18px; font-weight: 800; }
+html[lang='mr'] .steps li::before { content: counter(step, devanagari); }
+.steps p { margin-top: 3px; font-size: 15.5px; }
+
+/* Forms */
+.field { display: grid; align-content: start; gap: 6px; color: var(--heading); font-size: 15px; font-weight: 700; }
+.field :is(input, select, textarea) { width: 100%; min-height: 50px; padding: 11px 14px; border: 1.5px solid #8397b3; border-radius: 12px; background: var(--surface); color: var(--heading); font-size: 16px; font-weight: 500; }
+.field [aria-invalid='true'] { border-color: #c2281d; }
+.field ::placeholder { color: var(--text); opacity: .85; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-status { min-height: 1.65em; font-size: 14.5px; }
+.form-status a { color: var(--link); font-weight: 700; text-decoration: underline; }
+.form-status .is-error { color: #b3261e; font-weight: 700; }
+[data-theme='dark'] .form-status .is-error { color: #ffb4a9; }
+
+@media (max-width: 860px) {
+  .split { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .wrap { width: calc(100% - 36px); }
+  .lead { font-size: 16.5px; }
+  .field-row { grid-template-columns: 1fr; }
+  .actions .btn { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; }
+  article:hover > .photo-frame img { scale: none; }
+}

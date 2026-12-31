@@ -1,25 +1,24 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
-import {
-  MotionConfig,
-  motion,
-  useAnimate,
-  useScroll,
-  useTransform,
-} from 'framer-motion';
-import legacyScript from '../script.js?raw';
-import goalCommerceImage from '../assets/goal-commerce-young-adult.webp';
-import mjClassesSealSmall from '../assets/mj-classes-seal-small.webp';
-import goalClassesOneToFourImage from '../assets/goal-classes-1-4.webp';
-import goalClassesFiveToTenImage from '../assets/goal-classes-5-10.webp';
-import { markupTokens } from './config/site.js';
-import siteMarkup from './content/site.html?raw';
-import Faq from './components/Faq.jsx';
-import HeroCarousel from './components/HeroCarousel.jsx';
-import QuickEnquiry from './components/QuickEnquiry.jsx';
-import Stats from './components/Stats.jsx';
-import { startDomTranslation } from './i18n/index.js';
-import './logo-intro.css';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Route, Routes, useLocation } from 'react-router-dom';
+import { AnimatePresence, MotionConfig, motion, useScroll } from 'framer-motion';
+import seal from '../assets/mj-classes-seal-small.webp';
+import { EnquiryProvider } from './components/Enquiry.jsx';
+import FloatingActions from './components/FloatingActions.jsx';
+import Footer from './components/Footer.jsx';
+import Header from './components/Header.jsx';
+import ThemeSky from './components/ThemeSky.jsx';
+import { notFoundPage, pages } from './config/pages.js';
+import { SITE_URL } from './config/site.js';
+import { t, useLang } from './i18n/index.js';
+import About from './pages/About.jsx';
+import Admission from './pages/Admission.jsx';
+import Contact from './pages/Contact.jsx';
+import CourseDetail from './pages/CourseDetail.jsx';
+import Courses from './pages/Courses.jsx';
+import Faculty from './pages/Faculty.jsx';
+import Home from './pages/Home.jsx';
+import NotFound from './pages/NotFound.jsx';
+import Sanskar from './pages/Sanskar.jsx';
 
 const INTRO_SESSION_KEY = 'mj-classes-logo-intro-played';
 
@@ -49,7 +48,7 @@ function IntroOverlay({ onComplete }) {
       }}
     >
       <div className="logo-intro__lockup">
-        <img className="logo-intro__logo" src={mjClassesSealSmall} alt="" aria-hidden="true" />
+        <img className="logo-intro__logo" src={seal} alt="" aria-hidden="true" />
         <p className="logo-intro__title" aria-hidden="true">
           {'MJ CLASSES'.split('').map((letter, index) => (
             <span className="logo-intro__letter" style={{ '--i': index }} key={`${letter}-${index}`}>
@@ -57,174 +56,69 @@ function IntroOverlay({ onComplete }) {
             </span>
           ))}
         </p>
-        <p className="logo-intro__tagline">LEARN <span>•</span> THINK <span>•</span> PROGRESS</p>
+        <p className="logo-intro__tagline">{t('LEARN · THINK · PROGRESS')}</p>
       </div>
     </div>
   );
 }
 
-function LegacyInteractions() {
+/** Keep the tab title, description and canonical address in step with the page on screen. */
+function usePageDetails(path, lang) {
   useEffect(() => {
-    if (window.__mjClassesLegacyLoaded) return;
-    window.__mjClassesLegacyLoaded = true;
-    const script = document.createElement('script');
-    script.text = legacyScript;
-    script.dataset.mjClasses = 'legacy';
-    document.body.appendChild(script);
-  }, []);
-
-  return null;
+    const page = pages.find((entry) => entry.path === path);
+    const { title, description } = page ?? notFoundPage;
+    document.title = t(title);
+    document.querySelector('meta[name="description"]').content = t(description);
+    document.querySelector('link[rel="canonical"]').href = SITE_URL + (page ? path : '/');
+    document.querySelector('meta[name="robots"]').content = page ? 'index, follow' : 'noindex';
+  }, [path, lang]);
 }
 
-// Holds the motion scope: this ref must be attached before MotionEnhancements' layout effect runs,
-// so it belongs on this earlier sibling and not on their shared parent.
-function SiteMarkup({ ref }) {
-  const markup = siteMarkup
-    .replace(/\{\{(\w+)\}\}/g, (_, token) => markupTokens[token].replaceAll('&', '&amp;'))
-    .replaceAll('__mj_classes_logo__', mjClassesSealSmall)
-    .replace('__goal_commerce__', goalCommerceImage)
-    .replace('__goal_classes_1_4__', goalClassesOneToFourImage)
-    .replace('__goal_classes_5_10__', goalClassesFiveToTenImage);
-  return <div ref={ref} dangerouslySetInnerHTML={{ __html: markup }} />;
-}
+function Site() {
+  // Subscribing here re-renders every page when the language changes.
+  const lang = useLang();
+  const location = useLocation();
+  const path = location.pathname.replace(/(.)\/+$/, '$1');
+  const mainRef = useRef(null);
+  const { scrollYProgress } = useScroll();
+  usePageDetails(path, lang);
 
-// React sections rendered into their placeholders inside site.html.
-const sections = {
-  '#hero-mount': HeroCarousel,
-  '#stats-mount': Stats,
-  '#faq-mount': Faq,
-  '#faq-admission-mount': Faq,
-};
-
-function PageSections({ scope }) {
-  const [mounts, setMounts] = useState([]);
-
-  useLayoutEffect(() => {
-    setMounts(Object.keys(sections).map((selector) => [selector, scope.current.querySelector(selector)]));
-    return startDomTranslation(scope.current);
-  }, [scope]);
-
-  return mounts.filter(([, element]) => element).map(([selector, element]) => {
-    const Section = sections[selector];
-    return createPortal(<Section />, element, selector);
-  });
-}
-
-function MotionEnhancements({ scope, animate }) {
-  const { scrollY, scrollYProgress } = useScroll();
-  const skyParallax = useTransform(scrollYProgress, [0, 1], [0, -90]);
-  const [timelineRange, setTimelineRange] = useState([0, 1]);
-  const [timelineMount, setTimelineMount] = useState(null);
-  const [activeFilterButton, setActiveFilterButton] = useState(null);
-  const timelineProgress = useTransform(scrollY, timelineRange, [0, 1], { clamp: true });
-
-  useLayoutEffect(() => {
-    const root = scope.current;
-    if (!root) return undefined;
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-
-    // Cards that share a row follow each other in; everything else reveals immediately.
-    const revealDelay = (element) => {
-      if (!element.matches('.course-card, .goal-card, .sanskar-card, .stats-grid article')) return 0;
-      return (Array.from(element.parentElement.children).indexOf(element) % 4) * 0.07;
-    };
-    const revealed = new WeakSet();
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          revealObserver.unobserve(entry.target);
-          animate(
-            entry.target,
-            { opacity: [0, 1], y: [14, 0] },
-            { duration: 0.5, ease: 'easeOut', delay: revealDelay(entry.target) },
-          ).then(() => entry.target.style.removeProperty('opacity'));
-        });
-      },
-      // The tall top margin also reveals anything a fast scroll or jump has already passed.
-      { threshold: 0.14, rootMargin: '100000px 0px 0px 0px' },
-    );
-
-    const revealSelector =
-      '.pagehead, .goal-section, .stats-strip, .section-title, .goal-card, .stats-grid article, .course-card, .principles article, .proof-card, .steps article, .sanskar-figure, .sanskar-card, .faq-layout, .dark .split, .band .split';
-    const observeReveals = () => {
-      root.querySelectorAll(revealSelector).forEach((element) => {
-        if (revealed.has(element)) return;
-        revealed.add(element);
-        element.style.opacity = '0';
-        revealObserver.observe(element);
-      });
-    };
-    observeReveals();
-    const contentObserver = new MutationObserver(observeReveals);
-    contentObserver.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
-
-    const method = root.querySelector('.principles');
-    const measureMethod = () => {
-      if (!method) return;
-      const top = method.getBoundingClientRect().top + window.scrollY;
-      setTimelineRange([
-        top - window.innerHeight * 0.78,
-        top + method.offsetHeight - window.innerHeight * 0.28,
-      ]);
-    };
-    const mount = root.querySelector('#principles-progress-mount');
-    if (mount) setTimelineMount(mount);
-    measureMethod();
-    window.addEventListener('resize', measureMethod, { passive: true });
-
-    const filterRoot = root.querySelector('#course-filters');
-    const updateFilter = () => setActiveFilterButton(filterRoot.querySelector('button.selected'));
-    updateFilter();
-    const filterObserver = new MutationObserver(updateFilter);
-    filterObserver.observe(filterRoot, { subtree: true, attributes: true, attributeFilter: ['class'] });
-
-    return () => {
-      filterObserver.disconnect();
-      contentObserver.disconnect();
-      revealObserver.disconnect();
-      window.removeEventListener('resize', measureMethod);
-    };
-  }, [animate, scope]);
+  const startAtTop = () => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    mainRef.current.focus({ preventScroll: true });
+  };
 
   return (
-    <>
-      <motion.div className="sky-backdrop" aria-hidden="true" style={{ y: skyParallax }}>
-        <span className="sky-cloud-float sky-cloud-float-one" />
-        <span className="sky-cloud-float sky-cloud-float-two" />
-      </motion.div>
+    <EnquiryProvider>
       <motion.div className="scroll-progress" aria-hidden="true" style={{ scaleX: scrollYProgress }} />
-      {timelineMount &&
-        createPortal(
-          <motion.span className="principles-progress-fill" style={{ scaleY: timelineProgress }} />,
-          timelineMount,
-        )}
-      {activeFilterButton &&
-        createPortal(
-          <motion.span
-            className="course-filter-pill"
-            layoutId="course-filter-active-pill"
-            transition={{ type: 'spring', stiffness: 420, damping: 36 }}
-            aria-hidden="true"
-          />,
-          activeFilterButton,
-        )}
-    </>
-  );
-}
-
-function AnimatedWebsite() {
-  const [scope, animate] = useAnimate();
-
-  return (
-    <div className="app-motion-root">
-      <SiteMarkup ref={scope} />
-      <PageSections scope={scope} />
-      <MotionEnhancements scope={scope} animate={animate} />
-      <LegacyInteractions />
-      <QuickEnquiry />
-    </div>
+      <Header />
+      <ThemeSky path={path} />
+      <main ref={mainRef} tabIndex={-1}>
+        <AnimatePresence mode="wait" initial={false} onExitComplete={startAtTop}>
+          <motion.div
+            key={path}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22, ease: 'easeOut' }}
+          >
+            <Routes location={location}>
+              <Route path="/" element={<Home />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/courses" element={<Courses />} />
+              <Route path="/courses/:slug" element={<CourseDetail />} />
+              <Route path="/sanskar-classes" element={<Sanskar />} />
+              <Route path="/faculty" element={<Faculty />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/admission" element={<Admission />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </motion.div>
+        </AnimatePresence>
+      </main>
+      <Footer />
+      <FloatingActions />
+    </EnquiryProvider>
   );
 }
 
@@ -249,7 +143,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <AnimatedWebsite />
+      <Site />
       {showIntro && <IntroOverlay onComplete={completeIntro} />}
     </MotionConfig>
   );
