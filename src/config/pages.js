@@ -4,28 +4,28 @@
 export const pages = [
   {
     path: '/',
-    title: 'MJ Classes | Learn Today, Lead Tomorrow',
-    description: 'Coaching in Kharadi, Pune for Classes 1–10 SSC and CBSE, 11th–12th Science and Commerce, and Sanskar Classes for children.',
+    title: 'MJ Classes Kharadi | SSC, CBSE & ICSE Coaching',
+    description: 'Coaching in Kharadi, Pune for Classes 1–10 SSC, CBSE & ICSE, 11th–12th Science and Commerce, and Sanskar Classes for children.',
   },
   {
     path: '/about',
     title: 'About Us | MJ Classes, Kharadi',
-    description: 'The story behind MJ Classes and its founder, Dr. Madhavi Jadhav, with 18+ years of teaching experience.',
+    description: 'The story behind MJ Classes, Kharadi, for SSC, CBSE & ICSE students, and its founder, Dr. Madhavi Jadhav, with 18+ years of teaching experience.',
   },
   {
     path: '/courses',
     title: 'All Courses | MJ Classes, Kharadi',
-    description: 'Compare school, junior college and Sanskar Classes at MJ Classes in Kharadi, Pune.',
+    description: 'Compare school (SSC, CBSE & ICSE), junior college and Sanskar Classes at MJ Classes in Kharadi, Pune.',
   },
   {
     path: '/courses/classes-1-4',
     title: 'Classes 1–4 | MJ Classes, Kharadi',
-    description: 'Reading, writing, numbers and good study habits for Classes 1–4, SSC and CBSE, in Kharadi, Pune.',
+    description: 'Reading, writing, numbers and good study habits for Classes 1–4 SSC, CBSE & ICSE in Kharadi, Pune.',
   },
   {
     path: '/courses/classes-5-10',
     title: 'Classes 5–10 | MJ Classes, Kharadi',
-    description: 'Clear concepts and board exam preparation for Classes 5–10, SSC and CBSE, in Kharadi, Pune.',
+    description: 'Clear concepts and board exam preparation for Classes 5–10 SSC, CBSE & ICSE in Kharadi, Pune.',
   },
   {
     path: '/courses/classes-11-12',
@@ -40,7 +40,7 @@ export const pages = [
   {
     path: '/faculty',
     title: 'Faculty | MJ Classes, Kharadi',
-    description: 'Meet Dr. Madhavi Jadhav, founder of MJ Classes, with 18+ years of teaching experience, and faculty member Shubham Gholap.',
+    description: 'Meet Dr. Madhavi Jadhav, founder of MJ Classes, with 18+ years of teaching experience, and faculty member Mr. Shubham Gholap.',
   },
   {
     path: '/contact',

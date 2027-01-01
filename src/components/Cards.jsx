@@ -7,7 +7,7 @@ export function BandCard({ band, index }) {
   return (
     <Reveal as="article" lift className={`band-card tone-${band.tone}`} delay={index * 0.07}>
       <div className="band-photo">
-        <img src={band.image} alt={t(band.alt)} width="900" height="657" loading="lazy" />
+        <img src={band.image} alt={t(band.alt)} width="800" height="500" loading="lazy" />
         <span>{t(band.stage)}</span>
       </div>
       <div className="band-copy">

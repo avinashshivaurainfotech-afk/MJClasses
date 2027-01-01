@@ -1,123 +1,147 @@
-// Optional background music. It is off until the visitor presses the speaker button.
+// Soft background music, on unless the visitor has switched it off.
 //
-// To use your own track, add it as public/audio/ambient.mp3. Without that file a soft
-// chime-and-pad loop is generated in the browser, so nothing extra is downloaded.
+// Browsers usually block sound until the visitor taps, clicks or presses a key. So it is tried when
+// the page opens and, if that is blocked, starts with the first of those. The speaker button
+// always shows what can be heard, not what was asked for.
+//
+// To use your own track, add it as public/audio/ambient.mp3. Without that file the piano in
+// piano.js is played.
+import { createPiano, SAMPLE_RATE } from './piano.js';
 import { createStore, readSaved, save } from './store.js';
 
 const STORAGE_KEY = 'mjclasses-music';
 const TRACK = '/audio/ambient.mp3';
-const TRACK_VOLUME = 0.18;
-const SYNTH_VOLUME = 0.09;
-const CHORD_SECONDS = 8;
+const VOLUME = 0.16;
+const FADE_OUT_MS = 500;
+// On phones a touch only counts once the finger lifts, so both ends of it are listened for.
+const GESTURES = ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'click', 'keydown'];
 
-// C, A minor, F and G, voiced low and open. The chimes use the matching pentatonic scale.
-const CHORDS = [
-  [130.81, 196, 329.63],
-  [110, 164.81, 261.63],
-  [87.31, 174.61, 261.63],
-  [98, 146.83, 246.94],
-];
-const CHIMES = [523.25, 587.33, 659.25, 783.99, 880];
-
-const music = createStore(readSaved(STORAGE_KEY) === 'on');
-export const useMusic = music.use;
-
+let wanted = readSaved(STORAGE_KEY) !== 'off';
 let player = null;
+const playing = createStore(false);
+export const useMusic = playing.use;
 
-function playNote(context, output, { frequency, start, length, peak, attack, type = 'sine' }) {
-  const oscillator = context.createOscillator();
-  const gain = context.createGain();
-  oscillator.type = type;
-  oscillator.frequency.value = frequency;
-  gain.gain.setValueAtTime(0, start);
-  gain.gain.linearRampToValueAtTime(peak, start + attack);
-  gain.gain.exponentialRampToValueAtTime(0.0001, start + length);
-  oscillator.connect(gain).connect(output);
-  oscillator.start(start);
-  oscillator.stop(start + length);
+const onSpeakerButton = (event) => Boolean(event.target.closest?.('[data-music-toggle]'));
+
+function onFirstGesture(event) {
+  // The speaker button does its own starting and stopping.
+  if (!onSpeakerButton(event)) play();
+}
+const listen = () => GESTURES.forEach((name) => window.addEventListener(name, onFirstGesture, { passive: true }));
+const stopListening = () => GESTURES.forEach((name) => window.removeEventListener(name, onFirstGesture));
+
+/** Players call this whenever sound really starts or stops. */
+function report(running) {
+  playing.set(running && wanted);
+  if (running || !wanted) stopListening();
+  else listen();
 }
 
-function createSynth() {
-  const context = new AudioContext();
+function createPianoPlayer() {
+  const context = new AudioContext({ sampleRate: SAMPLE_RATE });
   const output = context.createGain();
-  const filter = context.createBiquadFilter();
-  output.gain.value = SYNTH_VOLUME;
-  filter.type = 'lowpass';
-  filter.frequency.value = 1800;
-  output.connect(filter).connect(context.destination);
+  output.gain.value = 0;
+  output.connect(context.destination);
+  const writeUntil = createPiano(context, output);
+  let timer;
+  let suspending;
 
-  let chord = 0;
-  let nextStart = context.currentTime + 0.1;
-  const schedule = () => {
-    if (nextStart > context.currentTime + 2) return;
-    CHORDS[chord % CHORDS.length].forEach((frequency) => playNote(context, output, {
-      frequency, start: nextStart, length: CHORD_SECONDS + 3, peak: 0.3, attack: 2.5, type: 'triangle',
-    }));
-    [1, 3.5, 6].forEach((offset) => playNote(context, output, {
-      frequency: CHIMES[Math.floor(Math.random() * CHIMES.length)],
-      start: nextStart + offset, length: 3.5, peak: 0.2, attack: 0.02,
-    }));
-    chord += 1;
-    nextStart += CHORD_SECONDS;
+  const fadeTo = (level, seconds) => {
+    const { gain } = output;
+    const { value } = gain;
+    gain.cancelScheduledValues(context.currentTime);
+    gain.setValueAtTime(value, context.currentTime);
+    gain.setTargetAtTime(level, context.currentTime, seconds / 3);
   };
-  schedule();
-  const timer = setInterval(schedule, 500);
+  const begin = () => {
+    clearInterval(timer);
+    const write = () => writeUntil(context.currentTime + 2);
+    write();
+    timer = setInterval(write, 500);
+    fadeTo(VOLUME, 2.5);
+    report(true);
+  };
+  context.onstatechange = () => {
+    if (context.state === 'running') begin();
+    else report(false);
+  };
+
   return {
-    play: () => context.resume(),
-    pause: () => context.suspend(),
-    stop: () => { clearInterval(timer); context.close(); },
+    play() {
+      clearTimeout(suspending);
+      if (context.state === 'running') begin();
+      else context.resume().catch(() => {});
+    },
+    pause() {
+      clearTimeout(suspending);
+      clearInterval(timer);
+      fadeTo(0, FADE_OUT_MS / 1000);
+      suspending = setTimeout(() => context.suspend(), FADE_OUT_MS);
+    },
   };
 }
 
-function createTrack() {
+function createTrackPlayer() {
   const audio = new Audio(TRACK);
   audio.loop = true;
-  audio.volume = TRACK_VOLUME;
-  return { play: () => audio.play().catch(() => {}), pause: () => audio.pause(), stop: () => audio.pause() };
+  audio.volume = VOLUME;
+  audio.addEventListener('playing', () => report(true));
+  audio.addEventListener('pause', () => report(false));
+  return { play: () => audio.play().catch(() => {}), pause: () => audio.pause() };
 }
 
 /** The host answers unknown addresses with the home page, so check the type as well as the status. */
 async function hasTrack() {
   try {
     const response = await fetch(TRACK, { method: 'HEAD' });
-    return response.ok && response.headers.get('content-type')?.startsWith('audio/');
+    return response.ok && Boolean(response.headers.get('content-type')?.startsWith('audio/'));
   } catch {
     return false;
   }
 }
 
-async function start() {
-  const useTrack = await hasTrack();
-  // It may have been switched off again, or started twice, while the check was running.
-  if (!music.get() || player) return;
-  player = useTrack ? createTrack() : createSynth();
-  if (!document.hidden) player.play();
+// Undefined until the check is back. Asked once, early, so a tap can start the sound at once: Safari
+// ignores a start that comes later than the tap.
+let trackFound;
+
+function play() {
+  if (!wanted || document.hidden || trackFound === undefined) return;
+  try {
+    player ??= trackFound ? createTrackPlayer() : createPianoPlayer();
+    player.play();
+  } catch {
+    // No sound in this browser; the site works the same without it.
+    stopListening();
+  }
 }
 
+// Chrome can start the waiting sound by itself as the speaker button is pressed, before the click
+// arrives. So the click goes by what the button showed when it was pressed.
+let shownWhenPressed = null;
+['pointerdown', 'keydown'].forEach((name) => window.addEventListener(name, (event) => {
+  shownWhenPressed = onSpeakerButton(event) ? playing.get() : null;
+}, { capture: true, passive: true }));
+
 export function toggleMusic() {
-  music.set(!music.get());
-  save(STORAGE_KEY, music.get() ? 'on' : 'off');
-  if (music.get()) {
-    start();
+  wanted = !(shownWhenPressed ?? playing.get());
+  shownWhenPressed = null;
+  save(STORAGE_KEY, wanted ? 'on' : 'off');
+  if (wanted) {
+    play();
   } else {
-    player?.stop();
-    player = null;
+    report(false);
+    player?.pause();
   }
 }
 
 // Never leave music running behind another tab or a locked phone.
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) player?.pause();
-  else player?.play();
+  else play();
 });
 
-// Someone who left it on hears it again only after they tap or press a key, never on page load.
-if (music.get()) {
-  const resume = (event) => {
-    window.removeEventListener('click', resume);
-    window.removeEventListener('keydown', resume);
-    if (!event.target.closest?.('[data-music-toggle]')) start();
-  };
-  window.addEventListener('click', resume);
-  window.addEventListener('keydown', resume);
-}
+if (wanted) listen();
+hasTrack().then((found) => {
+  trackFound = found;
+  play();
+});

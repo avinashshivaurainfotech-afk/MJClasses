@@ -13,7 +13,7 @@ export const bands = [
     label: '1st to 4th',
     stage: 'FOUNDATION YEARS',
     tone: 'sun',
-    tags: ['SSC', 'CBSE'],
+    tags: ['SSC', 'CBSE', 'ICSE'],
     image: primaryStudent,
     alt: 'Smiling young school student holding notebooks',
     summary: 'Interactive learning, personal attention and strong conceptual foundations.',
@@ -37,9 +37,9 @@ export const bands = [
     label: '5th to 10th',
     stage: 'SCHOOL YEARS',
     tone: 'sky',
-    tags: ['SSC', 'CBSE'],
+    tags: ['SSC', 'CBSE', 'ICSE'],
     image: schoolStudent,
-    alt: 'Smiling Indian school student with glasses holding an open book',
+    alt: 'Smiling school student with a backpack, holding an open book',
     summary: 'Strengthen academic concepts, build confidence and prepare for school examinations.',
     title: ['Clear concepts.', 'Confident exams.'],
     intro: 'Subjects get deeper each year. We strengthen the basics, connect new topics to what students already know and prepare them step by step for school and board exams.',
@@ -98,4 +98,4 @@ export const classOptions = [
   'Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5', 'Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10',
   '11th', '12th', SANSKAR,
 ];
-export const boardOptions = ['SSC', 'CBSE', 'Science', 'Commerce', 'Not sure'];
+export const boardOptions = ['SSC', 'CBSE', 'ICSE', 'Science', 'Commerce', 'Not sure'];

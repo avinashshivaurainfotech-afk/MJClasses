@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { business } from '../config/site.js';
-import { t } from '../i18n/index.js';
+import { formatNumber, t } from '../i18n/index.js';
 import { whatsappLink } from '../whatsapp.js';
 import { Brand, navLinks } from './Header.jsx';
 import Icon from './Icon.jsx';
@@ -33,7 +33,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="footer-end">
-        <span>© {new Date().getFullYear()} {t('M J Classes Kharadi. All Rights Reserved.')}</span>
+        <span>© {formatNumber(new Date().getFullYear(), { useGrouping: false })} {t('M J Classes Kharadi. All Rights Reserved.')}</span>
         <span>{t('Made with')} <span role="img" aria-label={t('love')}>❤️</span> {t('by')} <a href="https://www.shivaurainfotech.com/" target="_blank" rel="noreferrer">ShivAura Infotech, Pune</a></span>
       </div>
     </footer>

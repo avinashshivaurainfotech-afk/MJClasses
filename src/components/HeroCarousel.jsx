@@ -6,11 +6,28 @@ import { slides } from '../data/hero.js';
 import { t } from '../i18n/index.js';
 import { whatsappLink } from '../whatsapp.js';
 import { useEnquiry } from './Enquiry.jsx';
+import Icon from './Icon.jsx';
 import { SplitHeading, WhatsAppButton } from './ui.jsx';
 
 const AUTOPLAY_MS = 6500;
 const SWIPE_DISTANCE = 60;
 const SWIPE_VELOCITY = 400;
+// The logo intro covers the page for about this long on the first visit.
+const INTRO_MS = 950;
+
+// The text of a slide rises in line by line once the slide is showing. A slide that leaves keeps its
+// text until it is out of sight. The photo never turns transparent, so the page does not load blank.
+const EASE = [0.22, 1, 0.36, 1];
+const AFTER_EXIT = { duration: 0, delay: 0.65 };
+const copyMotion = { hide: {}, show: { transition: { delayChildren: 0.12, staggerChildren: 0.08 } } };
+const lineMotion = {
+  hide: { opacity: 0, y: 22, transition: AFTER_EXIT },
+  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: EASE } },
+};
+const visualMotion = {
+  hide: { y: 16, scale: 0.97, transition: AFTER_EXIT },
+  show: { y: 0, scale: 1, transition: { duration: 0.8, ease: EASE } },
+};
 
 function SlideAction({ action, className }) {
   const openEnquiry = useEnquiry();
@@ -23,7 +40,8 @@ function SlideAction({ action, className }) {
   );
 }
 
-function Slide({ slide, index, active }) {
+function Slide({ slide, index, active, entered }) {
+  const state = active && entered ? 'show' : 'hide';
   return (
     <div
       className="hero-slide"
@@ -33,29 +51,32 @@ function Slide({ slide, index, active }) {
       inert={!active}
     >
       <div className="wrap hero">
-        <div>
-          <div className="eyebrow eyebrow--pill">{t(slide.eyebrow)}</div>
-          <SplitHeading as={index === 0 ? 'h1' : 'h2'} className="hero-title" text={slide.title} />
-          <p className="lead">{t(slide.lead)}</p>
-          <div className="actions">
+        <motion.div variants={copyMotion} initial={false} animate={state}>
+          <motion.div className="hero-pills" variants={lineMotion}>
+            <div className="eyebrow eyebrow--pill">{t(slide.eyebrow)}</div>
+            {slide.boards && <div className="board-pill"><Icon name="tick" />{t('SSC · CBSE · ICSE')}</div>}
+          </motion.div>
+          <motion.div variants={lineMotion}><SplitHeading as={index === 0 ? 'h1' : 'h2'} className="hero-title" text={slide.title} /></motion.div>
+          <motion.p className="lead" variants={lineMotion}>{t(slide.lead)}</motion.p>
+          <motion.div className="actions" variants={lineMotion}>
             <SlideAction action={slide.primary} className="btn btn--primary btn--large" />
             <SlideAction action={slide.secondary} className="btn btn--outline btn--large" />
-          </div>
+          </motion.div>
           {slide.facts && (
-            <ul className="hero-facts" aria-label={t('At a glance')}>
+            <motion.ul className="hero-facts" variants={lineMotion} aria-label={t('At a glance')}>
               {slide.facts.map(([title, detail]) => (
                 <li key={title}><b>{t(title)}</b><span>{t(detail)}</span></li>
               ))}
-            </ul>
+            </motion.ul>
           )}
-        </div>
-        <div className="hero-visual">
-          <img className="hero-photo" src={slide.image} alt={t(slide.alt)} draggable="false" fetchPriority={index === 0 ? 'high' : 'low'} />
+        </motion.div>
+        <motion.div className="hero-visual" variants={visualMotion} initial={false} animate={state}>
+          <img className="hero-photo" style={{ '--ratio': slide.ratio }} src={slide.image} alt={t(slide.alt)} draggable="false" fetchPriority={index === 0 ? 'high' : 'low'} />
           <div className="hero-note">
-            <img src={seal} alt="" width="56" height="56" />
+            <img src={seal} alt="" width="50" height="50" />
             <p><b>{t(slide.note)}</b><small>{t('LEARN · THINK · PROGRESS')}</small></p>
           </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   );
@@ -67,10 +88,16 @@ export default function HeroCarousel() {
   const [stopped, setStopped] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
+  const [entered, setEntered] = useState(false);
   const dragged = useRef(false);
   const autoplay = !reducedMotion && !stopped;
 
   const show = (next) => setIndex((next + slides.length) % slides.length);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setEntered(true), document.querySelector('.logo-intro') ? INTRO_MS : 0);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     if (!autoplay || hovered || focused) return undefined;
@@ -113,10 +140,10 @@ export default function HeroCarousel() {
           className="hero-track"
           initial={false}
           animate={{ x: `${index * -100}%` }}
-          transition={reducedMotion ? { duration: 0 } : { duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          transition={reducedMotion ? { duration: 0 } : { duration: 0.65, ease: EASE }}
         >
           {slides.map((slide, position) => (
-            <Slide key={slide.name} slide={slide} index={position} active={position === index} />
+            <Slide key={slide.name} slide={slide} index={position} active={position === index} entered={entered} />
           ))}
         </motion.div>
       </motion.div>

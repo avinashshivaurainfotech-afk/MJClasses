@@ -4,13 +4,14 @@ import { SANSKAR } from './bands.js';
 
 export const courses = [
   {
-    name: 'Classes 1–4 SSC and CBSE',
+    name: 'Classes 1–4 SSC, CBSE & ICSE',
     category: 'School Education',
     description: 'Reading, writing, numbers and good study habits for young learners.',
     to: '/courses/classes-1-4',
-    tags: ['SSC', 'CBSE'],
+    tags: ['SSC', 'CBSE', 'ICSE'],
     tone: 'sun',
     icon: 'book',
+    featured: true,
   },
   {
     name: 'Classes 5–10 SSC',
@@ -30,6 +31,16 @@ export const courses = [
     tags: ['CBSE'],
     tone: 'sky',
     icon: 'globe',
+    featured: true,
+  },
+  {
+    name: 'Classes 5–10 ICSE',
+    category: 'School Education',
+    description: 'School subject support for ICSE learners, with practice in clear, detailed answers.',
+    to: '/courses/classes-5-10',
+    tags: ['ICSE'],
+    tone: 'lilac',
+    icon: 'bulb',
     featured: true,
   },
   {
@@ -63,4 +74,4 @@ export const courses = [
   },
 ];
 
-export const courseFilters = ['All', 'SSC', 'CBSE', 'Science', 'Commerce', 'Sanskar'];
+export const courseFilters = ['All', 'SSC', 'CBSE', 'ICSE', 'Science', 'Commerce', 'Sanskar'];

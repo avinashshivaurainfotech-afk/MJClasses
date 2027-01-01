@@ -13,9 +13,10 @@ const fillPage = (html, { path, title, description }) =>
     .replaceAll('{{PAGE_URL}}', pageUrl(path));
 
 const robots = `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`;
+const buildDate = new Date().toISOString().slice(0, 10);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map(({ path }) => `  <url><loc>${pageUrl(path)}</loc></url>`).join('\n')}
+${pages.map(({ path }) => `  <url><loc>${pageUrl(path)}</loc><lastmod>${buildDate}</lastmod></url>`).join('\n')}
 </urlset>
 `;
 

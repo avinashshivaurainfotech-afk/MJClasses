@@ -14,11 +14,11 @@ export default function Faculty() {
       <section className="wrap section faculty-grid">
         {faculty.map((person, index) => (
           <Reveal as="article" lift className="faculty-card" key={person.name} delay={index * 0.08}>
-            <div className="photo-frame"><img src={person.photo} alt={t(person.alt)} width="1103" height="1426" /></div>
+            <div className="photo-frame photo-frame--portrait"><img src={person.photo} alt={t(person.alt)} width="1103" height="1426" /></div>
             <div className="faculty-copy">
               <div className="eyebrow">{t(person.role)}</div>
               <h2>{t(person.name)}</h2>
-              <p className="badge">{t(person.experience)}</p>
+              <p className="badge">{t(person.highlight)}</p>
               <p>{t(person.bio)}</p>
               {person.quote && <blockquote>{t(person.quote)}</blockquote>}
               {person.subjects && <ul className="tags tone-sky">{person.subjects.map((subject) => <li key={subject}>{t(subject)}</li>)}</ul>}

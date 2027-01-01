@@ -1,26 +1,27 @@
-// PHOTO SLOT: to change a photo, replace the file in public/assets/ (portrait, about 1100 x 1400 px,
+// PHOTO SLOT: to change a photo, replace the file in public/assets/ (portrait, about 1100 x 1400 px, WebP,
 // same file name). To add a teacher, add an entry here and a photo in public/assets/.
+// `highlight` is the line that stands out beside the name: experience or qualifications.
 export const faculty = [
   {
     name: 'Dr. Madhavi Jadhav',
     role: 'Founder – M J Classes, Kharadi',
-    experience: '18+ Years of Teaching Experience',
-    photo: '/assets/dr-madhavi-jadhav.jpeg',
+    highlight: '18+ Years of Teaching Experience',
+    photo: '/assets/dr-madhavi-jadhav.webp',
     alt: 'Portrait of Dr. Madhavi Jadhav',
     bio: 'With a deep passion for teaching, Dr. Madhavi Jadhav guides students with personal attention and a belief in each learner’s potential.',
     quote: 'Every child has the potential to achieve something wonderful when given the right guidance, encouragement and opportunities.',
     more: '/about',
   },
   {
-    // PLACEHOLDER: everything here except the name and photo is sample text. Replace it, and the
-    // matching Marathi in src/i18n/mr.js, once Shubham Gholap confirms the details.
-    name: 'Shubham Gholap',
-    role: 'Faculty — Mathematics & Science',
-    experience: 'Concept-First Teaching',
-    photo: '/assets/shubham-gholap.jpeg',
-    alt: 'Portrait of Shubham Gholap',
-    bio: 'Shubham Gholap explains the concept first and the formula second. With regular doubt-solving and friendly guidance, school and junior college students grow sure of every step.',
-    subjects: ['Mathematics', 'Science', 'Exam Prep', 'Doubt-Solving'],
+    // OWNER TO REVIEW: the name and qualifications are confirmed. `bio` and `subjects` are draft
+    // wording; edit them here and in src/i18n/mr.js.
+    name: 'Mr. Shubham Gholap',
+    role: 'Faculty – M J Classes, Kharadi',
+    highlight: 'B.E. Mechanical | M.A. Economics',
+    photo: '/assets/shubham-gholap.webp',
+    alt: 'Portrait of Mr. Shubham Gholap',
+    bio: 'Mr. Shubham Gholap mentors students with a focus on conceptual clarity, structured exam preparation and analytical thinking. With a background in engineering and economics, he helps learners connect ideas, plan their studies and ask questions with confidence.',
+    subjects: ['Conceptual Clarity', 'Structured Exam Prep', 'Economics & Analytical Thinking', 'Student Mentoring'],
   },
 ];
 

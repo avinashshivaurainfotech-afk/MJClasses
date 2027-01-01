@@ -29,7 +29,7 @@ function TickerGroup({ copy = false }) {
   return (
     <div className="ticker-group" aria-hidden={copy || undefined}>
       <span>{t('LEARN · THINK · PROGRESS')}</span>
-      <span>{t('Admissions Open')}</span>
+      <span>{t(`Admissions Open ${business.session}`)}</span>
       <span>{t(business.days)} · {t(business.hours)}</span>
       <a href={`tel:${business.tel}`} tabIndex={copy ? -1 : undefined}>{t('Call')} {business.phone}</a>
       <span>{t('Kharadi, Pune')}</span>

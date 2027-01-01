@@ -3,7 +3,7 @@ import DemoBanner from '../components/DemoBanner.jsx';
 import SanskarTopics from '../components/SanskarTopics.jsx';
 import { SectionHead, SplitHeading, TickList } from '../components/ui.jsx';
 import { SANSKAR } from '../data/bands.js';
-import { sanskarApproach, sanskarImage, sanskarValues } from '../data/sanskar.js';
+import { sanskarApproach, sanskarPhoto, sanskarValues } from '../data/sanskar.js';
 import { t } from '../i18n/index.js';
 
 export default function Sanskar() {
@@ -15,8 +15,8 @@ export default function Sanskar() {
         eyebrow="NEW FOR CHILDREN"
         title={['Good habits.', 'Strong values.']}
         intro="Alongside school studies, children learn good habits, respect for elders and the prayers and traditions many families hold dear."
-        image={sanskarImage.src}
-        alt={sanskarImage.alt}
+        image={sanskarPhoto.src}
+        alt={sanskarPhoto.alt}
       />
       <section className="wrap section">
         <SectionHead eyebrow="SYLLABUS HIGHLIGHTS" title={['Seven things', 'children learn.']}>

@@ -42,7 +42,7 @@ export default function CourseDetail() {
       <TeachingAndBatch
         course={band.name}
         approach={band.approach}
-        extra={[[band.slug === 'classes-11-12' ? 'Streams' : 'Boards', band.slug === 'classes-11-12' ? 'Science and Commerce' : 'SSC and CBSE']]}
+        extra={[[band.slug === 'classes-11-12' ? 'Streams' : 'Boards', band.slug === 'classes-11-12' ? 'Science and Commerce' : 'SSC, CBSE & ICSE']]}
       />
       <DemoBanner course={band.name} />
       <section className="wrap section">

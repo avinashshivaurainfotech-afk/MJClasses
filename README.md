@@ -42,7 +42,7 @@ Run `npm run format` to format the project files with Prettier.
 
 ## Contact details and domain
 
-Phone, WhatsApp, address, days, hours, map and Instagram live in `src/config/site.js`. Change them
+Phone, WhatsApp, address, the admission year (`session`), days, hours, map and Instagram live in `src/config/site.js`. Change them
 there and every page, WhatsApp link and Marathi translation follows.
 
 To move to the owner's domain, change `SITE_URL` in the same file (no slash at the end) and rebuild.
@@ -68,8 +68,10 @@ reduced motion see a still sky.
 
 ## Background music
 
-Music is off until a visitor presses the speaker button. A soft tune is generated in the browser by
-default. To use your own, add a licensed track as `public/audio/ambient.mp3` and rebuild.
+Music is on by default. Most browsers block sound until the visitor taps, clicks or presses a key, so it
+fades in then; the speaker button shows whether it is playing, and a visitor's choice to mute is
+remembered. The built-in tune is a soft piano (`src/lib/piano.js`). To use your own, add a licensed track
+as `public/audio/ambient.mp3` and rebuild. The volume of both is `VOLUME` in `src/lib/ambientMusic.js`.
 
 ## Enquiries and Firebase
 
@@ -80,7 +82,8 @@ saving enquiries to Firestore are written there. Nothing is stored today.
 
 | File | Used for |
 | --- | --- |
-| `public/assets/dr-madhavi-jadhav.jpeg`, `shubham-gholap.jpeg` | Teachers on the Home and Faculty pages, and the founder on About (portrait, about 1100 x 1400 px). Text is in `src/data/faculty.js` |
-| `public/images/sanskar/*.webp` | Sanskar Classes pictures (16:10), listed in `src/data/sanskar.js`. They are the images in `assets/01-…08-` with the white edges cropped off |
-| `assets/goal-classes-1-4.webp`, `goal-classes-5-10.webp`, `goal-commerce-young-adult.webp` | Class cards, class pages and the demo banner |
+| `public/assets/dr-madhavi-jadhav.webp`, `shubham-gholap.webp` | Teachers on the Home and Faculty pages, and the founder on About (portrait, about 1100 x 1400 px; the full-quality JPEGs are in `assets/originals/`). Text is in `src/data/faculty.js` |
+| `public/images/sanskar/sanskar-values-for-life.webp` | Wide photo (16:9, 1600 x 901 px) on the Home page, in its banner, and at the top of Sanskar Classes |
+| `public/images/sanskar/01-…08-*.webp` | Sanskar Classes pictures (16:10), listed in `src/data/sanskar.js`. They are the images in `assets/01-…08-` with the white edges cropped off |
+| `assets/goal-classes-1-4.webp`, `goal-classes-5-10.webp`, `goal-commerce-young-adult.webp` | Class cards (16:10, at least 800 x 520 px, with a little space above the head), class pages and the demo banner |
 | `assets/student-hub-classroom.webp`, `mj-hero-student.webp` | Home page banners |

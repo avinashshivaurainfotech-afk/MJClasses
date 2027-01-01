@@ -23,12 +23,12 @@
 }
 
 /* Clouds: --rest is where each one sits when motion is turned off. */
-.sky-cloud { position: absolute; top: var(--y); left: 0; width: var(--w); opacity: var(--o); fill: #fff; -webkit-mask: linear-gradient(#000 40%, #0005); mask: linear-gradient(#000 40%, #0005); animation: sky-drift var(--time) linear var(--from) infinite; }
-.sky-cloud:nth-of-type(1) { --w: 300px; --y: 16%; --o: .85; --time: 120s; --from: -30s; --rest: 4vw; }
-.sky-cloud:nth-of-type(2) { --w: 190px; --y: 34%; --o: .7; --time: 170s; --from: -95s; --rest: 46vw; }
-.sky-cloud:nth-of-type(3) { --w: 380px; --y: 58%; --o: .75; --time: 95s; --from: -62s; --rest: 68vw; }
-.sky-cloud:nth-of-type(4) { --w: 150px; --y: 22%; --o: .6; --time: 200s; --from: -150s; --rest: 80vw; }
-.sky-cloud:nth-of-type(5) { --w: 260px; --y: 76%; --o: .65; --time: 140s; --from: -20s; --rest: 20vw; }
+.sky-cloud { position: absolute; top: var(--y); left: 0; width: var(--w); opacity: var(--o); fill: #fff; -webkit-mask: linear-gradient(#000 40%, #0005); mask: linear-gradient(#000 40%, #0005); animation: sky-drift calc(var(--time) * var(--pace, 1)) linear calc(var(--from) * var(--pace, 1)) infinite; }
+.sky-cloud:nth-of-type(1) { --w: 300px; --y: 16%; --o: .85; --time: 70s; --from: -18s; --rest: 4vw; }
+.sky-cloud:nth-of-type(2) { --w: 190px; --y: 34%; --o: .7; --time: 100s; --from: -56s; --rest: 46vw; }
+.sky-cloud:nth-of-type(3) { --w: 380px; --y: 58%; --o: .75; --time: 56s; --from: -37s; --rest: 68vw; }
+.sky-cloud:nth-of-type(4) { --w: 150px; --y: 22%; --o: .6; --time: 118s; --from: -88s; --rest: 80vw; }
+.sky-cloud:nth-of-type(5) { --w: 260px; --y: 76%; --o: .65; --time: 82s; --from: -12s; --rest: 20vw; }
 @keyframes sky-drift {
   from { transform: translateX(-400px); }
   to { transform: translateX(105vw); }
@@ -37,14 +37,15 @@
 /* The sun and moon share one place: the upper right, below the header and clear of the headline. */
 .sky-sun, .sky-moon { position: absolute; top: 14px; right: max(12px, calc(50vw - 690px)); display: grid; width: var(--orb); height: var(--orb); place-items: center; }
 .sky-sun::before, .sky-moon::before { content: ''; position: absolute; inset: -80%; border-radius: 50%; }
-.sky-sun::before { background: radial-gradient(closest-side, #ffe08ab3, #ffe9ae59 45%, transparent); animation: sky-glow 7s ease-in-out infinite alternate; }
+.sky-sun::before { background: radial-gradient(closest-side, #ffe08ab3, #ffe9ae59 45%, transparent); animation: sky-glow 3.6s ease-in-out infinite alternate; }
 .sky-sun::after { content: ''; position: absolute; width: 50%; height: 50%; border-radius: 50%; background: radial-gradient(circle at 38% 35%, #fff3bd, #ffd25a 70%, #ffc23a); }
-.sky-sun svg { position: absolute; width: 100%; height: 100%; fill: #ffcf5c; animation: sky-turn 120s linear infinite; }
+.sky-sun svg { position: absolute; width: 100%; height: 100%; fill: #ffcf5c; animation: sky-turn 75s linear infinite; }
 @keyframes sky-turn { to { transform: rotate(1turn); } }
-@keyframes sky-glow { from { opacity: .7; } }
+@keyframes sky-glow { from { opacity: .6; transform: scale(.9); } to { transform: scale(1.06); } }
+@keyframes sky-float { from { transform: translateY(-5px) rotate(-5deg); } to { transform: translateY(6px) rotate(4deg); } }
 
-.sky-moon::before { background: radial-gradient(closest-side, #cfdcff52, #9db4f51f 50%, transparent); animation: sky-glow 9s ease-in-out infinite alternate; }
-.sky-moon .icon { position: relative; width: 54%; height: 54%; color: #f7efcf; }
+.sky-moon::before { background: radial-gradient(closest-side, #cfdcff52, #9db4f51f 50%, transparent); animation: sky-glow 4.4s ease-in-out infinite alternate; }
+.sky-moon .icon { position: relative; width: 54%; height: 54%; color: #f7efcf; animation: sky-float 5.5s ease-in-out infinite alternate; }
 
 /* Beside a photo they fit the page margin, or the gap before the photo when there is no margin. */
 @media (min-width: 861px) {
@@ -56,30 +57,61 @@
   .sky[data-photo] :is(.sky-sun, .sky-moon) { right: calc((50vw - 600px - var(--orb)) / 2); }
   .sky[data-photo] .sky-moon .icon { width: 66%; height: 66%; }
 }
+/* The home page (level "vivid") is 1280px wide, so its margin is large enough only on wider screens. */
+@media (min-width: 1340px) and (max-width: 1459px) {
+  .sky[data-level='vivid'] { --orb: 96px; }
+  .sky[data-level='vivid'] :is(.sky-sun, .sky-moon) { right: calc(50% + 6px); }
+}
+@media (min-width: 1460px) {
+  .sky[data-level='vivid'] { --orb: clamp(80px, 50vw - 644px, 150px); }
+  .sky[data-level='vivid'] :is(.sky-sun, .sky-moon) { right: calc((50vw - 640px - var(--orb)) / 2); }
+}
 
 /* Its left end comes down in the gap between the headline and the picture. */
-.sky-rainbow { position: absolute; top: 18px; left: 50%; width: 860px; opacity: .42; fill: none; stroke-width: 7.4; -webkit-mask: linear-gradient(#000 35%, transparent 96%); mask: linear-gradient(#000 35%, transparent 96%); }
+.sky-rainbow { position: absolute; top: 18px; left: 50%; width: 860px; --bow: .44; opacity: var(--bow); fill: none; stroke-width: 7.4; -webkit-mask: linear-gradient(#000 35%, transparent 96%); mask: linear-gradient(#000 35%, transparent 96%); animation: sky-shimmer 5s ease-in-out infinite alternate; }
+@keyframes sky-shimmer { from { opacity: calc(var(--bow) * .7); transform: translateY(7px); } to { opacity: calc(var(--bow) * 1.1); transform: translateY(-3px); } }
 
-.sky-stars { position: absolute; width: 100%; height: 100%; fill: #e9efff; }
-.sky-star { position: absolute; width: var(--size); height: var(--size); border-radius: 50%; background: #fff; box-shadow: 0 0 6px 1px #cfe0ff80; animation: sky-twinkle 4.2s ease-in-out var(--wait) infinite alternate; }
-@keyframes sky-twinkle { from { opacity: .15; } }
+/* Night. The two star fields take turns, and each single star has its own pace. */
+.sky-stars { position: absolute; width: 100%; height: 100%; fill: #e9efff; animation: sky-field 4.6s ease-in-out infinite alternate; }
+.sky-stars + .sky-stars { animation-delay: -4.6s; }
+@keyframes sky-field { from { opacity: .35; } }
+.sky-star { position: absolute; width: var(--size); height: var(--size); border-radius: 50%; background: #fff; box-shadow: 0 0 6px 1px #cfe0ff80; animation: sky-twinkle var(--time) ease-in-out var(--wait) infinite alternate; }
+.sky-star--bright { box-shadow: 0 0 5px 1px #fff9, 0 0 14px 4px #a9c4ff66; }
+@keyframes sky-twinkle { from { opacity: .12; transform: scale(.6); } to { transform: scale(1.15); } }
 
-/* One short streak in each 15 second round. */
-.sky-shooting-star { position: absolute; top: 12%; left: 62%; width: 130px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #fff, transparent); opacity: 0; animation: sky-shoot 15s linear 5s infinite; }
+/* A faint band of light and three thin clouds, high up and barely there. */
+.sky-aurora { position: absolute; top: -6%; right: -15%; left: -15%; height: 58%; background: radial-gradient(38% 46% at 32% 42%, #4fd1c529, transparent), radial-gradient(42% 50% at 68% 34%, #8f7ff033, transparent); animation: sky-aurora 11s ease-in-out infinite alternate; }
+@keyframes sky-aurora { from { opacity: .55; transform: translateX(-7%) scaleY(.85); } to { transform: translateX(7%) scaleY(1.12); } }
+.sky-mist { position: absolute; inset: 0; }
+.sky-mist .sky-cloud { fill: #a9bcf2; -webkit-mask: linear-gradient(#000 30%, transparent 96%); mask: linear-gradient(#000 30%, transparent 96%); }
+.sky-mist .sky-cloud:nth-of-type(1) { --w: 340px; --y: 9%; --o: .13; --time: 88s; --from: -24s; --rest: 10vw; }
+.sky-mist .sky-cloud:nth-of-type(2) { --w: 240px; --y: 27%; --o: .1; --time: 112s; --from: -70s; --rest: 48vw; }
+.sky-mist .sky-cloud:nth-of-type(3) { --w: 420px; --y: 40%; --o: .09; --time: 100s; --from: -52s; --rest: 64vw; }
+
+/* Two streaks share a 15 second round, so one passes about every 7 or 8 seconds. */
+.sky-shooting-star { --tilt: -24deg; position: absolute; top: 12%; left: 62%; width: 150px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #fff, #cfe0ffb3 30%, transparent); opacity: 0; animation: sky-shoot 15s linear 2.5s infinite; }
+.sky-shooting-star + .sky-shooting-star { --tilt: -38deg; top: 5%; left: 90%; width: 120px; animation-delay: 10s; }
 @keyframes sky-shoot {
-  0% { opacity: 0; transform: rotate(-24deg) translateX(0); }
-  1.500% { opacity: .85; }
-  7%, 100% { opacity: 0; transform: rotate(-24deg) translateX(-480px); }
+  0% { opacity: 0; transform: rotate(var(--tilt)) translateX(0); }
+  1% { opacity: 1; }
+  4% { opacity: 1; }
+  6.500%, 100% { opacity: 0; transform: rotate(var(--tilt)) translateX(-560px); }
 }
 
 @media (max-width: 760px) {
   .sky-top { height: 460px; }
-  .sky-cloud { width: calc(var(--w) * .6); }
-  .sky-cloud:nth-of-type(n + 4), .sky-star:nth-of-type(n + 10), .sky-stars circle:nth-child(n + 31) { display: none; }
+  /* Phones are narrower, so a shorter trip time keeps the clouds visibly moving. */
+  .sky-cloud { --pace: .7; width: calc(var(--w) * .6); }
+  .sky-cloud:nth-of-type(n + 4), .sky-star:nth-of-type(n + 17), .sky-stars circle:nth-child(n + 19) { display: none; }
   .sky { --orb: 68px; }
   .sky-sun, .sky-moon { top: 2px; right: -20px; }
   .sky-moon { right: 0; }
-  .sky-rainbow { top: 40px; left: 24%; width: 460px; opacity: .25; }
+  .sky-rainbow { top: 40px; left: 24%; width: 460px; --bow: .26; }
+}
+/* Narrow phones: clear of the welcome line, which is nearly as wide as the screen. */
+@media (max-width: 389px) {
+  .sky[data-level='vivid'] { --orb: 54px; }
+  .sky[data-level='vivid'] .sky-moon { top: 0; right: -14px; }
 }
 /* The narrowest phones: small enough to stay clear of the longest breadcrumb. */
 @media (max-width: 359px) {

@@ -9,7 +9,7 @@ export default function About() {
   return (
     <>
       <PageHead eyebrow="ABOUT MJ CLASSES · KHARADI" title={['Learning with care.', 'Growing with purpose.']}>
-        Academic guidance and cultural learning that help every student grow with knowledge, confidence and character.
+        Academic guidance for SSC, CBSE & ICSE students, and cultural learning, to help everyone grow with knowledge, confidence and character.
       </PageHead>
       <section className="wrap section about-cards">
         <Reveal as="article" className="tone-sky">
@@ -26,7 +26,7 @@ export default function About() {
       <section className="wrap section section--flush about-story">
         <aside className="person-card">
           <img src={founder.photo} alt={t(founder.alt)} width="1103" height="1426" />
-          <div><strong>{t(founder.name)}</strong><span>{t(founder.role)}</span><b>{t(founder.experience)}</b></div>
+          <div><strong>{t(founder.name)}</strong><span>{t(founder.role)}</span><b>{t(founder.highlight)}</b></div>
         </aside>
         <div>
           <div className="eyebrow">{t('OUR STORY')}</div>

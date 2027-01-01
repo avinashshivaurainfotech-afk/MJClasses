@@ -103,7 +103,9 @@ html[lang='mr'] .hero-title em { font-size: 1.12em; }
 html[lang='mr'] h2.script-first { font-size: clamp(28px, 3.4vw, 42px); }
 html[lang='mr'] blockquote { font-size: 21px; line-height: 1.6; }
 
-.wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+/* The home page is a little wider, in line with the header. */
+.home, .footer { --wrap: 1280px; }
+.wrap { width: min(var(--wrap, 1200px), 100% - 48px); margin-inline: auto; }
 .section { padding-block: clamp(52px, 6.5vw, 88px); }
 .section--flush { padding-top: 0; }
 .section-head { max-width: 680px; margin-bottom: 32px; }
@@ -111,14 +113,18 @@ html[lang='mr'] blockquote { font-size: 21px; line-height: 1.6; }
 .section-more { margin-top: 28px; }
 .split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(28px, 5vw, 72px); }
 .split--top { align-items: start; }
+.split--photo { grid-template-columns: 1.2fr 1fr; gap: clamp(28px, 4vw, 56px); }
 
 /* Pictures sit in a frame that clips the slow zoom. The warm edge and slight dimming calm them at night. */
 .photo-frame { position: relative; overflow: hidden; border-radius: 16px; background: var(--sky-soft); }
 .photo-frame img { width: 100%; height: 100%; object-fit: cover; transition: scale .6s cubic-bezier(.2, .7, .3, 1); }
 .photo-frame::after { content: ''; position: absolute; inset: 0; border: 1px solid #0b2a5b1a; border-radius: inherit; }
 article:hover > .photo-frame img { scale: 1.05; }
+/* Portraits are zoomed in on the face and shoulders. */
+.photo-frame--portrait img { object-position: center 15%; transform: scale(1.18); transform-origin: 50% 36%; }
 [data-theme='dark'] .photo-frame::after { border-color: #ffce8a47; }
-[data-theme='dark'] :is(.photo-frame img, .hero-photo, .class-photo, .band-photo img, .person-card img) { filter: brightness(.88) saturate(.94); }
+/* Teachers' portraits are not dimmed: their faces should stay clear. */
+[data-theme='dark'] :is(.photo-frame:not(.photo-frame--portrait) img, .hero-photo, .class-photo, .band-photo img) { filter: brightness(.88) saturate(.94); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -199,7 +205,7 @@ html[lang='mr'] .steps li::before { content: counter(step, devanagari); }
 [data-theme='dark'] .form-status .is-error { color: #ffb4a9; }
 
 @media (max-width: 860px) {
-  .split { grid-template-columns: 1fr; }
+  .split, .split--photo { grid-template-columns: 1fr; }
 }
 @media (max-width: 620px) {
   .wrap { width: calc(100% - 36px); }

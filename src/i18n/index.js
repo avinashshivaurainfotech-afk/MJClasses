@@ -24,8 +24,8 @@ export function useLang() {
   return useSyncExternalStore(subscribe, getLang);
 }
 
-export function formatNumber(value) {
-  return new Intl.NumberFormat(lang === 'mr' ? 'mr-IN-u-nu-deva' : 'en-IN').format(value);
+export function formatNumber(value, options) {
+  return new Intl.NumberFormat(lang === 'mr' ? 'mr-IN-u-nu-deva' : 'en-IN', options).format(value);
 }
 
 /** Translate `text`, then fill in {placeholders} from `values`. */

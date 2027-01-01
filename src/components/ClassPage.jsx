@@ -28,7 +28,7 @@ export function ClassHero({ course, tone, eyebrow, title, intro, tags, image, al
               <button type="button" className="btn btn--outline btn--large" onClick={() => openEnquiry({ purpose: 'demo', course })}>{t('Book a free demo')}</button>
             </div>
           </div>
-          <img className={`class-photo${course === SANSKAR ? ' class-photo--wide' : ''}`} src={image} alt={t(alt)} />
+          <img className={`class-photo${course === SANSKAR ? ' class-photo--wide' : ''}`} src={image} alt={t(alt)} fetchPriority="high" />
         </div>
       </div>
     </div>

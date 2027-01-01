@@ -3,8 +3,6 @@ import { animate, useInView, useReducedMotion } from 'framer-motion';
 import { stats } from '../data/stats.js';
 import { formatNumber, t } from '../i18n/index.js';
 
-const visibleStats = stats.filter((stat) => stat.confirmed || import.meta.env.DEV);
-
 function Counter({ value, suffix = '' }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
@@ -33,12 +31,11 @@ export default function Stats() {
   return (
     <section className="wrap stats" aria-label={t('MJ Classes in numbers')}>
       <ul>
-        {visibleStats.map((stat) => (
+        {stats.map((stat) => (
           <li key={stat.label}>
             <Counter value={stat.value} suffix={stat.suffix} />
             <strong>{t(stat.label)}</strong>
-            <small>{stat.confirmed ? t(stat.detail) : stat.detail}</small>
-            {!stat.confirmed && <mark>To verify</mark>}
+            <small>{t(stat.detail)}</small>
           </li>
         ))}
       </ul>

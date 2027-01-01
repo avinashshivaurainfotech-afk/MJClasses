@@ -1,4 +1,4 @@
-// The animated sky behind every page: clouds, sun and rainbow by day, stars and moon by night.
+// The animated sky behind every page: clouds, sun and rainbow by day, stars, mist and moon by night.
 // Decoration only. ThemeSky.css switches between the two from data-theme on <html>.
 import { useEffect, useState } from 'react';
 import Icon from './Icon.jsx';
@@ -13,8 +13,12 @@ const scatter = (count, offset) => Array.from({ length: count }, (_, index) => (
   y: ((index + offset) * 37.79) % 100,
   size: 1 + ((index * 7) % 5) * 0.35,
 }));
-const stillStars = scatter(64, 3);
-const twinklingStars = scatter(16, 120);
+// Two fields of small stars that brighten in turn, and single stars that twinkle one by one.
+const starFields = [scatter(36, 3), scatter(36, 47)];
+const twinklingStars = scatter(26, 120).map((star, index) => (index % 5 === 0
+  // The few bright ones stay high up, away from most of the text.
+  ? { x: star.x, y: star.y * 0.5, size: 3.6, bright: true }
+  : { ...star, size: star.size + 1.2 }));
 
 function Cloud() {
   return (
@@ -46,13 +50,22 @@ export default function ThemeSky({ path }) {
           <Cloud /><Cloud /><Cloud /><Cloud /><Cloud />
         </div>
         <div className="sky-night">
-          <svg className="sky-stars">
-            {stillStars.map(({ x, y, size }) => <circle key={x} cx={`${x}%`} cy={`${y}%`} r={size / 2} opacity={0.3 + size / 5} />)}
-          </svg>
-          {twinklingStars.map(({ x, y, size }, index) => (
-            <i className="sky-star" key={x} style={{ left: `${x}%`, top: `${y}%`, '--size': `${size + 1.2}px`, '--wait': `${-index * 0.83}s` }} />
+          <div className="sky-aurora" />
+          {starFields.map((stars) => (
+            <svg className="sky-stars" key={stars[0].x}>
+              {stars.map(({ x, y, size }) => <circle key={x} cx={`${x}%`} cy={`${y}%`} r={size / 2} opacity={0.4 + size / 5} />)}
+            </svg>
           ))}
-          <i className="sky-shooting-star" />
+          {twinklingStars.map(({ x, y, size, bright }, index) => (
+            <i
+              className={`sky-star${bright ? ' sky-star--bright' : ''}`}
+              key={x}
+              style={{ left: `${x}%`, top: `${y}%`, '--size': `${size}px`, '--time': `${1.8 + ((index * 5) % 7) * 0.35}s`, '--wait': `${-index * 0.83}s` }}
+            />
+          ))}
+          <div className="sky-mist"><Cloud /><Cloud /><Cloud /></div>
+          <b className="sky-shooting-star" />
+          <b className="sky-shooting-star" />
         </div>
       </div>
       {/* These scroll away with the top of the page, so text never passes over the sun or moon. */}

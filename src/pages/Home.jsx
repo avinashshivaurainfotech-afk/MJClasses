@@ -11,13 +11,13 @@ import { principles } from '../data/about.js';
 import { bands, SANSKAR } from '../data/bands.js';
 import { courses } from '../data/courses.js';
 import { faculty } from '../data/faculty.js';
-import { sanskarImage, sanskarValues } from '../data/sanskar.js';
+import { sanskarPhoto, sanskarValues } from '../data/sanskar.js';
 import { t } from '../i18n/index.js';
 import { whatsappLink } from '../whatsapp.js';
 
 export default function Home() {
   return (
-    <>
+    <div className="home">
       <HeroCarousel />
       <Stats />
 
@@ -33,7 +33,7 @@ export default function Home() {
       <section className="section section--navy">
         <div className="wrap">
           <SectionHead eyebrow="OUR PROGRAMMES" title={['School and junior college,', 'by board and stream.']} />
-          <div className="course-grid course-grid--four">
+          <div className="course-grid">
             {courses.filter((course) => course.featured).map((course, index) => <CourseCard key={course.name} course={course} index={index} />)}
           </div>
           <p className="section-more"><Link className="btn btn--outline" to="/courses">{t('View all courses')} <Icon name="arrow" /></Link></p>
@@ -42,8 +42,8 @@ export default function Home() {
 
       <section className="section section--kids">
         <div className="wrap">
-          <div className="split">
-            <Reveal className="photo-frame sanskar-photo"><img src={sanskarImage.src} alt={t(sanskarImage.alt)} width="1155" height="722" loading="lazy" /></Reveal>
+          <div className="split split--photo">
+            <Reveal className="photo-frame sanskar-photo"><img src={sanskarPhoto.src} alt={t(sanskarPhoto.alt)} width="1600" height="901" loading="lazy" /></Reveal>
             <div>
               <div className="eyebrow">{t('NEW FOR CHILDREN')}</div>
               <SplitHeading className="script-first" text={['Sanskar Classes:', 'values for life.']} />
@@ -75,10 +75,11 @@ export default function Home() {
         <div className="teacher-grid">
           {faculty.map((person, index) => (
             <Reveal as="article" lift className="teacher-card" key={person.name} delay={index * 0.07}>
-              <div className="photo-frame"><img src={person.photo} alt={t(person.alt)} width="1103" height="1426" loading="lazy" /></div>
+              <div className="photo-frame photo-frame--portrait"><img src={person.photo} alt={t(person.alt)} width="1103" height="1426" loading="lazy" /></div>
               <div>
                 <div className="eyebrow">{t(person.role)}</div>
                 <h3>{t(person.name)}</h3>
+                <p className="credential">{t(person.highlight)}</p>
                 {person.quote ? <blockquote>{t(person.quote)}</blockquote> : <p>{t(person.bio)}</p>}
                 <MoreInfo to="/faculty" about={person.name} />
               </div>
@@ -89,6 +90,6 @@ export default function Home() {
 
       <DemoBanner />
       <section className="wrap section"><Faq /></section>
-    </>
+    </div>
   );
 }

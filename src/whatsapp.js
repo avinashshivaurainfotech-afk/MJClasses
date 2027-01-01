@@ -6,7 +6,7 @@ const lines = (...parts) => parts.filter(Boolean).join('\n');
 
 const messages = {
   en: {
-    general: () => 'Hello MJ Classes, I would like to know more about your courses and admission process.',
+    general: () => 'Hello MJ Classes, I would like to know more about your courses (SSC, CBSE & ICSE, Junior College, Sanskar Classes) and the admission process.',
     demo: ({ course }) => (course
       ? `Hello MJ Classes, I would like to book a free demo class for ${course}. Please share a suitable day and time.`
       : 'Hello MJ Classes, I would like to book a free demo class for my child. Please share a suitable day and time.'),
@@ -28,7 +28,7 @@ const messages = {
     ),
   },
   mr: {
-    general: () => 'नमस्कार MJ Classes, मला तुमचे अभ्यासक्रम आणि प्रवेश प्रक्रियेविषयी अधिक माहिती हवी आहे.',
+    general: () => 'नमस्कार MJ Classes, मला तुमचे अभ्यासक्रम (SSC, CBSE आणि ICSE, कनिष्ठ महाविद्यालय, संस्कार वर्ग) आणि प्रवेश प्रक्रियेविषयी अधिक माहिती हवी आहे.',
     demo: ({ course }) => (course
       ? `नमस्कार MJ Classes, मला "${course}" साठी मोफत डेमो वर्ग हवा आहे. कृपया सोयीचा दिवस आणि वेळ कळवा.`
       : 'नमस्कार MJ Classes, मला माझ्या पाल्यासाठी मोफत डेमो वर्ग हवा आहे. कृपया सोयीचा दिवस आणि वेळ कळवा.'),

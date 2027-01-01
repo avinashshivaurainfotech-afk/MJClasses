@@ -1,8 +1,9 @@
 // Sanskar Classes topics. Pictures are in public/images/sanskar/ (16:10): replace a file there, or
 // add one and change `image`. `script` shows the Marathi title in the calligraphic font.
-export const sanskarImage = {
-  src: '/images/sanskar/01-sanskar-hero-diya.webp',
-  alt: 'A lit brass diya on a flower rangoli, under marigold garlands',
+/** The wide (16:9) photo on the home page, in its banner, and at the top of the Sanskar Classes page. */
+export const sanskarPhoto = {
+  src: '/images/sanskar/sanskar-values-for-life.webp',
+  alt: 'Dr. Madhavi Jadhav reading Sanskar Katha with a group of children at MJ Classes',
 };
 
 export const sanskarTopics = [

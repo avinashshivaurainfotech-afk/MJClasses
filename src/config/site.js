@@ -5,6 +5,9 @@
 export const SITE_URL = 'https://mj-classes-x21c.vercel.app';
 
 export const business = {
+  // The school year shown beside "Admissions open". Change both lines once a year.
+  session: '2027–28',
+  sessionMr: '२०२७–२८',
   phone: '+91 7559444923',
   tel: '+917559444923',
   whatsapp: '917559444923',

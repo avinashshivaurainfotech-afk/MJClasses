@@ -5,7 +5,7 @@ import { business } from '../config/site.js';
 
 export default {
   // Text used across the site
-  'MJ Classes | Learn Today, Lead Tomorrow': 'MJ Classes | आज शिका, उद्या नेतृत्व करा',
+  'MJ Classes Kharadi | SSC, CBSE & ICSE Coaching': 'MJ Classes खराडी | SSC, CBSE आणि ICSE मार्गदर्शन',
   'Kharadi, Maharashtra': 'खराडी, महाराष्ट्र',
   'Switch to dark mode': 'गडद रंगसंगती वापरा',
   'Switch to light mode': 'उजळ रंगसंगती वापरा',
@@ -29,22 +29,24 @@ export default {
   'WELCOME TO MJ CLASSES · KHARADI': 'MJ CLASSES मध्ये स्वागत · खराडी',
   'Learn Today,': 'आज शिका,',
   'Lead Tomorrow.': 'उद्या नेतृत्व करा.',
-  'School support for Classes 1–10 SSC and CBSE, plus 11th–12th Science and Commerce learning in Kharadi.':
-    'इयत्ता १ ली ते १० वी SSC व CBSE, तसेच ११ वी–१२ वी विज्ञान व वाणिज्य शाखेसाठी खराडीमध्ये मार्गदर्शन.',
+  'School support for Classes 1–10 SSC, CBSE & ICSE, plus 11th–12th Science and Commerce learning in Kharadi.':
+    'इयत्ता १ ली ते १० वी SSC, CBSE आणि ICSE, तसेच ११ वी–१२ वी विज्ञान व वाणिज्य शाखेसाठी खराडीमध्ये मार्गदर्शन.',
   'Explore courses': 'अभ्यासक्रम पाहा',
   'At a glance': 'थोडक्यात माहिती',
   'Classes 1–10': 'इयत्ता १ ली ते १० वी',
-  'SSC and CBSE': 'SSC व CBSE',
+  'SSC, CBSE & ICSE': 'SSC, CBSE आणि ICSE',
+  'SSC · CBSE · ICSE': 'SSC · CBSE · ICSE',
   '11th–12th': '११ वी–१२ वी',
   'Science and Commerce': 'विज्ञान व वाणिज्य',
   [business.days]: business.daysMr,
   [business.hours]: business.hoursMr,
   'Learning that grows with you': 'तुमच्यासोबत वाढणारे शिक्षण',
   'LEARN · THINK · PROGRESS': 'शिका · विचार करा · प्रगती करा',
-  'A cheerful student celebrating an achievement, surrounded by science and learning graphics.':
-    'यश साजरे करणारा आनंदी विद्यार्थी, सभोवती विज्ञान व अभ्यासाची चित्रे.',
+  'A cheerful student in a blazer and medal, celebrating with both fists raised':
+    'ब्लेझर आणि पदक घातलेला, दोन्ही मुठी उंचावून यश साजरे करणारा आनंदी विद्यार्थी',
   'Admissions Open': 'प्रवेश सुरू',
-  'ADMISSIONS OPEN': 'प्रवेश सुरू',
+  [`Admissions Open ${business.session}`]: `प्रवेश सुरू ${business.sessionMr}`,
+  [`ADMISSIONS OPEN ${business.session}`]: `प्रवेश सुरू ${business.sessionMr}`,
   'Admissions are open.': 'प्रवेश सुरू आहेत.',
   'Find your batch.': 'तुमची बॅच निवडा.',
   'Tell us the student’s class and we’ll share current batches, timings and fees.':
@@ -66,15 +68,15 @@ export default {
   'Strong values.': 'उत्तम संस्कार.',
   'Explore Sanskar Classes': 'संस्कार वर्ग पाहा',
   'Values that stay for life': 'आयुष्यभर साथ देणारे संस्कार',
-  'A lit brass diya on a flower rangoli, under marigold garlands':
-    'झेंडूच्या तोरणाखाली, फुलांच्या रांगोळीवर तेवणारा पितळी दिवा',
+  'Dr. Madhavi Jadhav reading Sanskar Katha with a group of children at MJ Classes':
+    'MJ Classes मध्ये मुलांसोबत संस्कार कथा वाचताना डॉ. माधवी जाधव',
   'MJ Classes in numbers': 'आकड्यांमध्ये MJ Classes',
   'Class levels': 'इयत्ता',
   'Class 1 to 12th': '१ ली ते १२ वी',
   'School boards': 'शालेय मंडळे',
   'Junior college streams': 'कनिष्ठ महाविद्यालयीन शाखा',
   'FIND YOUR NEXT STEP': 'पुढचे पाऊल निवडा',
-  'Smiling Indian school student with glasses holding an open book': 'उघडे पुस्तक हातात घेतलेला हसरा शालेय विद्यार्थी',
+  'Smiling school student with a backpack, holding an open book': 'पाठीवर बॅग आणि हातात उघडे पुस्तक असलेली हसरी विद्यार्थिनी',
   'Commerce': 'वाणिज्य',
   'Science': 'विज्ञान',
   'School Education': 'शालेय शिक्षण',
@@ -238,8 +240,8 @@ export default {
     'समर्थ रामदास स्वामींच्या श्लोकांतून सकारात्मक विचार, संयम आणि चांगले वागणे शिकणे.',
   'A girl singing an Abhang at a microphone': 'माइकसमोर अभंग गाणारी मुलगी',
   'A girl and a boy reading Manache Shlok together': 'एकत्र मनाचे श्लोक वाचणारे मुलगी आणि मुलगा',
-  'Academic guidance and cultural learning that help every student grow with knowledge, confidence and character.':
-    'ज्ञान, आत्मविश्वास आणि चारित्र्य घडवणारे शैक्षणिक मार्गदर्शन व संस्कार.',
+  'Academic guidance for SSC, CBSE & ICSE students, and cultural learning, to help everyone grow with knowledge, confidence and character.':
+    'SSC, CBSE आणि ICSE विद्यार्थ्यांसाठी ज्ञान, आत्मविश्वास आणि चारित्र्य घडवणारे शैक्षणिक मार्गदर्शन व संस्कार.',
   'Discover potential.': 'क्षमता ओळखा.',
   'Fulfil every dream.': 'प्रत्येक स्वप्न पूर्ण करा.',
   'To be a trusted centre of learning where every student discovers their potential and grows into a knowledgeable, confident and responsible person.':
@@ -277,15 +279,17 @@ export default {
     'अध्यापनाची मनापासून आवड असलेल्या डॉ. माधवी जाधव प्रत्येक विद्यार्थ्याकडे वैयक्तिक लक्ष देतात आणि त्याच्या क्षमतेवर विश्वास ठेवून मार्गदर्शन करतात.',
   'Meet our teachers': 'आमच्या शिक्षकांना भेटा',
 
-  // PLACEHOLDER text for Shubham Gholap (see src/data/faculty.js)
-  'Shubham Gholap': 'शुभम घोलप',
-  'Portrait of Shubham Gholap': 'शुभम घोलप यांचे छायाचित्र',
-  'Faculty — Mathematics & Science': 'शिक्षक — गणित व विज्ञान',
-  'Concept-First Teaching': 'आधी संकल्पना, मग सूत्र',
-  'Shubham Gholap explains the concept first and the formula second. With regular doubt-solving and friendly guidance, school and junior college students grow sure of every step.':
-    'शुभम घोलप आधी संकल्पना समजावून सांगतात आणि मग सूत्राकडे वळतात. नियमित शंका-निरसन आणि मैत्रीपूर्ण मार्गदर्शनामुळे शालेय व कनिष्ठ महाविद्यालयीन विद्यार्थ्यांचा प्रत्येक पायरीवर आत्मविश्वास वाढतो.',
-  'Exam Prep': 'परीक्षेची तयारी',
-  'Doubt-Solving': 'शंका-निरसन',
+  // OWNER TO REVIEW: the last five entries are draft wording (see src/data/faculty.js)
+  'Mr. Shubham Gholap': 'श्री. शुभम घोलप',
+  'Portrait of Mr. Shubham Gholap': 'श्री. शुभम घोलप यांचे छायाचित्र',
+  'Faculty – M J Classes, Kharadi': 'शिक्षक – M J Classes, खराडी',
+  'B.E. Mechanical | M.A. Economics': 'बी.ई. मेकॅनिकल | एम.ए. अर्थशास्त्र',
+  'Mr. Shubham Gholap mentors students with a focus on conceptual clarity, structured exam preparation and analytical thinking. With a background in engineering and economics, he helps learners connect ideas, plan their studies and ask questions with confidence.':
+    'श्री. शुभम घोलप संकल्पनांची स्पष्टता, परीक्षेची नियोजनबद्ध तयारी आणि विश्लेषणात्मक विचार यांवर भर देतात. अभियांत्रिकी आणि अर्थशास्त्राच्या पार्श्वभूमीमुळे ते विद्यार्थ्यांना कल्पना एकमेकांशी जोडायला, अभ्यासाचे नियोजन करायला आणि आत्मविश्वासाने प्रश्न विचारायला मदत करतात.',
+  'Conceptual Clarity': 'संकल्पनांची स्पष्टता',
+  'Structured Exam Prep': 'परीक्षेची नियोजनबद्ध तयारी',
+  'Economics & Analytical Thinking': 'अर्थशास्त्र व विश्लेषणात्मक विचार',
+  'Student Mentoring': 'विद्यार्थी मार्गदर्शन',
 
   [business.address]: business.addressMr,
   'Class timings': 'वर्गाच्या वेळा',
@@ -312,22 +316,22 @@ export default {
   'Contact and Directions | MJ Classes, Kharadi': 'संपर्क आणि पत्ता | MJ Classes, खराडी',
   'Admission and Free Demo | MJ Classes, Kharadi': 'प्रवेश आणि मोफत डेमो | MJ Classes, खराडी',
   'Page not found | MJ Classes': 'पान सापडले नाही | MJ Classes',
-  'Coaching in Kharadi, Pune for Classes 1–10 SSC and CBSE, 11th–12th Science and Commerce, and Sanskar Classes for children.':
-    'खराडी, पुणे येथे इयत्ता १ ली ते १० वी SSC व CBSE, ११ वी–१२ वी विज्ञान व वाणिज्य आणि मुलांसाठी संस्कार वर्ग.',
-  'The story behind MJ Classes and its founder, Dr. Madhavi Jadhav, with 18+ years of teaching experience.':
-    'MJ Classes आणि १८+ वर्षांचा अध्यापन अनुभव असलेल्या संस्थापिका डॉ. माधवी जाधव यांची गोष्ट.',
-  'Compare school, junior college and Sanskar Classes at MJ Classes in Kharadi, Pune.':
-    'खराडी, पुणे येथील MJ Classes मधील शालेय, कनिष्ठ महाविद्यालयीन आणि संस्कार वर्गांची माहिती.',
-  'Reading, writing, numbers and good study habits for Classes 1–4, SSC and CBSE, in Kharadi, Pune.':
-    'खराडी, पुणे येथे पहिली ते चौथी SSC व CBSE साठी वाचन, लेखन, अंक आणि अभ्यासाच्या चांगल्या सवयी.',
-  'Clear concepts and board exam preparation for Classes 5–10, SSC and CBSE, in Kharadi, Pune.':
-    'खराडी, पुणे येथे पाचवी ते दहावी SSC व CBSE साठी स्पष्ट संकल्पना आणि बोर्ड परीक्षेची तयारी.',
+  'Coaching in Kharadi, Pune for Classes 1–10 SSC, CBSE & ICSE, 11th–12th Science and Commerce, and Sanskar Classes for children.':
+    'खराडी, पुणे येथे इयत्ता १ ली ते १० वी SSC, CBSE आणि ICSE, ११ वी–१२ वी विज्ञान व वाणिज्य आणि मुलांसाठी संस्कार वर्ग.',
+  'The story behind MJ Classes, Kharadi, for SSC, CBSE & ICSE students, and its founder, Dr. Madhavi Jadhav, with 18+ years of teaching experience.':
+    'SSC, CBSE आणि ICSE विद्यार्थ्यांसाठीचे MJ Classes, खराडी आणि १८+ वर्षांचा अध्यापन अनुभव असलेल्या संस्थापिका डॉ. माधवी जाधव यांची गोष्ट.',
+  'Compare school (SSC, CBSE & ICSE), junior college and Sanskar Classes at MJ Classes in Kharadi, Pune.':
+    'खराडी, पुणे येथील MJ Classes मधील शालेय (SSC, CBSE आणि ICSE), कनिष्ठ महाविद्यालयीन आणि संस्कार वर्गांची माहिती.',
+  'Reading, writing, numbers and good study habits for Classes 1–4 SSC, CBSE & ICSE in Kharadi, Pune.':
+    'खराडी, पुणे येथे पहिली ते चौथी SSC, CBSE आणि ICSE साठी वाचन, लेखन, अंक आणि अभ्यासाच्या चांगल्या सवयी.',
+  'Clear concepts and board exam preparation for Classes 5–10 SSC, CBSE & ICSE in Kharadi, Pune.':
+    'खराडी, पुणे येथे पाचवी ते दहावी SSC, CBSE आणि ICSE साठी स्पष्ट संकल्पना आणि बोर्ड परीक्षेची तयारी.',
   'Subject learning and board exam preparation for 11th and 12th Science and Commerce in Kharadi, Pune.':
     'खराडी, पुणे येथे अकरावी बारावी विज्ञान व वाणिज्य शाखेसाठी विषयांचा अभ्यास आणि बोर्ड परीक्षेची तयारी.',
   'Prayers, Shubham Karoti, Hanuman Chalisa, Ramraksha, Abhang, Manache Shlok and good manners for children in Kharadi, Pune.':
     'खराडी, पुणे येथे मुलांसाठी प्रार्थना, शुभं करोति, हनुमान चालीसा, रामरक्षा, अभंग, मनाचे श्लोक आणि शिष्टाचार.',
-  'Meet Dr. Madhavi Jadhav, founder of MJ Classes, with 18+ years of teaching experience, and faculty member Shubham Gholap.':
-    '१८+ वर्षांचा अध्यापन अनुभव असलेल्या MJ Classes च्या संस्थापिका डॉ. माधवी जाधव आणि शिक्षक शुभम घोलप यांना भेटा.',
+  'Meet Dr. Madhavi Jadhav, founder of MJ Classes, with 18+ years of teaching experience, and faculty member Mr. Shubham Gholap.':
+    '१८+ वर्षांचा अध्यापन अनुभव असलेल्या MJ Classes च्या संस्थापिका डॉ. माधवी जाधव आणि शिक्षक श्री. शुभम घोलप यांना भेटा.',
   'Phone, WhatsApp, class hours and directions to MJ Classes in Kharadi, Pune.':
     'खराडी, पुणे येथील MJ Classes चा फोन, WhatsApp, वर्गाच्या वेळा आणि पत्ता.',
   'Ask about admission or a free demo class at MJ Classes. Your enquiry opens in WhatsApp, ready to send.':
@@ -373,12 +377,14 @@ export default {
   // Courses
   'SSC': 'SSC',
   'CBSE': 'CBSE',
+  'ICSE': 'ICSE',
   'Classes 1–4': 'पहिली ते चौथी',
   'Classes 5–10': 'पाचवी ते दहावी',
   'Classes 11–12': 'अकरावी बारावी',
-  'Classes 1–4 SSC and CBSE': 'पहिली ते चौथी SSC व CBSE',
+  'Classes 1–4 SSC, CBSE & ICSE': 'पहिली ते चौथी SSC, CBSE आणि ICSE',
   'Classes 5–10 SSC': 'पाचवी ते दहावी SSC',
   'Classes 5–10 CBSE': 'पाचवी ते दहावी CBSE',
+  'Classes 5–10 ICSE': 'पाचवी ते दहावी ICSE',
   '11th–12th Science': 'अकरावी बारावी विज्ञान',
   '11th–12th Commerce': 'अकरावी बारावी वाणिज्य',
   'Reading, writing, numbers and good study habits for young learners.':
@@ -387,6 +393,8 @@ export default {
     'SSC विद्यार्थ्यांसाठी शालेय विषयांचे मार्गदर्शन आणि बोर्ड परीक्षेची नियमित तयारी.',
   'School subject support for CBSE learners, with a focus on understanding and application.':
     'CBSE विद्यार्थ्यांसाठी शालेय विषयांचे मार्गदर्शन; समजून घेण्यावर आणि वापर करण्यावर भर.',
+  'School subject support for ICSE learners, with practice in clear, detailed answers.':
+    'ICSE विद्यार्थ्यांसाठी शालेय विषयांचे मार्गदर्शन आणि स्पष्ट, सविस्तर उत्तरांचा सराव.',
   'Clear concepts and problem practice for the Science stream.':
     'विज्ञान शाखेसाठी स्पष्ट संकल्पना आणि उदाहरणांचा सराव.',
   'Practical business knowledge and accounts, explained step by step.':
@@ -526,8 +534,8 @@ export default {
     'मोठ्यांना नमस्कार करणे, आभार मानणे अशा छोट्या सवयींचा रोज सराव होतो.',
 
   // Questions parents ask
-  'MJ Classes offers SSC and CBSE support for Classes 1–10, Science and Commerce for 11th and 12th, and Sanskar Classes for children. Contact us to confirm current batches.':
-    'MJ Classes मध्ये इयत्ता १ ली ते १० वीसाठी SSC व CBSE मार्गदर्शन, ११ वी व १२ वीसाठी विज्ञान व वाणिज्य आणि मुलांसाठी संस्कार वर्ग आहेत. सध्याच्या बॅचची खात्री करण्यासाठी संपर्क साधा.',
+  'MJ Classes offers SSC, CBSE & ICSE support for Classes 1–10, Science and Commerce for 11th and 12th, and Sanskar Classes for children. Contact us to confirm current batches.':
+    'MJ Classes मध्ये इयत्ता १ ली ते १० वीसाठी SSC, CBSE आणि ICSE मार्गदर्शन, ११ वी व १२ वीसाठी विज्ञान व वाणिज्य आणि मुलांसाठी संस्कार वर्ग आहेत. सध्याच्या बॅचची खात्री करण्यासाठी संपर्क साधा.',
   'What are the fees?': 'शुल्क किती आहे?',
   'Fees depend on the class and course. Message or call us and we’ll share the current details before you decide.':
     'शुल्क इयत्ता आणि अभ्यासक्रमानुसार ठरते. मेसेज किंवा कॉल करा; निर्णयापूर्वी आम्ही सध्याची माहिती देऊ.',
