@@ -341,6 +341,7 @@ export default {
   // Header, buttons and enquiry window
   'Select language': 'भाषा निवडा',
   'Turn soft music on': 'मंद संगीत सुरू करा',
+  'Tap anywhere to hear soft music': 'मंद संगीत ऐकण्यासाठी कुठेही टॅप करा',
   'Turn soft music off': 'मंद संगीत बंद करा',
   'More info': 'अधिक माहिती',
   'Admission': 'प्रवेश',

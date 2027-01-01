@@ -1,8 +1,8 @@
 // Soft background music, on unless the visitor has switched it off.
 //
 // Browsers usually block sound until the visitor taps, clicks or presses a key. So it is tried when
-// the page opens and, if that is blocked, starts with the first of those. The speaker button
-// always shows what can be heard, not what was asked for.
+// the page opens and, if that is blocked, starts with the first of those. Until then the music is
+// "waiting": the speaker button looks switched on, and pressing it starts the sound.
 //
 // To use your own track, add it as public/audio/ambient.mp3. Without that file the piano in
 // piano.js is played.
@@ -18,8 +18,9 @@ const GESTURES = ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'click',
 
 let wanted = readSaved(STORAGE_KEY) !== 'off';
 let player = null;
-const playing = createStore(false);
-export const useMusic = playing.use;
+/** 'on' (playing), 'waiting' (for the first tap) or 'off'. */
+const status = createStore(wanted ? 'waiting' : 'off');
+export const useMusic = status.use;
 
 const onSpeakerButton = (event) => Boolean(event.target.closest?.('[data-music-toggle]'));
 
@@ -32,7 +33,8 @@ const stopListening = () => GESTURES.forEach((name) => window.removeEventListene
 
 /** Players call this whenever sound really starts or stops. */
 function report(running) {
-  playing.set(running && wanted);
+  if (!wanted) status.set('off');
+  else status.set(running ? 'on' : 'waiting');
   if (running || !wanted) stopListening();
   else listen();
 }
@@ -112,6 +114,7 @@ function play() {
   } catch {
     // No sound in this browser; the site works the same without it.
     stopListening();
+    status.set('off');
   }
 }
 
@@ -119,14 +122,15 @@ function play() {
 // arrives. So the click goes by what the button showed when it was pressed.
 let shownWhenPressed = null;
 ['pointerdown', 'keydown'].forEach((name) => window.addEventListener(name, (event) => {
-  shownWhenPressed = onSpeakerButton(event) ? playing.get() : null;
+  shownWhenPressed = onSpeakerButton(event) ? status.get() : null;
 }, { capture: true, passive: true }));
 
 export function toggleMusic() {
-  wanted = !(shownWhenPressed ?? playing.get());
+  wanted = (shownWhenPressed ?? status.get()) !== 'on';
   shownWhenPressed = null;
   save(STORAGE_KEY, wanted ? 'on' : 'off');
   if (wanted) {
+    if (status.get() === 'off') status.set('waiting');
     play();
   } else {
     report(false);

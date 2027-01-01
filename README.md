@@ -69,7 +69,7 @@ reduced motion see a still sky.
 ## Background music
 
 Music is on by default. Most browsers block sound until the visitor taps, clicks or presses a key, so it
-fades in then; the speaker button shows whether it is playing, and a visitor's choice to mute is
+fades in then; the speaker button pulses while it waits, and a visitor's choice to mute is
 remembered. The built-in tune is a soft piano (`src/lib/piano.js`). To use your own, add a licensed track
 as `public/audio/ambient.mp3` and rebuild. The volume of both is `VOLUME` in `src/lib/ambientMusic.js`.
 
