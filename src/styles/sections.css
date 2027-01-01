@@ -111,17 +111,22 @@ html[lang='mr'] .hero-title { font-size: clamp(32px, 4.3vw, 52px); }
 .principles article { padding: 24px; border-radius: 22px; background: var(--tone-soft); }
 .principles .tone-icon { background: var(--surface); }
 .principles h3 { margin: 16px 0 6px; font-size: 20px; }
-.teacher-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.teacher-card { display: grid; grid-template-columns: 250px 1fr; gap: 6px; padding: 12px; border: 1px solid var(--line); border-radius: 26px; background: var(--card); }
-.teacher-card img { position: absolute; }
-.teacher-card .photo-frame { min-height: 310px; }
-.teacher-card > div:last-child { display: flex; flex-direction: column; align-items: flex-start; padding: 12px 14px; }
-.teacher-card .eyebrow { margin-bottom: 4px; letter-spacing: .02em; }
-.teacher-card h3 { margin-bottom: 2px; font-size: 22px; }
-.teacher-card .credential { margin-bottom: 12px; color: var(--accent); font-weight: 700; }
-.teacher-card :is(p, blockquote) { margin-bottom: 18px; font-size: 16px; }
-html[lang='mr'] :is(.teacher-card, .faculty-copy) blockquote { font-size: 20px; }
-.teacher-card .btn { margin-top: auto; }
+/* Three teachers: in a row, then two with the third centred below, then one under the other. */
+.teacher-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.teacher-card { display: flex; flex-direction: column; padding: 12px; border: 1px solid var(--line); border-radius: 28px; background: var(--card); }
+.teacher-card .photo-frame { aspect-ratio: 1 / 1.08; border-radius: 18px; }
+.teacher-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 20px 12px 10px; }
+.teacher-copy .eyebrow { margin-bottom: 4px; letter-spacing: .02em; }
+.teacher-copy .teacher-name { font-size: 23px; }
+.qualifications { margin-top: 4px; color: var(--heading); font-size: 17px; font-weight: 700; }
+.teacher-copy blockquote { font-size: 16.5px; }
+.teacher-copy :is(p:not(.badge), blockquote) + :is(blockquote, .tags) { margin-top: 16px; }
+html[lang='mr'] .teacher-copy blockquote { font-size: 20px; }
+.teacher-copy .btn { margin-top: auto; }
+.teacher-copy :has(+ .btn) { margin-bottom: 22px; }
+.badge { width: fit-content; margin: 10px 0 16px; padding: 5px 14px; border-radius: 99px; background: var(--saffron); color: #0b2350; font-weight: 700; }
+/* In the bottom corner, over the sleeve, so it stays clear of the face and hair. */
+.award { position: absolute; right: 10px; bottom: 10px; z-index: 1; display: flex; align-items: center; gap: 6px; max-width: calc(100% - 20px); padding: 6px 13px 6px 9px; border: 1px solid #fff3c4; border-radius: 99px; background: linear-gradient(120deg, #ffe38f, #f7bd3a); box-shadow: 0 2px 10px #00000059; color: #3a2400; font-size: 13.5px; font-weight: 700; line-height: 1.4; }
 
 /* Demo banner */
 .demo-section:last-child { margin-bottom: clamp(48px, 6vw, 80px); }
@@ -177,19 +182,6 @@ html[lang='mr'] :is(.teacher-card, .faculty-copy) blockquote { font-size: 20px; 
 .person-card div { display: grid; padding: 16px 20px 20px; }
 .person-card b { margin-top: 8px; color: var(--accent); }
 
-/* Faculty */
-.faculty-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; max-width: 1080px; }
-.faculty-card { display: flex; flex-direction: column; padding: 14px; border: 1px solid var(--line); border-radius: 30px; background: var(--card); }
-.faculty-card .photo-frame { aspect-ratio: 1 / 1.08; border-radius: 20px; }
-.faculty-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 24px 16px 14px; }
-.faculty-copy .eyebrow { margin-bottom: 6px; }
-.faculty-copy h2 { font-size: clamp(25px, 2.6vw, 33px); }
-.faculty-copy blockquote { margin-top: 18px; font-size: 16.5px; }
-.faculty-copy .tags { margin-top: 18px; }
-.faculty-copy .btn { margin-top: auto; }
-.faculty-copy :has(+ .btn) { margin-bottom: 22px; }
-.badge { width: fit-content; margin: 12px 0 16px; padding: 5px 14px; border-radius: 99px; background: var(--saffron); color: #0b2350; font-weight: 700; }
-
 /* Contact and admission */
 .contact { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; }
 .contact-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-content: start; }
@@ -226,21 +218,25 @@ html[lang='mr'] :is(.teacher-card, .faculty-copy) blockquote { font-size: 20px; 
 .faq-answer p { padding: 14px 20px 20px; }
 
 /* Depth shared by the cards: a light top edge, layered shadow, and a deeper shadow on hover. */
-.band-card, .course-card, .topic-card, .teacher-card, .faculty-card, .principles article, .subject-card, .batch-card, .other-grid article, .about-cards article, .contact-cards article, .person-card { box-shadow: inset 0 1px 0 var(--edge), var(--shadow); transition: box-shadow .25s ease, border-color .25s ease; }
-:is(.band-card, .course-card, .topic-card, .teacher-card, .faculty-card, .principles article):hover { box-shadow: inset 0 1px 0 var(--edge), var(--shadow-lift); }
-:is(.course-card, .teacher-card, .faculty-card):hover { border-color: #4d94cf; }
+.band-card, .course-card, .topic-card, .teacher-card, .principles article, .subject-card, .batch-card, .other-grid article, .about-cards article, .contact-cards article, .person-card { box-shadow: inset 0 1px 0 var(--edge), var(--shadow); transition: box-shadow .25s ease, border-color .25s ease; }
+:is(.band-card, .course-card, .topic-card, .teacher-card, .principles article):hover { box-shadow: inset 0 1px 0 var(--edge), var(--shadow-lift); }
+:is(.course-card, .teacher-card):hover { border-color: #4d94cf; }
 .course-card:hover { border-top-color: var(--tone); }
-[data-theme='dark'] :is(.band-card, .topic-card, .teacher-card, .faculty-card, .person-card) { border-color: #ffce8a3d; }
+[data-theme='dark'] :is(.band-card, .topic-card, .teacher-card, .person-card) { border-color: #ffce8a3d; }
 /* At night the hero card has a lit edge, from warm to blue, and a soft glow behind it. */
 [data-theme='dark'] .hero-visual { border-color: transparent transparent var(--saffron); background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(135deg, #ffce8ab3, #4d94cf80 50%, #8f7ff0a6) border-box; box-shadow: 0 0 34px #4d94cf3d, 0 0 90px #7d6ce03d, 0 24px 54px #00000059; }
 
 @media (max-width: 1100px) {
   .course-grid { grid-template-columns: 1fr 1fr; }
   .topic-grid { grid-template-columns: 1fr 1fr; }
-  .teacher-card { grid-template-columns: 190px 1fr; }
+}
+@media (max-width: 1000px) {
+  .teacher-grid { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; }
+  .teacher-card { grid-column: span 2; }
+  .teacher-card:last-child:nth-child(odd) { grid-column: 2 / span 2; }
 }
 @media (max-width: 860px) {
-  .hero, .band-grid, .principles, .demo-banner, .about-cards, .about-story, .teacher-grid, .contact, .form-layout, .faq-layout, .steps-row .steps { grid-template-columns: 1fr; }
+  .hero, .band-grid, .principles, .demo-banner, .about-cards, .about-story, .contact, .form-layout, .faq-layout, .steps-row .steps { grid-template-columns: 1fr; }
   .hero-slide { align-items: start; }
   .stats ul { grid-template-columns: 1fr 1fr; }
   .hero-visual { max-width: 620px; justify-self: center; }
@@ -259,7 +255,7 @@ html[lang='mr'] :is(.teacher-card, .faculty-copy) blockquote { font-size: 20px; 
   .band-card { flex-direction: column; }
   .card-actions { grid-template-columns: 1fr 1fr; }
   .card-actions .btn { padding-inline: 8px; }
-  .course-grid, .other-grid, .contact-cards, .faculty-grid, .teacher-card, .person-card { grid-template-columns: 1fr; }
+  .course-grid, .other-grid, .contact-cards, .person-card { grid-template-columns: 1fr; }
   .topic-grid { gap: 12px; }
   .topic-card { padding: 7px; border-radius: 18px; }
   .topic-card .photo-frame { border-radius: 12px; }
@@ -274,7 +270,8 @@ html[lang='mr'] :is(.teacher-card, .faculty-copy) blockquote { font-size: 20px; 
   .topic-grid--detailed .topic-card h3 { font-size: 20px; }
   .topic-grid--detailed .topic-card h3.script:lang(mr) { font-size: 25px; }
   .topic-grid--detailed .trial-card { padding: 24px 20px; }
-  .teacher-card .photo-frame { aspect-ratio: 1 / 1.08; min-height: 0; }
+  .teacher-grid { display: flex; flex-direction: column; }
+  .badge { padding-inline: 12px; border-radius: 20px; font-size: 15px; }
   .batch-card dl > div { grid-template-columns: 100px 1fr; }
   .subject-grid { grid-template-columns: 1fr; }
 }

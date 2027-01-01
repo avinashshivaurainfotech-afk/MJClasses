@@ -33,3 +33,25 @@ export function CourseCard({ course, index }) {
     </Reveal>
   );
 }
+
+/** A teacher. `heading` is the level of the name; `children` is the button at the foot of the card. */
+export function TeacherCard({ person, index, heading: Heading = 'h3', detailed = false, children }) {
+  return (
+    <Reveal as="article" lift className="teacher-card" delay={index * 0.07}>
+      <div className={`photo-frame photo-frame--portrait${person.closeUp ? ' is-close-up' : ''}`}>
+        <img src={person.photo} alt={t(person.alt)} width="1103" height="1426" loading={detailed ? undefined : 'lazy'} />
+        {person.award && <p className="award"><Icon name="medal" />{t(person.award)}</p>}
+      </div>
+      <div className="teacher-copy">
+        <div className="eyebrow">{t(person.role)}</div>
+        <Heading className="teacher-name">{t(person.name)}</Heading>
+        {person.qualifications && <p className="qualifications">{t(person.qualifications)}</p>}
+        <p className="badge">{t(person.highlight)}</p>
+        {(detailed || !person.quote) && <p>{t(person.bio)}</p>}
+        {person.quote && <blockquote>{t(person.quote)}</blockquote>}
+        {detailed && person.subjects && <ul className="tags tone-sky">{person.subjects.map((subject) => <li key={subject}>{t(subject)}</li>)}</ul>}
+        {children}
+      </div>
+    </Reveal>
+  );
+}

@@ -40,7 +40,7 @@ export const pages = [
   {
     path: '/faculty',
     title: 'Faculty | MJ Classes, Kharadi',
-    description: 'Meet Dr. Madhavi Jadhav, founder of MJ Classes, with 18+ years of teaching experience, and faculty member Mr. Shubham Gholap.',
+    description: 'Meet Dr. Madhavi Jadhav, founder of MJ Classes, with 18+ years of teaching experience, and teachers Mr. Shubham Gholap and Ms. Yougali Prakash Hadwale.',
   },
   {
     path: '/contact',

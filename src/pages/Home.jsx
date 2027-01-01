@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { BandCard, CourseCard } from '../components/Cards.jsx';
+import { BandCard, CourseCard, TeacherCard } from '../components/Cards.jsx';
 import DemoBanner from '../components/DemoBanner.jsx';
 import Faq from '../components/Faq.jsx';
 import HeroCarousel from '../components/HeroCarousel.jsx';
@@ -74,16 +74,9 @@ export default function Home() {
         <h3 className="topic-heading">{t('Meet our teachers')}</h3>
         <div className="teacher-grid">
           {faculty.map((person, index) => (
-            <Reveal as="article" lift className="teacher-card" key={person.name} delay={index * 0.07}>
-              <div className="photo-frame photo-frame--portrait"><img src={person.photo} alt={t(person.alt)} width="1103" height="1426" loading="lazy" /></div>
-              <div>
-                <div className="eyebrow">{t(person.role)}</div>
-                <h3>{t(person.name)}</h3>
-                <p className="credential">{t(person.highlight)}</p>
-                {person.quote ? <blockquote>{t(person.quote)}</blockquote> : <p>{t(person.bio)}</p>}
-                <MoreInfo to="/faculty" about={person.name} />
-              </div>
-            </Reveal>
+            <TeacherCard key={person.name} person={person} index={index}>
+              <MoreInfo to="/faculty" about={person.name} />
+            </TeacherCard>
           ))}
         </div>
       </section>

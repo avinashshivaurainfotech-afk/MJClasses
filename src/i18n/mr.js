@@ -274,6 +274,8 @@ export default {
   'by experience.': 'मार्गदर्शन.',
   'Dedicated teaching and personal guidance for every learner.':
     'प्रत्येक विद्यार्थ्यासाठी समर्पित अध्यापन आणि वैयक्तिक मार्गदर्शन.',
+  'M.Sc. | M.Phil. | Ph.D.': 'M.Sc. | M.Phil. | Ph.D.',
+  'M.Sc. in Chemistry – Gold Medalist': 'M.Sc. (रसायनशास्त्र) – सुवर्णपदक विजेत्या',
   '18+ Years of Teaching Experience': '१८+ वर्षांचा अध्यापन अनुभव',
   'With a deep passion for teaching, Dr. Madhavi Jadhav guides students with personal attention and a belief in each learner\'s potential.':
     'अध्यापनाची मनापासून आवड असलेल्या डॉ. माधवी जाधव प्रत्येक विद्यार्थ्याकडे वैयक्तिक लक्ष देतात आणि त्याच्या क्षमतेवर विश्वास ठेवून मार्गदर्शन करतात.',
@@ -290,6 +292,15 @@ export default {
   'Structured Exam Prep': 'परीक्षेची नियोजनबद्ध तयारी',
   'Economics & Analytical Thinking': 'अर्थशास्त्र व विश्लेषणात्मक विचार',
   'Student Mentoring': 'विद्यार्थी मार्गदर्शन',
+
+  // PLACEHOLDER, OWNER TO CONFIRM: the spelling of the name, and all the text below (see src/data/faculty.js)
+  'Ms. Yougali Prakash Hadwale': 'कु. युगाळी प्रकाश हडवळे',
+  'Portrait of Ms. Yougali Prakash Hadwale': 'कु. युगाळी प्रकाश हडवळे यांचे छायाचित्र',
+  'Faculty — School & Foundation Studies': 'शिक्षिका — शालेय व पायाभूत अभ्यास',
+  'Ms. Yougali Prakash Hadwale explains each idea patiently, one step at a time. With structured homework support and regular practice, she helps school students build everyday confidence.':
+    'कु. युगाळी प्रकाश हडवळे प्रत्येक संकल्पना संयमाने आणि टप्प्याटप्प्याने समजावून सांगतात. गृहपाठासाठी नियोजनबद्ध मदत आणि नियमित सराव यांतून त्या शालेय विद्यार्थ्यांचा रोजचा आत्मविश्वास वाढवतात.',
+  'Concept Clarity': 'स्पष्ट संकल्पना',
+  'Regular Practice': 'नियमित सराव',
 
   [business.address]: business.addressMr,
   'Class timings': 'वर्गाच्या वेळा',
@@ -330,8 +341,8 @@ export default {
     'खराडी, पुणे येथे अकरावी बारावी विज्ञान व वाणिज्य शाखेसाठी विषयांचा अभ्यास आणि बोर्ड परीक्षेची तयारी.',
   'Prayers, Shubham Karoti, Hanuman Chalisa, Ramraksha, Abhang, Manache Shlok and good manners for children in Kharadi, Pune.':
     'खराडी, पुणे येथे मुलांसाठी प्रार्थना, शुभं करोति, हनुमान चालीसा, रामरक्षा, अभंग, मनाचे श्लोक आणि शिष्टाचार.',
-  'Meet Dr. Madhavi Jadhav, founder of MJ Classes, with 18+ years of teaching experience, and faculty member Mr. Shubham Gholap.':
-    '१८+ वर्षांचा अध्यापन अनुभव असलेल्या MJ Classes च्या संस्थापिका डॉ. माधवी जाधव आणि शिक्षक श्री. शुभम घोलप यांना भेटा.',
+  'Meet Dr. Madhavi Jadhav, founder of MJ Classes, with 18+ years of teaching experience, and teachers Mr. Shubham Gholap and Ms. Yougali Prakash Hadwale.':
+    '१८+ वर्षांचा अध्यापन अनुभव असलेल्या MJ Classes च्या संस्थापिका डॉ. माधवी जाधव, तसेच शिक्षक श्री. शुभम घोलप आणि कु. युगाळी प्रकाश हडवळे यांना भेटा.',
   'Phone, WhatsApp, class hours and directions to MJ Classes in Kharadi, Pune.':
     'खराडी, पुणे येथील MJ Classes चा फोन, WhatsApp, वर्गाच्या वेळा आणि पत्ता.',
   'Ask about admission or a free demo class at MJ Classes. Your enquiry opens in WhatsApp, ready to send.':

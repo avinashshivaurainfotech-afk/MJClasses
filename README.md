@@ -82,7 +82,7 @@ saving enquiries to Firestore are written there. Nothing is stored today.
 
 | File | Used for |
 | --- | --- |
-| `public/assets/dr-madhavi-jadhav.webp`, `shubham-gholap.webp` | Teachers on the Home and Faculty pages, and the founder on About (portrait, about 1100 x 1400 px; the full-quality JPEGs are in `assets/originals/`). Text is in `src/data/faculty.js` |
+| `public/assets/dr-madhavi-jadhav.webp`, `shubham-gholap.webp`, `yougali-hadwale.webp` | Teachers on the Home and Faculty pages, and the founder on About (portrait, about 1100 x 1400 px; the original JPEGs are in `assets/originals/`). Text is in `src/data/faculty.js` |
 | `public/images/sanskar/sanskar-values-for-life.webp` | Wide photo (16:9, 1600 x 901 px) on the Home page, in its banner, and at the top of Sanskar Classes |
 | `public/images/sanskar/01-…08-*.webp` | Sanskar Classes pictures (16:10), listed in `src/data/sanskar.js`. They are the images in `assets/01-…08-` with the white edges cropped off |
 | `assets/goal-classes-1-4.webp`, `goal-classes-5-10.webp`, `goal-commerce-young-adult.webp` | Class cards (16:10, at least 800 x 520 px, with a little space above the head), class pages and the demo banner |
